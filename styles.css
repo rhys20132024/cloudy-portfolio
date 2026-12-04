@@ -1,0 +1,184 @@
+/* =========================================================
+   cloudy.uk® — Editorial Dark Stylesheet
+   ========================================================= */
+
+:root {
+  --bg: #0A0A0B;
+  --surface: #111113;
+  --ink: #F2F0EA;
+  --muted: #8A8A85;
+  --emerald: #10E39A;
+  --hairline: rgba(255, 255, 255, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Structural 1px Hairline Dividers */
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+.hairline-l {
+  border-left: 1px solid var(--hairline);
+}
+.hairline-r {
+  border-right: 1px solid var(--hairline);
+}
+
+/* Scrolled Header State */
+#site-nav.nav-scrolled {
+  background-color: rgba(10, 10, 11, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Frosted Glass Panels */
+.hero-browser-glass {
+  background: rgba(20, 22, 23, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(16, 227, 154, 0.08) inset;
+  transform-style: preserve-3d;
+}
+
+.glass-panel {
+  background: rgba(17, 17, 19, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* Masked Hero Line Reveal */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.reveal-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Edge-to-Edge Wordmarks */
+.hero-wordmark {
+  font-size: clamp(4.2rem, 19.2vw, 17.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+
+.footer-wordmark {
+  font-size: clamp(3.5rem, 15.2vw, 13.75rem);
+  line-height: 0.85;
+}
+
+/* Seamless Marquee */
+@keyframes cloudyMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+#velocity-marquee {
+  display: flex;
+  width: max-content;
+  animation: cloudyMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover #velocity-marquee {
+  animation-play-state: paused;
+}
+
+/* Custom Cursor (Desktop Pointer Only) */
+@media (pointer: fine) {
+  #custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 130;
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.22s ease,
+      opacity 0.2s ease;
+  }
+
+  #custom-cursor.cursor-expanded {
+    width: auto;
+    min-width: 68px;
+    height: 28px;
+    padding: 0 11px;
+    box-shadow: 0 8px 24px rgba(16, 227, 154, 0.35);
+  }
+
+  #custom-cursor.cursor-expanded #cursor-label {
+    opacity: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  #custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0B;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10E39A;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #velocity-marquee {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

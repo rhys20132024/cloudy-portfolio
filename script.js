@@ -1,0 +1,1239 @@
+/* =========================================================
+   cloudy.uk® — Unified Studio Application Script
+   Handles: Navigation, Live Clock, Intro Loader, 3D Tilt,
+   Work Portfolio & Before/After Slider, Quote Configurator,
+   Process Scroll Timeline, FAQ Accordion, and Chat Intake.
+   ========================================================= */
+
+(() => {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     1. STUDIO DATA
+  --------------------------------------------------------- */
+  const PROJECTS = [
+    {
+      id: 'nova',
+      title: 'NOVA',
+      category: 'Communities',
+      hours: 31,
+      dateOrder: 12,
+      bg: 'from-[#17122B] via-[#100D1E] to-[#0A0912]',
+      accent: '#818CF8',
+      badge: '20,000+ MEMBERS',
+      headline: 'A gaming community that feels like home',
+      sub: 'Weekly Tournaments · 24/7 Active Voice',
+      image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'Discord Widget API'],
+      brief: 'NOVA needed a fast, dark-mode server hub to convert social visitors into verified Discord members with live tournament schedules.',
+      built: 'Custom landing hub with live member counter, interactive rules drawer, staff roster, and custom Discord Open Graph embed tags.'
+    },
+    {
+      id: 'palmer',
+      title: 'Palmer',
+      category: 'Storefronts',
+      hours: 31,
+      dateOrder: 11,
+      light: true,
+      bg: 'bg-[#ECEAE4]',
+      accent: '#E05A47',
+      badge: 'AW26 DROP',
+      headline: 'Good Clothes Further™',
+      sub: 'Streetwear for a brighter tomorrow.',
+      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
+      tech: ['Semantic HTML', 'CSS Grid', 'Cart Drawer JS', 'Stripe Links'],
+      brief: 'Independent streetwear label looking to replace a sluggish template store with an editorial lookbook and zero monthly platform fees.',
+      built: 'Lightweight editorial storefront with interactive lookbook zoom, size-guide modal, slide-out bag, and direct Stripe checkout links.'
+    },
+    {
+      id: 'kairo-status',
+      title: 'Kairo Status',
+      category: 'Dashboards',
+      hours: 19,
+      dateOrder: 10,
+      bg: 'from-[#0D1916] via-[#0B1211] to-[#090A0B]',
+      accent: '#10E39A',
+      badge: '99.98% UPTIME',
+      headline: 'Real-time node & bot telemetry',
+      sub: 'EU-West · US-East · Asia-Pacific',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'CSS Custom Props', 'Fetch API', 'SVG Sparklines'],
+      brief: 'Hosting provider wanted a clean public status page showing live cluster latency and incident history without paying for SaaS status tools.',
+      built: 'Zero-dependency status dashboard with animated 90-day uptime bars, region latency badges, and JSON endpoint polling.'
+    },
+    {
+      id: 'kaizen-yt',
+      title: 'Kaizen',
+      category: 'Creators',
+      hours: 16,
+      dateOrder: 9,
+      bg: 'from-[#1D1510] via-[#120E0C] to-[#0A0A0B]',
+      accent: '#F59E0B',
+      badge: '420K SUBS',
+      headline: 'Films, presets & creator kit',
+      sub: 'YouTube · Gear List · Sponsorships',
+      image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'Tailwind CSS', 'Lite YouTube Embed', 'GSAP'],
+      brief: 'Filmmaker and YouTuber needed a fast link-in-bio + media kit page for brand sponsors and LUT pack downloads.',
+      built: 'High-contrast creator portfolio with instant video lightbox, sponsor reach metrics, and one-click media kit download.'
+    },
+    {
+      id: 'veloce-rp',
+      title: 'Veloce RP',
+      category: 'Communities',
+      hours: 24,
+      dateOrder: 8,
+      bg: 'from-[#18121E] via-[#110D15] to-[#0A0A0B]',
+      accent: '#C084FC',
+      badge: 'FIVE-M SERVER',
+      headline: 'Next-gen street racing & economy',
+      sub: '128 Slots · Custom Cars · Whitelist',
+      image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'CSS3', 'JavaScript', 'Server Query API'],
+      brief: 'FiveM roleplay server launching Season 3 needed an immersive portal for whitelist applications and faction guides.',
+      built: 'Sleek automotive-inspired landing page with live player count, faction cards, and direct Discord invite routing.'
+    },
+    {
+      id: 'solis-audio',
+      title: 'Solis Audio',
+      category: 'Storefronts',
+      hours: 28,
+      dateOrder: 7,
+      bg: 'from-[#16181D] via-[#0F1114] to-[#0A0A0B]',
+      accent: '#38BDF8',
+      badge: 'STUDIO PLUGINS',
+      headline: 'Analog warmth in every mix',
+      sub: 'VST3 / AU · macOS & Windows',
+      image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'Web Audio API', 'Tailwind CSS', 'JS'],
+      brief: 'Independent DSP developer needed a product showcase with interactive dry/wet audio comparisons for a new saturation plugin.',
+      built: 'Product launch page featuring an in-browser A/B audio toggle, spec table, and instant license checkout.'
+    },
+    {
+      id: 'mira-dev',
+      title: 'Mira Chen',
+      category: 'Creators',
+      hours: 14,
+      dateOrder: 6,
+      bg: 'from-[#101917] via-[#0C1110] to-[#0A0A0B]',
+      accent: '#10E39A',
+      badge: 'DESIGN ENGINEER',
+      headline: 'Interfaces built with precision',
+      sub: 'Selected Works · Open Source · Notes',
+      image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'CSS Grid', 'Vanilla JS'],
+      brief: 'Frontend engineer wanted a minimalist personal site that loads in under 200ms with zero framework bloat.',
+      built: 'Sub-25KB portfolio with keyboard navigation, project filter pills, and clean typography.'
+    },
+    {
+      id: 'pulse-metrics',
+      title: 'Pulse Ops',
+      category: 'Dashboards',
+      hours: 22,
+      dateOrder: 5,
+      bg: 'from-[#141722] via-[#0D0F16] to-[#0A0A0B]',
+      accent: '#60A5FA',
+      badge: 'API MONITOR',
+      headline: 'Webhook & edge latency tracker',
+      sub: 'Global Probes · SLA Reports',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'Tailwind CSS', 'Chart Logic JS'],
+      brief: 'Developer tool startup needed a clean marketing & live telemetry preview page ahead of their Product Hunt launch.',
+      built: 'Interactive telemetry preview card, live latency simulator, and early-access waitlist capture.'
+    },
+    {
+      id: 'aether-guild',
+      title: 'Aether Guild',
+      category: 'Communities',
+      hours: 20,
+      dateOrder: 4,
+      bg: 'from-[#1A1612] via-[#120F0C] to-[#0A0A0B]',
+      accent: '#FBBF24',
+      badge: 'TOP 50 RAID',
+      headline: 'Competitive MMO guild & roster',
+      sub: 'Raid Logs · Recruitment · Guides',
+      image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'CSS3', 'Vanilla JS'],
+      brief: 'Top-ranked raiding guild wanted a clean recruitment portal showing open class slots and boss progression.',
+      built: 'Dark editorial guild portal with class priority badges, progression timeline, and trial application modal.'
+    },
+    {
+      id: 'kinto-roast',
+      title: 'Kinto Roast',
+      category: 'Storefronts',
+      hours: 26,
+      dateOrder: 3,
+      light: true,
+      bg: 'bg-[#F3EFE6]',
+      accent: '#B45309',
+      badge: 'SMALL BATCH',
+      headline: 'Single-origin specialty coffee',
+      sub: 'Roasted weekly in East London',
+      image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
+      tech: ['HTML5', 'Tailwind CSS', 'JS'],
+      brief: 'Micro-roastery needed a warm, editorial landing page for their seasonal beans and wholesale inquiries.',
+      built: 'Tactile storefront layout with tasting notes matrix, grind selector, and wholesale contact flow.'
+    },
+    {
+      id: 'vex-clips',
+      title: 'Vex Edits',
+      category: 'Creators',
+      hours: 15,
+      dateOrder: 2,
+      bg: 'from-[#191118] via-[#110C10] to-[#0A0A0B]',
+      accent: '#F472B6',
+      badge: '15M+ VIEWS',
+      headline: 'High-retention short-form editing',
+      sub: 'Reels · TikTok · YouTube Shorts',
+      image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'CSS3', 'JavaScript'],
+      brief: 'Video editor needed a sharp portfolio showcasing vertical showreels, client results, and package pricing.',
+      built: 'Mobile-first creator portfolio with vertical video cards, retention metrics, and instant Discord booking.'
+    },
+    {
+      id: 'chronos-bot',
+      title: 'Chronos Bot',
+      category: 'Dashboards',
+      hours: 21,
+      dateOrder: 1,
+      bg: 'from-[#0E1815] via-[#0B1110] to-[#0A0A0B]',
+      accent: '#10E39A',
+      badge: '4,800 SERVERS',
+      headline: 'Automated events & timezone sync',
+      sub: 'Commands · Premium · Live Shard Status',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75',
+      tech: ['HTML5', 'Tailwind CSS', 'Searchable Docs JS'],
+      brief: 'Verified Discord bot developer wanted a documentation hub and landing page with searchable slash commands.',
+      built: 'Interactive command explorer, shard health overview, and clean invite CTA.'
+    }
+  ];
+
+  const PRICING_TIERS = [
+    {
+      id: 'starter',
+      name: 'Starter',
+      price: 10,
+      delivery: '24h delivery',
+      tagline: 'Clean single-page landing or link hub.',
+      featured: false,
+      features: [
+        '1 custom hand-coded page',
+        'Mobile-first responsive layout',
+        'Discord Open Graph & SEO tags',
+        'Full HTML/CSS/JS source files',
+        '2 rounds of revisions'
+      ]
+    },
+    {
+      id: 'standard',
+      name: 'Standard',
+      price: 20,
+      delivery: '24–36h delivery',
+      tagline: 'Multi-section brand, creator, or Discord hub.',
+      featured: true,
+      features: [
+        'Up to 3 custom pages or deep sections',
+        'Interactive modals, filters & animations',
+        'Custom icons & tailored typography',
+        'Free Cloudflare / Vercel deploy help',
+        'Unlimited revisions until happy'
+      ]
+    },
+    {
+      id: 'pro',
+      name: 'Pro / Storefront',
+      price: 35,
+      delivery: '48h delivery',
+      tagline: 'Full multi-page site, storefront, or dashboard.',
+      featured: false,
+      features: [
+        'Up to 6 custom hand-coded pages',
+        'Product showcase, cart drawer or API UI',
+        '98+ Lighthouse performance tuned',
+        'Priority Discord support & setup',
+        'Unlimited revisions until happy'
+      ]
+    }
+  ];
+
+  const PRICING_ADDONS = [
+    { id: 'extra-page', label: 'Extra page (+$5)', price: 5 },
+    { id: 'animations', label: 'Custom GSAP motion (+$5)', price: 5 },
+    { id: 'deploy', label: 'Full live deploy setup (+$5)', price: 5 },
+    { id: 'rush', label: '12h priority rush (+$10)', price: 10 }
+  ];
+
+  const FAQ_ITEMS = [
+    {
+      q: 'How do you deliver a custom website in 24 hours?',
+      a: 'No bloated page builders, meetings, or middlemen. Once you send your brief on Discord or via the order form, I write clean HTML, Tailwind/CSS, and vanilla JavaScript directly and send you a private live preview link within 24 hours.'
+    },
+    {
+      q: 'Are there really zero monthly fees?',
+      a: 'Yes. You pay once for the build and receive 100% of the source files. I also walk you through hosting your site completely free on Cloudflare Pages, Vercel, or GitHub Pages—your only optional cost is a custom domain name if you want one.'
+    },
+    {
+      q: 'What do I need to send before you start?',
+      a: 'Just the basics: your project or server name, what pages/sections you want, any links (Discord, YouTube, socials, shop), and 1–2 sites or colour palettes you like. Bullet points are plenty.'
+    },
+    {
+      q: 'How do payments and revisions work?',
+      a: 'You see the live preview first before final handover. Any colour, copy, or layout tweaks you want are updated directly in chat until you are completely happy with the result.'
+    },
+    {
+      q: 'Can I edit the site myself later?',
+      a: 'Absolutely. Because everything is hand-coded in clean, well-commented HTML, CSS, and JS, you (or any developer) can open the files in any editor and update text, links, or images anytime.'
+    }
+  ];
+
+  /* ---------------------------------------------------------
+     2. TOAST & CLIPBOARD COPY
+  --------------------------------------------------------- */
+  let toastTimer = null;
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    if (!toast || !toastMsg) return;
+
+    toastMsg.textContent = message;
+    toast.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 2600);
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(label || `Copied "${text}"`);
+      }).catch(() => fallbackCopy(text, label));
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(label || `Copied "${text}"`);
+    } catch (_) {
+      showToast(`Discord: ${text}`);
+    }
+    document.body.removeChild(ta);
+  }
+
+  document.addEventListener('click', (e) => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      const val = copyBtn.getAttribute('data-copy');
+      copyText(val, `Copied Discord: ${val}`);
+    }
+  });
+
+  /* ---------------------------------------------------------
+     3. LONDON LIVE CLOCK
+  --------------------------------------------------------- */
+  function initLondonClock() {
+    const navClock = document.getElementById('nav-clock');
+    const mobileClock = document.getElementById('mobile-clock');
+    const footerClock = document.getElementById('footer-clock');
+    if (!navClock && !mobileClock && !footerClock) return;
+
+    const fullFmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+
+    const shortFmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+
+    const tick = () => {
+      const now = new Date();
+      if (navClock) navClock.textContent = fullFmt.format(now);
+      const shortStr = shortFmt.format(now);
+      if (mobileClock) mobileClock.textContent = shortStr;
+      if (footerClock) footerClock.textContent = shortStr;
+    };
+
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------------------------------------------------------
+     4. STICKY NAV & MOBILE MENU
+  --------------------------------------------------------- */
+  function initNavigation() {
+    const nav = document.getElementById('site-nav');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const menuLabel = document.getElementById('mobile-menu-label');
+
+    if (nav) {
+      const onScroll = () => {
+        if (window.scrollY > 20) {
+          nav.classList.add('nav-scrolled');
+        } else {
+          nav.classList.remove('nav-scrolled');
+        }
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    if (menuBtn && menu) {
+      let isOpen = false;
+      const toggleMenu = (forceState) => {
+        isOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        if (menuLabel) menuLabel.textContent = isOpen ? 'Close' : 'Menu';
+
+        if (isOpen) {
+          menu.classList.remove('hidden');
+          menu.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        } else {
+          menu.classList.add('hidden');
+          menu.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+      };
+
+      menuBtn.addEventListener('click', () => toggleMenu());
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) toggleMenu(false);
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------
+     5. CUSTOM CURSOR & MAGNETIC BUTTONS
+  --------------------------------------------------------- */
+  function initCursorAndMagnets() {
+    const cursor = document.getElementById('custom-cursor');
+    const cursorLabel = document.getElementById('cursor-label');
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    if (cursor && isFinePointer) {
+      let mouseX = -100;
+      let mouseY = -100;
+      let curX = -100;
+      let curY = -100;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      }, { passive: true });
+
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target.closest('[data-cursor]');
+        if (target) {
+          const text = target.getAttribute('data-cursor');
+          if (cursorLabel) cursorLabel.textContent = text;
+          cursor.classList.add('cursor-expanded');
+        } else {
+          cursor.classList.remove('cursor-expanded');
+        }
+      });
+
+      const renderCursor = () => {
+        curX += (mouseX - curX) * 0.22;
+        curY += (mouseY - curY) * 0.22;
+        cursor.style.left = `${curX}px`;
+        cursor.style.top = `${curY}px`;
+        requestAnimationFrame(renderCursor);
+      };
+      requestAnimationFrame(renderCursor);
+    }
+
+    if (isFinePointer) {
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const relX = e.clientX - rect.left - rect.width / 2;
+          const relY = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${relX * 0.16}px, ${relY * 0.2}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------
+     6. INTRO LOADER, 3D HERO TILT & STAT COUNTERS (index.html)
+  --------------------------------------------------------- */
+  function initHomePage() {
+    const loader = document.getElementById('intro-loader');
+    const counterEl = document.getElementById('loader-counter');
+    const wordmarkEl = document.getElementById('loader-wordmark');
+    const skipBtn = document.getElementById('skip-loader');
+
+    const playHeroReveal = () => {
+      const lines = document.querySelectorAll('.reveal-line');
+      if (!lines.length) return;
+      if (window.gsap) {
+        gsap.fromTo(
+          lines,
+          { yPercent: 105, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: 'power3.out' }
+        );
+      }
+    };
+
+    if (loader) {
+      const alreadySeen = sessionStorage.getItem('cloudy_intro_done') === '1';
+      let dismissed = false;
+
+      const dismissLoader = () => {
+        if (dismissed) return;
+        dismissed = true;
+        sessionStorage.setItem('cloudy_intro_done', '1');
+        loader.style.transition = 'transform 0.65s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease';
+        loader.style.transform = 'translateY(-100%)';
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(() => {
+          loader.style.display = 'none';
+          playHeroReveal();
+        }, 420);
+      };
+
+      if (alreadySeen) {
+        loader.style.display = 'none';
+        playHeroReveal();
+      } else {
+        if (wordmarkEl) {
+          requestAnimationFrame(() => {
+            wordmarkEl.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+            wordmarkEl.classList.remove('translate-y-full');
+          });
+        }
+
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += Math.floor(Math.random() * 14) + 7;
+          if (progress >= 100) {
+            progress = 100;
+            if (counterEl) counterEl.textContent = '100';
+            clearInterval(interval);
+            setTimeout(dismissLoader, 240);
+          } else if (counterEl) {
+            counterEl.textContent = String(progress).padStart(3, '0');
+          }
+        }, 42);
+
+        if (skipBtn) skipBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearInterval(interval);
+          dismissLoader();
+        });
+        loader.addEventListener('click', () => {
+          clearInterval(interval);
+          dismissLoader();
+        });
+      }
+    }
+
+    // 3D Browser Card Tilt
+    const tiltCard = document.getElementById('hero-tilt-card');
+    if (tiltCard && window.matchMedia('(pointer: fine)').matches) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) translateY(-4px)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    }
+
+    // Animated Stat Counters
+    const counters = document.querySelectorAll('.stat-counter');
+    if (counters.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseFloat(el.dataset.target || '0');
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const duration = 1100;
+          const start = performance.now();
+
+          const step = (now) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = (target * eased).toFixed(decimals);
+            el.textContent = `${prefix}${val}${suffix}`;
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          observer.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+
+      counters.forEach((c) => obs.observe(c));
+    }
+  }
+
+  /* ---------------------------------------------------------
+     7. WORK PAGE: PORTFOLIO GRID, BEFORE/AFTER SLIDER & MODAL
+  --------------------------------------------------------- */
+  function initWorkPage() {
+    const grid = document.getElementById('projects-grid');
+    if (!grid) return;
+
+    let activeFilter = 'All';
+    let sortMode = 'Latest';
+
+    const renderProjects = () => {
+      let list = activeFilter === 'All'
+        ? [...PROJECTS]
+        : PROJECTS.filter((p) => p.category === activeFilter);
+
+      if (sortMode === 'Fastest') {
+        list.sort((a, b) => a.hours - b.hours);
+      } else {
+        list.sort((a, b) => b.dateOrder - a.dateOrder);
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const isLight = Boolean(p.light);
+        const cardSurface = isLight
+          ? `${p.bg} text-[#171717]`
+          : `bg-gradient-to-br ${p.bg} text-white`;
+        const borderSub = isLight ? 'border-black/10 text-black/60' : 'border-white/10 text-white/60';
+        const pillBg = isLight ? 'bg-black/10 text-[#171717]' : 'bg-white/10 text-white/90';
+
+        return `
+          <article class="group cursor-pointer" data-project-id="${p.id}" data-cursor="Case study">
+            <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
+              <div class="w-full h-full ${cardSurface} p-5 flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-25' : 'opacity-30 mix-blend-luminosity'}" loading="lazy" />
+                <div class="relative z-10 flex items-center justify-between text-xs">
+                  <span class="font-bold tracking-tight flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full" style="background:${p.accent}"></span>
+                    ${p.title}
+                  </span>
+                  <span class="px-2 py-0.5 rounded font-mono text-[9px] ${pillBg}">${p.badge}</span>
+                </div>
+                <div class="relative z-10 my-auto py-3">
+                  <h2 class="font-sans font-bold text-xl sm:text-2xl leading-[1.1] tracking-tight max-w-xs">${p.headline}</h2>
+                </div>
+                <div class="relative z-10 flex justify-between text-[10px] font-mono border-t ${borderSub} pt-2">
+                  <span>${p.sub}</span>
+                  <span>View →</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-medium text-ink group-hover:text-emerald transition-colors">${p.title}</span>
+              <span class="text-muted">${p.category} / Built in ${p.hours}h</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    renderProjects();
+
+    // Filter chips
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFilter = chip.getAttribute('data-filter') || 'All';
+        document.querySelectorAll('.filter-chip').forEach((c) => {
+          c.classList.remove('active', 'bg-emerald', 'text-bg');
+          c.classList.add('bg-white/[0.03]', 'border', 'border-white/10', 'text-muted');
+        });
+        chip.classList.add('active', 'bg-emerald', 'text-bg');
+        chip.classList.remove('bg-white/[0.03]', 'border', 'border-white/10', 'text-muted');
+        renderProjects();
+      });
+    });
+
+    // Sort toggle
+    const sortToggle = document.getElementById('sort-toggle');
+    const sortLabel = document.getElementById('sort-label');
+    if (sortToggle && sortLabel) {
+      sortToggle.addEventListener('click', () => {
+        sortMode = sortMode === 'Latest' ? 'Fastest' : 'Latest';
+        sortLabel.textContent = sortMode;
+        renderProjects();
+      });
+    }
+
+    // Card click -> Case Study Modal
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-project-id]');
+      if (card) openCaseStudy(card.getAttribute('data-project-id'));
+    });
+
+    // Before / After Interactive Slider
+    const baContainer = document.getElementById('ba-container');
+    const baBefore = document.getElementById('ba-before-layer');
+    const baDivider = document.getElementById('ba-divider');
+
+    if (baContainer && baBefore && baDivider) {
+      let percent = 50;
+      let dragging = false;
+
+      const setSlider = (pct) => {
+        percent = Math.max(5, Math.min(95, pct));
+        baBefore.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+        baDivider.style.left = `${percent}%`;
+        baContainer.setAttribute('aria-valuenow', String(Math.round(percent)));
+      };
+
+      const updateFromClientX = (clientX) => {
+        const rect = baContainer.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setSlider(pct);
+      };
+
+      baContainer.addEventListener('mousedown', (e) => {
+        dragging = true;
+        updateFromClientX(e.clientX);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (dragging) updateFromClientX(e.clientX);
+      });
+      window.addEventListener('mouseup', () => {
+        dragging = false;
+      });
+
+      baContainer.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) updateFromClientX(e.touches[0].clientX);
+      }, { passive: true });
+      baContainer.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) updateFromClientX(e.touches[0].clientX);
+      }, { passive: true });
+
+      baContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') setSlider(percent - 5);
+        if (e.key === 'ArrowRight') setSlider(percent + 5);
+      });
+    }
+
+    // Case Study Modal Logic
+    const modal = document.getElementById('case-modal');
+    const backdrop = document.getElementById('case-modal-backdrop');
+    const closeBtn = document.getElementById('case-modal-close');
+
+    const closeModal = () => {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    window.openCaseStudy = (projectId) => {
+      const p = PROJECTS.find((item) => item.id === projectId) || PROJECTS[0];
+      if (!modal || !p) return;
+
+      document.getElementById('case-modal-category').textContent = p.category;
+      document.getElementById('case-modal-time').textContent = `Built in ${p.hours}h`;
+      document.getElementById('case-modal-title').textContent = p.title;
+      document.getElementById('case-modal-brief').textContent = p.brief;
+      document.getElementById('case-modal-built').textContent = p.built;
+
+      const techEl = document.getElementById('case-modal-tech');
+      techEl.innerHTML = p.tech.map((t) =>
+        `<span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 font-mono text-[11px] text-ink">${t}</span>`
+      ).join('');
+
+      const galleryEl = document.getElementById('case-modal-gallery');
+      galleryEl.innerHTML = `
+        <div class="rounded-xl border border-white/10 bg-bg p-4 flex flex-col justify-between min-h-[150px]">
+          <span class="font-mono text-[10px] uppercase text-emerald">01 / Hero Architecture</span>
+          <p class="text-sm font-medium text-ink mt-2">${p.headline}</p>
+          <span class="font-mono text-[10px] text-muted mt-3">${p.sub}</span>
+        </div>
+        <div class="rounded-xl border border-white/10 overflow-hidden min-h-[150px] relative">
+          <img src="${p.image}" alt="${p.title} visual" class="w-full h-full object-cover" />
+        </div>
+        <div class="rounded-xl border border-white/10 bg-bg p-4 flex flex-col justify-between min-h-[150px]">
+          <span class="font-mono text-[10px] uppercase text-emerald">03 / Performance</span>
+          <div class="font-sans font-bold text-3xl text-ink mt-2">99<span class="text-emerald text-lg">/100</span></div>
+          <span class="font-mono text-[10px] text-muted mt-3">Mobile-first · Zero monthly fees</span>
+        </div>
+      `;
+
+      const orderBtn = document.getElementById('case-modal-order-btn');
+      if (orderBtn) {
+        orderBtn.onclick = () => {
+          sessionStorage.setItem('cloudy_prefill', JSON.stringify({
+            package: `${p.category} build (like ${p.title})`
+          }));
+          window.location.href = 'order.html';
+        };
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    // Check URL query ?project=...
+    const params = new URLSearchParams(window.location.search);
+    const requestedProject = params.get('project');
+    if (requestedProject) {
+      openCaseStudy(requestedProject);
+    }
+  }
+
+  /* ---------------------------------------------------------
+     8. PRICING PAGE & INTERACTIVE QUOTE CONFIGURATOR
+  --------------------------------------------------------- */
+  function initPricingPage() {
+    const colsContainer = document.getElementById('pricing-columns');
+    const tierPillsEl = document.getElementById('quote-tier-pills');
+    const addonPillsEl = document.getElementById('quote-addon-pills');
+    const totalNumberEl = document.getElementById('quote-total-number');
+    const deliveryDateEl = document.getElementById('quote-delivery-date');
+    const applyBtn = document.getElementById('apply-quote-btn');
+
+    if (!colsContainer) return;
+
+    let selectedTierId = 'standard';
+    const selectedAddons = new Set();
+
+    // Render 3 Pricing Columns
+    colsContainer.innerHTML = PRICING_TIERS.map((tier, idx) => {
+      const borderClass = idx < 2 ? 'lg:border-r border-b lg:border-b-0 border-white/10' : '';
+      const highlightBg = tier.featured ? 'bg-white/[0.025]' : '';
+      return `
+        <div class="p-7 sm:p-10 ${borderClass} ${highlightBg} flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-xs uppercase tracking-widest ${tier.featured ? 'text-emerald' : 'text-muted'}">${tier.name}</span>
+              ${tier.featured ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-[10px] text-emerald">Most popular</span>' : ''}
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-sans font-bold text-5xl sm:text-6xl tracking-tight text-ink">$${tier.price}</span>
+              <span class="font-mono text-xs text-muted">one-time · ${tier.delivery}</span>
+            </div>
+            <p class="mt-3 text-sm text-muted">${tier.tagline}</p>
+
+            <ul class="mt-7 space-y-3 text-sm text-ink/90 hairline-t pt-6">
+              ${tier.features.map((f) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald font-mono text-xs mt-0.5">✓</span>
+                  <span>${f}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <button type="button" data-select-tier="${tier.id}" class="w-full py-3.5 rounded-full font-sans font-medium text-sm transition-colors ${tier.featured ? 'bg-emerald text-bg hover:opacity-90' : 'border border-white/20 text-ink hover:border-emerald hover:text-emerald'}">
+              Select ${tier.name} →
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const updateQuoteUI = () => {
+      const tier = PRICING_TIERS.find((t) => t.id === selectedTierId) || PRICING_TIERS[1];
+      let total = tier.price;
+      selectedAddons.forEach((id) => {
+        const found = PRICING_ADDONS.find((a) => a.id === id);
+        if (found) total += found.price;
+      });
+
+      if (totalNumberEl) totalNumberEl.textContent = String(total);
+      if (deliveryDateEl) {
+        if (selectedAddons.has('rush')) {
+          deliveryDateEl.textContent = 'Estimated delivery: Within 12 hours (Priority)';
+        } else if (tier.id === 'pro') {
+          deliveryDateEl.textContent = 'Estimated delivery: Within 48 hours';
+        } else {
+          deliveryDateEl.textContent = 'Estimated delivery: Tomorrow (24h)';
+        }
+      }
+
+      if (tierPillsEl) {
+        tierPillsEl.innerHTML = PRICING_TIERS.map((t) => {
+          const active = t.id === selectedTierId;
+          return `
+            <button type="button" data-quote-tier="${t.id}" class="px-4 py-2 rounded-full text-xs font-mono transition-all ${active ? 'bg-emerald text-bg font-semibold' : 'bg-white/[0.03] border border-white/10 text-muted hover:text-ink'}">
+              ${t.name} ($${t.price})
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (addonPillsEl) {
+        addonPillsEl.innerHTML = PRICING_ADDONS.map((a) => {
+          const active = selectedAddons.has(a.id);
+          return `
+            <button type="button" data-quote-addon="${a.id}" class="px-3.5 py-2 rounded-full text-xs font-mono transition-all ${active ? 'bg-emerald/20 border border-emerald text-emerald' : 'bg-white/[0.03] border border-white/10 text-muted hover:text-ink'}">
+              ${active ? '✓ ' : '+ '}${a.label}
+            </button>
+          `;
+        }).join('');
+      }
+    };
+
+    updateQuoteUI();
+
+    colsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-select-tier]');
+      if (!btn) return;
+      selectedTierId = btn.getAttribute('data-select-tier');
+      updateQuoteUI();
+      const builder = document.getElementById('quote-builder');
+      if (builder) builder.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    if (tierPillsEl) {
+      tierPillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-quote-tier]');
+        if (!btn) return;
+        selectedTierId = btn.getAttribute('data-quote-tier');
+        updateQuoteUI();
+      });
+    }
+
+    if (addonPillsEl) {
+      addonPillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-quote-addon]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-quote-addon');
+        if (selectedAddons.has(id)) selectedAddons.delete(id);
+        else selectedAddons.add(id);
+        updateQuoteUI();
+      });
+    }
+
+    if (applyBtn) {
+      applyBtn.addEventListener('click', () => {
+        const tier = PRICING_TIERS.find((t) => t.id === selectedTierId) || PRICING_TIERS[1];
+        const addonLabels = Array.from(selectedAddons).map((id) => {
+          const found = PRICING_ADDONS.find((a) => a.id === id);
+          return found ? found.label : '';
+        }).filter(Boolean);
+
+        const total = totalNumberEl ? totalNumberEl.textContent : tier.price;
+        sessionStorage.setItem('cloudy_prefill', JSON.stringify({
+          package: `${tier.name} ($${total} est.${addonLabels.length ? ' + ' + addonLabels.join(', ') : ''})`
+        }));
+        window.location.href = 'order.html';
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------
+     9. PROCESS TIMELINE & FAQ ACCORDION (process.html)
+  --------------------------------------------------------- */
+  function initProcessAndFaqPage() {
+    const stepsContainer = document.getElementById('process-steps-container');
+    const progressLine = document.getElementById('process-progress-line');
+    const steps = document.querySelectorAll('.process-step');
+
+    if (stepsContainer && progressLine && steps.length) {
+      const updateStepsOnScroll = () => {
+        const rect = stepsContainer.getBoundingClientRect();
+        const viewMid = window.innerHeight * 0.55;
+        const pct = Math.max(0, Math.min(100, ((viewMid - rect.top) / rect.height) * 100));
+        progressLine.style.height = `${pct}%`;
+
+        steps.forEach((step) => {
+          const sRect = step.getBoundingClientRect();
+          const dot = step.querySelector('.step-dot');
+          if (sRect.top <= viewMid) {
+            step.classList.remove('opacity-60');
+            if (dot) {
+              dot.classList.remove('border-white/25');
+              dot.classList.add('border-emerald', 'bg-emerald');
+            }
+          } else {
+            step.classList.add('opacity-60');
+            if (dot) {
+              dot.classList.add('border-white/25');
+              dot.classList.remove('border-emerald', 'bg-emerald');
+            }
+          }
+        });
+      };
+
+      updateStepsOnScroll();
+      window.addEventListener('scroll', updateStepsOnScroll, { passive: true });
+    }
+
+    const faqList = document.getElementById('faq-list');
+    if (faqList) {
+      faqList.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="border-b border-white/10">
+          <button type="button" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left group">
+            <span class="font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors">${item.q}</span>
+            <span class="faq-icon font-mono text-lg text-emerald shrink-0 transition-transform duration-200">${idx === 0 ? '−' : '+'}</span>
+          </button>
+          <div class="faq-answer ${idx === 0 ? '' : 'hidden'} pb-6 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+
+      faqList.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.faq-trigger');
+        if (!trigger) return;
+        const expanded = trigger.getAttribute('aria-expanded') === 'true';
+        const answer = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.faq-icon');
+
+        trigger.setAttribute('aria-expanded', String(!expanded));
+        if (answer) answer.classList.toggle('hidden', expanded);
+        if (icon) icon.textContent = expanded ? '+' : '−';
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------
+     10. ORDER CHAT INTAKE FLOW (order.html)
+  --------------------------------------------------------- */
+  function initOrderChat() {
+    const messagesEl = document.getElementById('chat-messages');
+    const controlsEl = document.getElementById('chat-controls');
+    const resetBtn = document.getElementById('chat-reset-btn');
+    if (!messagesEl || !controlsEl) return;
+
+    const QUESTIONS = [
+      {
+        key: 'package',
+        prompt: 'Hey! What kind of site or package are we building?',
+        placeholder: 'Or type custom idea (e.g. Minecraft server hub)...',
+        options: ['Starter ($10)', 'Standard ($20)', 'Pro / Storefront ($35)', 'Discord Server Hub']
+      },
+      {
+        key: 'brand',
+        prompt: 'Nice. What is the name of your brand, server, or project?',
+        placeholder: 'e.g. Nova Network, Palmer, Alex...',
+        options: []
+      },
+      {
+        key: 'vibe',
+        prompt: 'What aesthetic or vibe fits best? (Or drop reference links)',
+        placeholder: 'Paste reference URLs or describe colours...',
+        options: ['Dark & Minimal', 'Neon / Gaming', 'Editorial Light', 'Clean Glassmorphism']
+      },
+      {
+        key: 'features',
+        prompt: 'What sections or features should be included?',
+        placeholder: 'e.g. Hero, pricing cards, Discord widget, shop...',
+        options: ['Landing + Social Links', 'Multi-section + Gallery', 'Storefront + Cart', 'Status / Docs Hub']
+      },
+      {
+        key: 'contact',
+        prompt: 'Last one — what is your Discord username or email so I can send your 24h preview?',
+        placeholder: 'e.g. username or you@email.com',
+        options: []
+      }
+    ];
+
+    let stepIndex = 0;
+    let answers = {};
+
+    const appendBubble = (sender, text) => {
+      const wrap = document.createElement('div');
+      wrap.className = sender === 'studio' ? 'flex items-start gap-3' : 'flex justify-end';
+
+      if (sender === 'studio') {
+        wrap.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-emerald/15 border border-emerald/40 text-emerald font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">c.</div>
+          <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-white/[0.04] border border-white/10 text-sm text-ink max-w-[85%] leading-relaxed">
+            ${escapeHtml(text)}
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <div class="px-4 py-3 rounded-2xl rounded-tr-sm bg-emerald text-bg font-medium text-sm max-w-[85%] leading-relaxed">
+            ${escapeHtml(text)}
+          </div>
+        `;
+      }
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    };
+
+    const escapeHtml = (str) =>
+      String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+
+    const submitAnswer = (value) => {
+      const clean = value.trim();
+      if (!clean) return;
+      const currentQ = QUESTIONS[stepIndex];
+      answers[currentQ.key] = clean;
+      appendBubble('user', clean);
+      stepIndex += 1;
+
+      if (stepIndex < QUESTIONS.length) {
+        setTimeout(() => {
+          appendBubble('studio', QUESTIONS[stepIndex].prompt);
+          renderControls();
+        }, 220);
+      } else {
+        setTimeout(() => {
+          appendBubble('studio', 'All set! Your project brief is ready below. Copy it and DM cloudy.uk on Discord, or send directly via email:');
+          renderSummary();
+        }, 240);
+      }
+    };
+
+    const renderControls = () => {
+      const q = QUESTIONS[stepIndex];
+      if (!q) return;
+
+      const pillsHtml = q.options.length
+        ? `<div class="flex flex-wrap gap-2 mb-3">
+            ${q.options.map((opt) => `
+              <button type="button" data-chat-option="${escapeHtml(opt)}" class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/12 hover:border-emerald hover:text-emerald text-xs font-mono text-ink transition-colors">
+                ${escapeHtml(opt)}
+              </button>
+            `).join('')}
+          </div>`
+        : '';
+
+      controlsEl.innerHTML = `
+        ${pillsHtml}
+        <form id="chat-input-form" class="flex items-center gap-2.5">
+          <input id="chat-text-input" type="text" required placeholder="${escapeHtml(q.placeholder)}" class="flex-1 bg-bg border border-white/15 focus:border-emerald rounded-full px-4 py-2.5 text-sm text-ink placeholder:text-muted outline-none transition-colors" />
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity shrink-0">
+            Send →
+          </button>
+        </form>
+      `;
+
+      controlsEl.querySelectorAll('[data-chat-option]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          submitAnswer(btn.getAttribute('data-chat-option'));
+        });
+      });
+
+      const form = document.getElementById('chat-input-form');
+      const input = document.getElementById('chat-text-input');
+      if (form && input) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          submitAnswer(input.value);
+        });
+      }
+    };
+
+    const renderSummary = () => {
+      const briefText = [
+        `NEW PROJECT BRIEF — cloudy.uk`,
+        `• Package / Type: ${answers.package || 'Custom'}`,
+        `• Brand / Project: ${answers.brand || 'N/A'}`,
+        `• Aesthetic / Refs: ${answers.vibe || 'N/A'}`,
+        `• Sections / Features: ${answers.features || 'N/A'}`,
+        `• Client Contact: ${answers.contact || 'N/A'}`
+      ].join('\n');
+
+      const mailtoHref = `mailto:cloudybuck22@gmail.com?subject=${encodeURIComponent(
+        `New Website Project: ${answers.brand || 'cloudy.uk'}`
+      )}&body=${encodeURIComponent(briefText)}`;
+
+      controlsEl.innerHTML = `
+        <div class="space-y-4">
+          <pre class="p-4 rounded-xl bg-bg border border-white/10 font-mono text-xs text-ink/90 whitespace-pre-wrap leading-relaxed">${escapeHtml(briefText)}</pre>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="copy-brief-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
+              <span>Copy brief &amp; Discord (cloudy.uk)</span>
+            </button>
+            <a href="${mailtoHref}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-ink font-sans font-medium text-sm hover:border-emerald transition-colors">
+              <span>Send via Email ↗</span>
+            </a>
+          </div>
+        </div>
+      `;
+
+      const copyBriefBtn = document.getElementById('copy-brief-btn');
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener('click', () => {
+          copyText(briefText, 'Brief copied! Paste in Discord DM to cloudy.uk');
+        });
+      }
+    };
+
+    const startChat = () => {
+      stepIndex = 0;
+      answers = {};
+      messagesEl.innerHTML = '';
+
+      const prefillRaw = sessionStorage.getItem('cloudy_prefill');
+      if (prefillRaw) {
+        try {
+          const prefill = JSON.parse(prefillRaw);
+          sessionStorage.removeItem('cloudy_prefill');
+          if (prefill.package) {
+            appendBubble('studio', QUESTIONS[0].prompt);
+            answers.package = prefill.package;
+            appendBubble('user', prefill.package);
+            stepIndex = 1;
+            appendBubble('studio', QUESTIONS[1].prompt);
+            renderControls();
+            return;
+          }
+        } catch (_) {}
+      }
+
+      appendBubble('studio', QUESTIONS[0].prompt);
+      renderControls();
+    };
+
+    if (resetBtn) resetBtn.addEventListener('click', startChat);
+    startChat();
+  }
+
+  /* ---------------------------------------------------------
+     INIT ALL
+  --------------------------------------------------------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    initLondonClock();
+    initNavigation();
+    initCursorAndMagnets();
+    initHomePage();
+    initWorkPage();
+    initPricingPage();
+    initProcessAndFaqPage();
+    initOrderChat();
+  });
+})();

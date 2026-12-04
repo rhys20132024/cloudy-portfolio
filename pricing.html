@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing &amp; Quote Configurator — cloudy.uk®</title>
+  <meta name="description" content="Simple one-time pricing starting at $10. Build an instant custom quote with optional add-ons." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2310E39A'/%3E%3Cg fill='%230A0A0B'%3E%3Ccircle cx='152' cy='290' r='78'/%3E%3Ccircle cx='250' cy='206' r='98'/%3E%3Ccircle cx='352' cy='282' r='86'/%3E%3Crect x='152' y='250' width='200' height='118'/%3E%3C/g%3E%3Cg fill='none' stroke='%2310E39A' stroke-width='23' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='204 252 160 286 204 320'/%3E%3Cline x1='272' y1='234' x2='240' y2='338'/%3E%3Cpolyline points='308 252 352 286 308 320'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <meta property="og:title" content="Pricing — cloudy.uk®" />
+  <meta property="og:description" content="One-time rates from $10. Zero monthly subscriptions." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#10E39A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0A0A0B',
+            surface: '#111113',
+            ink: '#F2F0EA',
+            muted: '#8A8A85',
+            emerald: {
+              DEFAULT: '#10E39A',
+              dim: 'rgba(16, 227, 154, 0.14)',
+            },
+          },
+          fontFamily: {
+            sans: ['"Inter Tight"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
+
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <div id="custom-cursor" class="hidden md:flex items-center justify-center w-3 h-3 rounded-full bg-emerald text-bg font-mono text-[10px] font-semibold uppercase tracking-wider select-none" aria-hidden="true">
+    <span id="cursor-label" class="opacity-0 transition-opacity duration-200 whitespace-nowrap"></span>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[110] translate-y-6 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#151618] border border-white/15 shadow-2xl text-xs font-mono text-ink">
+      <span class="w-2 h-2 rounded-full bg-emerald shrink-0"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================== -->
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
+      <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0" data-cursor="Home">
+        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="work.html" class="hover:text-ink transition-colors py-1">Work</a>
+        <a href="pricing.html" aria-current="page" class="text-emerald font-medium py-1">Pricing</a>
+        <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
+        <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-4 lg:gap-6 shrink-0">
+        <a href="order.html" data-cursor="Book" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-ink whitespace-nowrap">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
+          </span>
+          <span>Live — 2 slots open this week</span>
+        </a>
+        <div class="hidden lg:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
+          London <span id="nav-clock" class="text-ink">11:02:00</span>
+        </div>
+      </div>
+
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
+        <span id="mobile-menu-label">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
+    <nav class="flex flex-col gap-4" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Home</a>
+      <a href="work.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Work</a>
+      <a href="pricing.html" aria-current="page" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald">Pricing</a>
+      <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process &amp; FAQ</a>
+      <a href="order.html" class="mobile-nav-link font-serif italic text-4xl text-emerald mt-2">Start a project →</a>
+    </nav>
+
+    <div class="space-y-4 hairline-t pt-6">
+      <div class="flex items-center justify-between text-xs font-mono text-muted">
+        <span class="inline-flex items-center gap-2 text-ink">
+          <span class="w-2 h-2 rounded-full bg-emerald"></span>
+          2 slots open this week
+        </span>
+        <span>London <span id="mobile-clock" class="text-ink">11:02</span></span>
+      </div>
+      <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">
+        Copy Discord: cloudy.uk
+      </button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================
+         PRICING + QUOTE CONFIGURATOR
+    ========================================================== -->
+    <section class="pt-28 md:pt-36 pb-20 md:pb-28">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div class="mb-14">
+          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-3">Transparent rates</div>
+          <h1 class="font-sans font-bold text-4xl sm:text-6xl tracking-[-0.035em] text-ink">
+            Simple pricing. <span class="font-serif italic font-normal">No subscriptions.</span>
+          </h1>
+        </div>
+
+        <!-- Three Pricing Columns -->
+        <div id="pricing-columns" class="grid grid-cols-1 lg:grid-cols-3 border-t border-b border-white/10"></div>
+
+        <!-- Interactive Quote Configurator -->
+        <div id="quote-builder" class="mt-12 glass-panel rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald mb-1">Quote configurator</div>
+                <h2 class="font-sans font-semibold text-2xl text-ink">Build your estimate</h2>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2.5">1. Choose package</label>
+                <div id="quote-tier-pills" class="flex flex-wrap gap-2.5"></div>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2.5">2. Optional add-ons</label>
+                <div id="quote-addon-pills" class="flex flex-wrap gap-2.5"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 lg:hairline-l lg:pl-10 flex flex-col justify-between space-y-6">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Estimated total</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-sans font-bold text-6xl sm:text-7xl tracking-tighter text-ink tabular-nums">
+                    $<span id="quote-total-number">20</span>
+                  </span>
+                  <span class="font-mono text-xs text-muted">USD · one-time</span>
+                </div>
+                <div class="mt-3 inline-flex items-center gap-2 text-xs font-mono text-emerald">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
+                  <span id="quote-delivery-date">Estimated delivery: Tomorrow</span>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button id="apply-quote-btn" type="button" data-cursor="Order" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-bg font-sans font-medium text-sm hover:bg-emerald transition-colors">
+                  <span>Continue with this quote</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="hairline-t pt-12 pb-6 sm:pb-10">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div class="py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" data-copy="cloudy.uk" data-cursor="Copy" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+                <rect width="512" height="512" rx="116" fill="#10E39A"/>
+                <g fill="#0A0A0B">
+                  <circle cx="152" cy="290" r="78"/>
+                  <circle cx="250" cy="206" r="98"/>
+                  <circle cx="352" cy="282" r="86"/>
+                  <rect x="152" y="250" width="200" height="118"/>
+                </g>
+                <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="204 252 160 286 204 320"/>
+                  <line x1="272" y1="234" x2="240" y2="338"/>
+                  <polyline points="308 252 352 286 308 320"/>
+                </g>
+              </svg>
+              <span>Discord: cloudy.uk</span>
+              <span class="text-muted text-[10px]">[Copy]</span>
+            </button>
+            <a href="mailto:cloudybuck22@gmail.com" class="font-mono text-muted hover:text-ink transition-colors">
+              cloudybuck22@gmail.com
+            </a>
+          </div>
+
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6 text-muted">
+            <a href="work.html" class="hover:text-ink transition-colors">Work</a>
+            <a href="pricing.html" aria-current="page" class="text-emerald font-medium">Pricing</a>
+            <a href="process.html" class="hover:text-ink transition-colors">Process</a>
+            <a href="process.html#faq" class="hover:text-ink transition-colors">FAQ</a>
+            <a href="order.html" class="hover:text-ink transition-colors">Order</a>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
+            <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
+            <span>© 2026 cloudy.uk</span>
+            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top ↑</a>
+          </div>
+        </div>
+
+        <div class="pt-6 sm:pt-8 select-none text-center overflow-hidden" aria-hidden="true">
+          <div class="footer-wordmark font-sans font-bold text-ink tracking-[-0.045em] inline-block">
+            cloudy.uk
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>

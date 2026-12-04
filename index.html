@@ -1,1 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cloudy.uk® — Custom Hand-Coded Websites Delivered in 24 Hours</title>
+  <meta name="description" content="Custom hand-coded, mobile-first websites from $10, delivered in 24 hours. Zero monthly fees. Orders via Discord (cloudy.uk) or email." />
 
+  <!-- Favicon & App Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2310E39A'/%3E%3Cg fill='%230A0A0B'%3E%3Ccircle cx='152' cy='290' r='78'/%3E%3Ccircle cx='250' cy='206' r='98'/%3E%3Ccircle cx='352' cy='282' r='86'/%3E%3Crect x='152' y='250' width='200' height='118'/%3E%3C/g%3E%3Cg fill='none' stroke='%2310E39A' stroke-width='23' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='204 252 160 286 204 320'/%3E%3Cline x1='272' y1='234' x2='240' y2='338'/%3E%3Cpolyline points='308 252 352 286 308 320'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Discord Embed Meta Tags -->
+  <meta property="og:title" content="cloudy.uk® — Websites that look expensive. Delivered in 24 hours." />
+  <meta property="og:description" content="Hand-coded, mobile-first websites from $10. Zero subscriptions. Yours to keep." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#10E39A" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0A0A0B',
+            surface: '#111113',
+            ink: '#F2F0EA',
+            muted: '#8A8A85',
+            emerald: {
+              DEFAULT: '#10E39A',
+              dim: 'rgba(16, 227, 154, 0.14)',
+            },
+          },
+          fontFamily: {
+            sans: ['"Inter Tight"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles & Script -->
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
+
+  <!-- Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor" class="hidden md:flex items-center justify-center w-3 h-3 rounded-full bg-emerald text-bg font-mono text-[10px] font-semibold uppercase tracking-wider select-none" aria-hidden="true">
+    <span id="cursor-label" class="opacity-0 transition-opacity duration-200 whitespace-nowrap"></span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[110] translate-y-6 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#151618] border border-white/15 shadow-2xl text-xs font-mono text-ink">
+      <span class="w-2 h-2 rounded-full bg-emerald shrink-0"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Intro Loader (Once per session) -->
+  <div id="intro-loader" class="fixed inset-0 z-[120] bg-bg flex flex-col justify-between p-6 md:p-10 cursor-pointer" role="dialog" aria-label="Loading cloudy.uk">
+    <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+      <span class="inline-flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>cloudy.uk® — Studio</span>
+      </span>
+      <button id="skip-loader" type="button" class="hover:text-ink transition-colors underline underline-offset-4">Skip</button>
+    </div>
+    <div class="my-auto overflow-hidden">
+      <div id="loader-wordmark" class="flex items-center gap-3 sm:gap-6 font-sans font-bold text-ink tracking-[-0.04em] text-4xl sm:text-7xl md:text-9xl translate-y-full">
+        <svg class="w-10 h-10 sm:w-16 sm:h-16 md:w-24 md:h-24 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>CLOUDY<span class="text-emerald">.</span></span>
+      </div>
+    </div>
+    <div class="flex items-end justify-between hairline-t pt-4">
+      <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Hand-coded digital craft</span>
+      <div class="font-mono text-2xl md:text-4xl font-medium tabular-nums text-ink">
+        <span id="loader-counter">000</span><span class="text-emerald">%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================== -->
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
+      <a href="index.html" aria-current="page" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0" data-cursor="Home">
+        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="work.html" class="hover:text-ink transition-colors py-1">Work</a>
+        <a href="pricing.html" class="hover:text-ink transition-colors py-1">Pricing</a>
+        <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
+        <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-4 lg:gap-6 shrink-0">
+        <a href="order.html" data-cursor="Book" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-ink whitespace-nowrap">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
+          </span>
+          <span>Live — 2 slots open this week</span>
+        </a>
+        <div class="hidden lg:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
+          London <span id="nav-clock" class="text-ink">11:02:00</span>
+        </div>
+      </div>
+
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
+        <span id="mobile-menu-label">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
+    <nav class="flex flex-col gap-4" aria-label="Mobile Navigation">
+      <a href="index.html" aria-current="page" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald">Home</a>
+      <a href="work.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Work</a>
+      <a href="pricing.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Pricing</a>
+      <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process &amp; FAQ</a>
+      <a href="order.html" class="mobile-nav-link font-serif italic text-4xl text-emerald mt-2">Start a project →</a>
+    </nav>
+
+    <div class="space-y-4 hairline-t pt-6">
+      <div class="flex items-center justify-between text-xs font-mono text-muted">
+        <span class="inline-flex items-center gap-2 text-ink">
+          <span class="w-2 h-2 rounded-full bg-emerald"></span>
+          2 slots open this week
+        </span>
+        <span>London <span id="mobile-clock" class="text-ink">11:02</span></span>
+      </div>
+      <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">
+        Copy Discord: cloudy.uk
+      </button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="relative pt-24 md:pt-32 pb-6">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-start relative z-20">
+          <!-- Left Column -->
+          <div class="lg:col-span-5 pt-2 md:pt-4">
+            <h1 class="font-serif text-[2.95rem] sm:text-[4.25rem] xl:text-[4.85rem] leading-[1.06] tracking-[-0.02em] text-ink font-normal">
+              <span class="reveal-mask"><span class="reveal-line">Websites that</span></span>
+              <span class="reveal-mask"><span class="reveal-line"><em class="italic text-ink">look expensive.</em></span></span>
+              <span class="reveal-mask"><span class="reveal-line">Delivered in 24 hours.</span></span>
+            </h1>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="order.html" data-cursor="Start" class="magnetic-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-bg font-sans font-medium text-sm tracking-tight hover:bg-emerald transition-colors duration-200">
+                <span>Start a project</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="work.html" data-cursor="Explore" class="magnetic-btn inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/20 text-ink font-sans font-medium text-sm tracking-tight hover:border-ink transition-colors duration-200">
+                See the work
+              </a>
+            </div>
+          </div>
+
+          <!-- Center Column: Floating 3D Browser Window -->
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end lg:-mb-24 xl:-mb-32 z-30" style="perspective: 1200px;">
+            <div class="absolute -inset-4 bg-emerald/20 blur-3xl rounded-full opacity-70 pointer-events-none" aria-hidden="true"></div>
+
+            <div id="hero-tilt-card" data-cursor="Live UI" class="hero-browser-glass w-full max-w-[460px] rounded-2xl overflow-hidden transition-transform duration-200 ease-out">
+              <div class="px-4 py-2.5 flex items-center justify-between border-b border-white/10 bg-black/30">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                </div>
+                <div class="hidden sm:flex items-center gap-4 text-[10px] text-muted font-sans">
+                  <span>Products</span>
+                  <span>About</span>
+                  <span>Journal</span>
+                </div>
+                <span class="font-mono text-[10px] text-muted">Cart (0)</span>
+              </div>
+
+              <div class="grid grid-cols-12 min-h-[250px] sm:min-h-[275px]">
+                <div class="col-span-7 p-4 sm:p-5 flex flex-col justify-between bg-[#141716]/90">
+                  <div>
+                    <div class="font-sans font-semibold text-xs text-ink tracking-tight mb-4">aura</div>
+                    <h2 class="font-serif text-2xl sm:text-[28px] leading-[1.04] text-ink">
+                      A calmer<br /><em class="italic">brighter you.</em>
+                    </h2>
+                    <p class="mt-2 text-[10px] leading-relaxed text-muted max-w-[190px]">
+                      Intentional essentials for a calmer everyday.
+                    </p>
+                    <span class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-bg text-[10px] font-medium">
+                      Shop collection →
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-white/10">
+                    <div class="aspect-square rounded bg-[#212523] overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=200&q=75" alt="Minimal ceramic vessel" class="w-full h-full object-cover opacity-85" />
+                    </div>
+                    <div class="aspect-square rounded bg-[#212523] overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=200&q=75" alt="Textured linen stack" class="w-full h-full object-cover opacity-85" />
+                    </div>
+                    <div class="aspect-square rounded bg-[#212523] overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=200&q=75" alt="Warm interior object" class="w-full h-full object-cover opacity-85" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-span-5 relative bg-[#1E2220] overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=500&q=80" alt="Botanical branch in minimalist stoneware" class="w-full h-full object-cover brightness-95" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                  <div class="absolute bottom-3 left-3 right-3 text-[9px] font-sans leading-tight text-ink/90">
+                    Less clutter.<br />
+                    <span class="text-muted">— More living.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="lg:col-span-2 flex flex-row lg:flex-col justify-between lg:items-end text-left lg:text-right pt-2 gap-6">
+            <p class="text-xs sm:text-[13px] leading-relaxed text-muted max-w-[190px]">
+              From <span class="text-ink font-medium">$10</span> — hand-coded,<br class="hidden sm:inline" />
+              mobile-first, yours to keep.
+            </p>
+
+            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted space-y-1">
+              <div>CLEAN</div>
+              <div>FAST</div>
+              <div>TIMELESS</div>
+              <div class="text-emerald pt-1">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giant Edge-to-Edge Wordmark -->
+        <div class="relative z-10 mt-6 lg:mt-8 select-none overflow-hidden">
+          <div class="flex items-baseline justify-center lg:justify-between w-full">
+            <span class="hero-wordmark font-sans font-bold text-ink uppercase inline-block text-center lg:text-left">
+              CLOUDY<sup class="font-sans font-normal text-[0.14em] align-super ml-1 text-ink/90">®</sup>
+            </span>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="hairline-t mt-4 pt-6 pb-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-y-6">
+          <div class="lg:col-span-3 hairline-r pr-4">
+            <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
+              <span class="stat-counter" data-target="10" data-suffix="+">10+</span>
+            </div>
+            <div class="mt-1 text-xs text-muted">sites shipped</div>
+          </div>
+
+          <div class="lg:col-span-3 sm:hairline-r pl-5 sm:pl-6 pr-4">
+            <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
+              <span class="stat-counter" data-target="24" data-suffix="h">24h</span>
+            </div>
+            <div class="mt-1 text-xs text-muted">first preview</div>
+          </div>
+
+          <div class="lg:col-span-3 hairline-r lg:pl-6 pr-4">
+            <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
+              <span class="stat-counter" data-target="4.9" data-decimals="1" data-suffix="/5">4.9/5</span>
+            </div>
+            <div class="mt-1 text-xs text-muted">rating</div>
+          </div>
+
+          <div class="lg:col-span-2 pl-5 sm:pl-6 pr-4">
+            <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
+              <span class="stat-counter" data-prefix="$" data-target="0">$0</span>
+            </div>
+            <div class="mt-1 text-xs text-muted">monthly fees</div>
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-1 flex-col items-end justify-center font-mono text-[9px] leading-[1.35] tracking-[0.16em] uppercase text-muted text-right">
+            <span>SMALL</span>
+            <span>IDEAS</span>
+            <span class="text-ink">BIGGER</span>
+            <span>TOMORROW</span>
+          </div>
+        </div>
+
+        <!-- Bottom Micro-Bar -->
+        <div class="hairline-t pt-3 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+          <span>Custom websites for a brighter internet</span>
+          <span class="shrink-0">London, UK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PURE CSS SEAMLESS MARQUEE STRIP
+    ========================================================== -->
+    <section aria-label="What we build" class="marquee-wrapper relative hairline-t hairline-b py-5 bg-white/[0.015] overflow-hidden select-none">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-14 sm:w-28 bg-gradient-to-r from-bg to-transparent z-10" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-14 sm:w-28 bg-gradient-to-l from-bg to-transparent z-10" aria-hidden="true"></div>
+
+      <div id="velocity-marquee">
+        <div class="marquee-track flex items-center shrink-0 gap-8 pr-8 font-sans text-lg sm:text-2xl font-medium tracking-tight text-ink/90">
+          <span>Discord server hubs</span><span class="text-emerald">•</span>
+          <span>Storefronts</span><span class="text-emerald">•</span>
+          <span>Creator pages</span><span class="text-emerald">•</span>
+          <span>SaaS landings</span><span class="text-emerald">•</span>
+          <span>Status dashboards</span><span class="text-emerald">•</span>
+          <span>Portfolios</span><span class="text-emerald">•</span>
+        </div>
+        <div class="marquee-track flex items-center shrink-0 gap-8 pr-8 font-sans text-lg sm:text-2xl font-medium tracking-tight text-ink/90" aria-hidden="true">
+          <span>Discord server hubs</span><span class="text-emerald">•</span>
+          <span>Storefronts</span><span class="text-emerald">•</span>
+          <span>Creator pages</span><span class="text-emerald">•</span>
+          <span>SaaS landings</span><span class="text-emerald">•</span>
+          <span>Status dashboards</span><span class="text-emerald">•</span>
+          <span>Portfolios</span><span class="text-emerald">•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SELECTED WORK PREVIEW
+    ========================================================== -->
+    <section aria-labelledby="work-preview-heading" class="py-20 md:py-24">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">Recent launches</div>
+            <h2 id="work-preview-heading" class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">Selected work</h2>
+          </div>
+          <a href="work.html" data-cursor="All work" class="inline-flex items-center gap-2 font-sans font-medium text-sm text-emerald hover:opacity-85 transition-opacity">
+            <span>View all work &amp; before/after</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Preview Card 1: NOVA -->
+          <a href="work.html?project=nova" class="group block" data-cursor="View case">
+            <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
+              <div class="w-full h-full bg-gradient-to-br from-[#17122B] via-[#100D1E] to-[#0A0912] p-5 sm:p-6 flex flex-col justify-between text-white relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=75" alt="NOVA community hub" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity" loading="lazy" />
+                <div class="relative z-10 flex items-center justify-between text-xs">
+                  <span class="font-bold tracking-tight flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>NOVA</span>
+                  <span class="px-2.5 py-0.5 rounded bg-indigo-500 text-[10px] font-medium">Join Discord</span>
+                </div>
+                <div class="relative z-10 my-auto">
+                  <span class="inline-block px-2 py-0.5 rounded-full bg-white/10 font-mono text-[9px] text-indigo-300 mb-2">● 20,000+ MEMBERS</span>
+                  <h3 class="font-sans font-bold text-2xl sm:text-3xl leading-[1.08] tracking-tight max-w-xs">A gaming community that feels like home</h3>
+                </div>
+                <div class="relative z-10 flex justify-between text-[10px] font-mono text-white/60 border-t border-white/10 pt-2">
+                  <span>Weekly Tournaments</span>
+                  <span>24/7 Active Voice</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-medium text-ink group-hover:text-emerald transition-colors">NOVA</span>
+              <span class="text-muted">Communities / Built in 31h</span>
+            </div>
+          </a>
+
+          <!-- Preview Card 2: Palmer -->
+          <a href="work.html?project=palmer" class="group block" data-cursor="View case">
+            <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
+              <div class="w-full h-full bg-[#ECEAE4] text-[#171717] p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold tracking-tight">Palmer</span>
+                  <span class="font-mono text-[10px]">Bag (2)</span>
+                </div>
+                <div class="grid grid-cols-12 gap-4 items-center my-auto">
+                  <div class="col-span-6">
+                    <h3 class="font-sans font-bold text-2xl sm:text-3xl leading-[1.02] tracking-tight">Good Clothes Further™</h3>
+                    <p class="text-[11px] text-black/60 mt-1.5">Streetwear for a brighter tomorrow.</p>
+                    <span class="mt-3 inline-block px-3 py-1 rounded-full bg-[#E05A47] text-white text-[10px] font-medium">Shop now</span>
+                  </div>
+                  <div class="col-span-6 h-40 rounded-lg overflow-hidden bg-[#D8D4CA]">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Palmer lookbook" class="w-full h-full object-cover" loading="lazy" />
+                  </div>
+                </div>
+                <div class="flex justify-between text-[10px] font-mono uppercase tracking-wider text-black/50 border-t border-black/10 pt-2">
+                  <span>AW26 Collection</span>
+                  <span>Worldwide Shipping</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-medium text-ink group-hover:text-emerald transition-colors">Palmer</span>
+              <span class="text-muted">Storefronts / Built in 31h</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICES / WHAT YOU GET
+    ========================================================== -->
+    <section aria-labelledby="services-heading" class="hairline-t py-20 md:py-24">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">Included in every build</div>
+            <h2 id="services-heading" class="font-sans font-bold text-3xl sm:text-4xl tracking-tight text-ink">What you get</h2>
+          </div>
+          <a href="pricing.html" class="font-mono text-xs text-muted hover:text-emerald transition-colors">
+            See packages from $10 →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/10">
+          <div class="p-7 sm:p-8 border-r border-b border-white/10 hover:bg-white/[0.015] transition-colors">
+            <div class="font-mono text-xs text-emerald mb-4">01</div>
+            <h3 class="font-sans font-semibold text-lg text-ink mb-2">Hand-coded (no templates)</h3>
+            <p class="text-sm text-muted leading-relaxed">Built from scratch in clean HTML, CSS, and JS for instant load speeds.</p>
+          </div>
+
+          <div class="p-7 sm:p-8 border-r border-b border-white/10 hover:bg-white/[0.015] transition-colors">
+            <div class="font-mono text-xs text-emerald mb-4">02</div>
+            <h3 class="font-sans font-semibold text-lg text-ink mb-2">Mobile-first</h3>
+            <p class="text-sm text-muted leading-relaxed">Designed for phones first, then scaled cleanly to desktop screens.</p>
+          </div>
+
+          <div class="p-7 sm:p-8 border-r border-b border-white/10 hover:bg-white/[0.015] transition-colors">
+            <div class="font-mono text-xs text-emerald mb-4">03</div>
+            <h3 class="font-sans font-semibold text-lg text-ink mb-2">Full source files</h3>
+            <p class="text-sm text-muted leading-relaxed">You receive the complete codebase—100% yours with zero platform lock-in.</p>
+          </div>
+
+          <div class="p-7 sm:p-8 border-r border-b border-white/10 hover:bg-white/[0.015] transition-colors">
+            <div class="font-mono text-xs text-emerald mb-4">04</div>
+            <h3 class="font-sans font-semibold text-lg text-ink mb-2">Free hosting guidance</h3>
+            <p class="text-sm text-muted leading-relaxed">Step-by-step setup to host free on Cloudflare Pages, Vercel, or GitHub.</p>
+          </div>
+
+          <div class="p-7 sm:p-8 border-r border-b border-white/10 hover:bg-white/[0.015] transition-colors">
+            <div class="font-mono text-xs text-emerald mb-4">05</div>
+            <h3 class="font-sans font-semibold text-lg text-ink mb-2">Discord embed &amp; SEO tags</h3>
+            <p class="text-sm text-muted leading-relaxed">Rich Open Graph previews so your link looks sharp when shared.</p>
+          </div>
+
+          <div class="p-7 sm:p-8 border-r border-b border-white/10 hover:bg-white/[0.015] transition-colors">
+            <div class="font-mono text-xs text-emerald mb-4">06</div>
+            <h3 class="font-sans font-semibold text-lg text-ink mb-2">Revisions until happy</h3>
+            <p class="text-sm text-muted leading-relaxed">Direct feedback loop on Discord until every detail feels right.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CALL TO ACTION & FOOTER
+    ========================================================== -->
+    <footer class="hairline-t pt-20 md:pt-28 pb-6 sm:pb-10">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div class="pb-16 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <h2 class="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.98] tracking-[-0.02em] text-ink">
+            Got an idea? <em class="italic">Let's build it.</em>
+          </h2>
+          <div>
+            <a href="order.html" data-cursor="Let's go" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
+              <span>Start a project</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hairline-t py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" data-copy="cloudy.uk" data-cursor="Copy" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+                <rect width="512" height="512" rx="116" fill="#10E39A"/>
+                <g fill="#0A0A0B">
+                  <circle cx="152" cy="290" r="78"/>
+                  <circle cx="250" cy="206" r="98"/>
+                  <circle cx="352" cy="282" r="86"/>
+                  <rect x="152" y="250" width="200" height="118"/>
+                </g>
+                <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="204 252 160 286 204 320"/>
+                  <line x1="272" y1="234" x2="240" y2="338"/>
+                  <polyline points="308 252 352 286 308 320"/>
+                </g>
+              </svg>
+              <span>Discord: cloudy.uk</span>
+              <span class="text-muted text-[10px]">[Copy]</span>
+            </button>
+            <a href="mailto:cloudybuck22@gmail.com" class="font-mono text-muted hover:text-ink transition-colors">
+              cloudybuck22@gmail.com
+            </a>
+          </div>
+
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6 text-muted">
+            <a href="work.html" class="hover:text-ink transition-colors">Work</a>
+            <a href="pricing.html" class="hover:text-ink transition-colors">Pricing</a>
+            <a href="process.html" class="hover:text-ink transition-colors">Process</a>
+            <a href="process.html#faq" class="hover:text-ink transition-colors">FAQ</a>
+            <a href="order.html" class="hover:text-ink transition-colors">Order</a>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
+            <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
+            <span>© 2026 cloudy.uk</span>
+            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top ↑</a>
+          </div>
+        </div>
+
+        <div class="pt-6 sm:pt-8 select-none text-center overflow-hidden" aria-hidden="true">
+          <div class="footer-wordmark font-sans font-bold text-ink tracking-[-0.045em] inline-block">
+            cloudy.uk
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
