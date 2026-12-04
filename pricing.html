@@ -25,6 +25,27 @@
   <meta name="twitter:description" content="One-time rates from $10. Zero monthly subscriptions." />
   <meta name="twitter:image" content="https://www.cloudy-web.uk/og-preview.png" />
 
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "cloudy.uk®",
+    "url": "https://www.cloudy-web.uk/",
+    "logo": "https://www.cloudy-web.uk/favicon.svg",
+    "image": "https://www.cloudy-web.uk/og-preview.png",
+    "description": "Custom hand-coded, mobile-first websites from $10, delivered in 24 hours with zero monthly fees.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "London",
+      "addressCountry": "GB"
+    },
+    "areaServed": "Worldwide",
+    "priceRange": "$10 - $35",
+    "email": "cloudybuck22@gmail.com"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -132,11 +153,19 @@
     <section class="pt-28 md:pt-36 pb-20 md:pb-28">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
-        <div class="mb-14">
-          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-3">Transparent rates</div>
-          <h1 class="font-sans font-bold text-4xl sm:text-6xl tracking-[-0.035em] text-ink">
-            Simple pricing. <span class="font-serif italic font-normal">No subscriptions.</span>
-          </h1>
+        <div class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-3">Transparent rates</div>
+            <h1 class="font-sans font-bold text-4xl sm:text-6xl tracking-[-0.035em] text-ink">
+              Simple pricing. <span class="font-serif italic font-normal">No subscriptions.</span>
+            </h1>
+          </div>
+
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/10 self-start md:self-auto" role="group" aria-label="Select display currency">
+            <button type="button" data-currency="USD" aria-pressed="true" class="currency-btn px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold bg-emerald text-bg transition-colors">USD $</button>
+            <button type="button" data-currency="GBP" aria-pressed="false" class="currency-btn px-3.5 py-1.5 rounded-full font-mono text-xs text-muted hover:text-ink transition-colors">GBP £</button>
+            <button type="button" data-currency="EUR" aria-pressed="false" class="currency-btn px-3.5 py-1.5 rounded-full font-mono text-xs text-muted hover:text-ink transition-colors">EUR €</button>
+          </div>
         </div>
 
         <!-- Three Pricing Columns -->
@@ -168,9 +197,9 @@
                 <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Estimated total</div>
                 <div class="mt-1 flex items-baseline gap-2">
                   <span class="font-sans font-bold text-6xl sm:text-7xl tracking-tighter text-ink tabular-nums">
-                    $<span id="quote-total-number">25</span>
+                    <span id="quote-currency-symbol">$</span><span id="quote-total-number">25</span>
                   </span>
-                  <span class="font-mono text-xs text-muted">USD · one-time</span>
+                  <span id="quote-currency-label" class="font-mono text-xs text-muted">USD · one-time</span>
                 </div>
                 <div class="mt-3 inline-flex items-center gap-2 text-xs font-mono text-emerald">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>

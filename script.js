@@ -1,8 +1,10 @@
 /* =========================================================
-   cloudy.uk® — Unified Studio Application Script
-   Handles: Navigation, Live Clock, Intro Loader, 3D Tilt,
-   Work Portfolio & Before/After Slider, Quote Configurator,
-   Process Scroll Timeline, FAQ Accordion, and Chat Intake.
+   cloudy.uk® — Unified Studio Application Script (v8)
+   Handles: Navigation, Focus Traps, Live London Clock & Status,
+   Intro Loader (with Reduced Motion bypass), Interactive Aura
+   Hero Preview, 3D Tilt, Work Portfolio & Shareable Modal
+   Router, Multi-Currency Quote Configurator, Process Scroll
+   Timeline, Searchable FAQ Accordion, and Draft-Saving Chat.
    ========================================================= */
 
 (() => {
@@ -17,8 +19,40 @@
     mobileAvailabilityText: '2 slots open this week',
     discordHandle: 'cloudy.uk',
     discordUrl: 'https://discord.com/app',
-    email: 'cloudybuck22@gmail.com'
+    email: 'cloudybuck22@gmail.com',
+    activeStartHour: 8,
+    activeEndHour: 23,
+    onlineStatusText: '● Online now · replies fast',
+    overnightStatusText: '◐ Overnight in London · replies by 9am UK',
+    currencies: {
+      USD: { symbol: '$', rate: 1, code: 'USD' },
+      GBP: { symbol: '£', rate: 0.8, code: 'GBP' },
+      EUR: { symbol: '€', rate: 0.9, code: 'EUR' }
+    }
   };
+
+  function getLondonHour() {
+    try {
+      const hourStr = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        hour: '2-digit',
+        hour12: false
+      }).format(new Date());
+      return parseInt(hourStr, 10);
+    } catch (_) {
+      return new Date().getUTCHours();
+    }
+  }
+
+  function updateStudioAvailability() {
+    const hour = getLondonHour();
+    const isOnline = hour >= STUDIO_CONFIG.activeStartHour && hour < STUDIO_CONFIG.activeEndHour;
+    document.querySelectorAll('[data-studio-status]').forEach((el) => {
+      el.textContent = isOnline ? STUDIO_CONFIG.onlineStatusText : STUDIO_CONFIG.overnightStatusText;
+      el.classList.toggle('text-emerald', isOnline);
+      el.classList.toggle('text-amber-400', !isOnline);
+    });
+  }
 
   function initStudioConfig() {
     document.querySelectorAll('[data-slots-desktop]').forEach((el) => {
@@ -27,6 +61,62 @@
     document.querySelectorAll('[data-slots-mobile]').forEach((el) => {
       el.textContent = STUDIO_CONFIG.mobileAvailabilityText;
     });
+    updateStudioAvailability();
+    setInterval(updateStudioAvailability, 30000);
+  }
+
+  /* ---------------------------------------------------------
+     0B. ACCESSIBLE FOCUS TRAP & RESTORATION HELPER
+  --------------------------------------------------------- */
+  function createFocusTrap(container) {
+    if (!container) return { activate: () => {}, deactivate: () => {} };
+
+    let previousFocus = null;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Tab') return;
+      const focusable = Array.from(container.querySelectorAll(focusableSelector)).filter(
+        (el) => el.offsetParent !== null
+      );
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first || !container.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    return {
+      activate(initialFocusEl) {
+        previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        document.addEventListener('keydown', handleKeyDown);
+        requestAnimationFrame(() => {
+          const target =
+            initialFocusEl ||
+            Array.from(container.querySelectorAll(focusableSelector)).find((el) => el.offsetParent !== null);
+          if (target && typeof target.focus === 'function') {
+            target.focus({ preventScroll: true });
+          }
+        });
+      },
+      deactivate() {
+        document.removeEventListener('keydown', handleKeyDown);
+        if (previousFocus && typeof previousFocus.focus === 'function') {
+          previousFocus.focus({ preventScroll: true });
+        }
+        previousFocus = null;
+      }
+    };
   }
 
   /* ---------------------------------------------------------
@@ -278,30 +368,35 @@
   ];
 
   const PRICING_ADDONS = [
-    { id: 'extra-page', label: 'Extra page (+$5)', price: 5 },
-    { id: 'animations', label: 'Custom GSAP motion (+$5)', price: 5 },
-    { id: 'deploy', label: 'Full live deploy setup (+$5)', price: 5 },
-    { id: 'rush', label: '12h priority rush (+$10)', price: 10 }
+    { id: 'extra-page', name: 'Extra page', price: 5 },
+    { id: 'animations', name: 'Custom GSAP motion', price: 5 },
+    { id: 'deploy', name: 'Full live deploy setup', price: 5 },
+    { id: 'rush', name: '12h priority rush', price: 10 }
   ];
 
   const FAQ_ITEMS = [
     {
+      topic: 'Delivery',
       q: 'How do you deliver a custom website in 24 hours?',
       a: 'No bloated page builders, meetings, or middlemen. Once you send your brief on Discord or via the order form, I write clean HTML, Tailwind/CSS, and vanilla JavaScript directly and send you a private live preview link within 24 hours.'
     },
     {
+      topic: 'Pricing & Payment',
       q: 'Are there really zero monthly fees?',
       a: 'Yes. You pay once for the build and receive 100% of the source files. I also walk you through hosting your site completely free on Cloudflare Pages, Vercel, or GitHub Pages—your only optional cost is a custom domain name if you want one.'
     },
     {
+      topic: 'Delivery',
       q: 'What do I need to send before you start?',
       a: 'Just the basics: your project or server name, what pages/sections you want, any links (Discord, YouTube, socials, shop), and 1–2 sites or colour palettes you like. Bullet points are plenty.'
     },
     {
+      topic: 'Revisions',
       q: 'How do payments and revisions work?',
       a: 'You see the live preview first before final handover. Any colour, copy, or layout tweaks you want are updated directly in chat until you are completely happy with the result.'
     },
     {
+      topic: 'Hosting & Files',
       q: 'Can I edit the site myself later?',
       a: 'Absolutely. Because everything is hand-coded in clean, well-commented HTML, CSS, and JS, you (or any developer) can open the files in any editor and update text, links, or images anytime.'
     }
@@ -399,7 +494,7 @@
   }
 
   /* ---------------------------------------------------------
-     4. STICKY NAV & MOBILE MENU
+     4. STICKY NAV & MOBILE MENU (WITH FOCUS TRAP)
   --------------------------------------------------------- */
   function initNavigation() {
     const nav = document.getElementById('site-nav');
@@ -421,8 +516,13 @@
 
     if (menuBtn && menu) {
       let isOpen = false;
+      const menuTrap = createFocusTrap(menu);
+
       const toggleMenu = (forceState) => {
-        isOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+        const nextState = typeof forceState === 'boolean' ? forceState : !isOpen;
+        if (nextState === isOpen) return;
+        isOpen = nextState;
+
         menuBtn.setAttribute('aria-expanded', String(isOpen));
         menu.setAttribute('aria-hidden', String(!isOpen));
         if (menuLabel) menuLabel.textContent = isOpen ? 'Close' : 'Menu';
@@ -431,10 +531,12 @@
           menu.classList.remove('hidden');
           menu.classList.add('flex');
           document.body.style.overflow = 'hidden';
+          menuTrap.activate();
         } else {
           menu.classList.add('hidden');
           menu.classList.remove('flex');
           document.body.style.overflow = '';
+          menuTrap.deactivate();
         }
       };
 
@@ -453,8 +555,9 @@
   --------------------------------------------------------- */
   function initMagneticButtons() {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (isFinePointer) {
+    if (isFinePointer && !prefersReducedMotion) {
       document.querySelectorAll('.magnetic-btn').forEach((btn) => {
         btn.addEventListener('mousemove', (e) => {
           const rect = btn.getBoundingClientRect();
@@ -470,18 +573,19 @@
   }
 
   /* ---------------------------------------------------------
-     6. INTRO LOADER, 3D HERO TILT & STAT COUNTERS (index.html)
+     6. INTRO LOADER, INTERACTIVE AURA HERO & STAT COUNTERS (index.html)
   --------------------------------------------------------- */
   function initHomePage() {
     const loader = document.getElementById('intro-loader');
     const counterEl = document.getElementById('loader-counter');
     const wordmarkEl = document.getElementById('loader-wordmark');
     const skipBtn = document.getElementById('skip-loader');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const playHeroReveal = () => {
       const lines = document.querySelectorAll('.reveal-line');
       if (!lines.length) return;
-      if (window.gsap) {
+      if (window.gsap && !prefersReducedMotion) {
         gsap.fromTo(
           lines,
           { yPercent: 105, opacity: 0 },
@@ -493,11 +597,20 @@
     if (loader) {
       const alreadySeen = sessionStorage.getItem('cloudy_intro_done') === '1';
       let dismissed = false;
+      let interval = null;
 
-      const dismissLoader = () => {
+      const dismissLoader = (instant = false) => {
         if (dismissed) return;
         dismissed = true;
+        if (interval) clearInterval(interval);
         sessionStorage.setItem('cloudy_intro_done', '1');
+
+        if (instant || prefersReducedMotion) {
+          loader.style.display = 'none';
+          playHeroReveal();
+          return;
+        }
+
         loader.style.transition = 'transform 0.65s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease';
         loader.style.transform = 'translateY(-100%)';
         loader.style.opacity = '0';
@@ -508,9 +621,8 @@
         }, 420);
       };
 
-      if (alreadySeen) {
-        loader.style.display = 'none';
-        playHeroReveal();
+      if (alreadySeen || prefersReducedMotion) {
+        dismissLoader(true);
       } else {
         if (wordmarkEl) {
           requestAnimationFrame(() => {
@@ -520,42 +632,102 @@
         }
 
         let progress = 0;
-        const interval = setInterval(() => {
+        interval = setInterval(() => {
           progress += Math.floor(Math.random() * 14) + 7;
           if (progress >= 100) {
             progress = 100;
             if (counterEl) counterEl.textContent = '100';
             clearInterval(interval);
-            setTimeout(dismissLoader, 240);
+            setTimeout(() => dismissLoader(false), 240);
           } else if (counterEl) {
             counterEl.textContent = String(progress).padStart(3, '0');
           }
         }, 42);
 
-        if (skipBtn) skipBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          clearInterval(interval);
-          dismissLoader();
-        });
-        loader.addEventListener('click', () => {
-          clearInterval(interval);
-          dismissLoader();
+        if (skipBtn) {
+          skipBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dismissLoader(false);
+          });
+        }
+        loader.addEventListener('click', () => dismissLoader(false));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !dismissed) {
+            dismissLoader(false);
+          }
         });
       }
     }
 
-    // 3D Browser Card Tilt
+    // Interactive Aura Hero Browser Mockup
     const tiltCard = document.getElementById('hero-tilt-card');
-    if (tiltCard && window.matchMedia('(pointer: fine)').matches) {
-      tiltCard.addEventListener('mousemove', (e) => {
-        const rect = tiltCard.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltCard.style.transform = `rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) translateY(-4px)`;
+    if (tiltCard) {
+      const auraViews = {
+        products: document.getElementById('aura-view-products'),
+        about: document.getElementById('aura-view-about'),
+        journal: document.getElementById('aura-view-journal')
+      };
+
+      const setAuraTab = (tabName) => {
+        Object.keys(auraViews).forEach((key) => {
+          if (auraViews[key]) {
+            auraViews[key].classList.toggle('hidden', key !== tabName);
+          }
+        });
+        tiltCard.querySelectorAll('[data-aura-tab]').forEach((btn) => {
+          const isActive = btn.getAttribute('data-aura-tab') === tabName;
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.classList.toggle('text-ink', isActive);
+          btn.classList.toggle('font-medium', isActive);
+          btn.classList.toggle('text-muted', !isActive);
+        });
+      };
+
+      tiltCard.querySelectorAll('[data-aura-tab]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setAuraTab(btn.getAttribute('data-aura-tab'));
+        });
       });
-      tiltCard.addEventListener('mouseleave', () => {
-        tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+
+      let auraCartCount = 0;
+      const cartCountEl = document.getElementById('aura-cart-count');
+      const cartBtn = document.getElementById('aura-cart-btn');
+
+      tiltCard.querySelectorAll('[data-aura-add]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          auraCartCount += 1;
+          if (cartCountEl) cartCountEl.textContent = String(auraCartCount);
+          const item = btn.getAttribute('data-aura-add') || 'Item';
+          showToast(`Added "${item}" to Aura preview cart`);
+        });
       });
+
+      if (cartBtn) {
+        cartBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (auraCartCount > 0) {
+            auraCartCount = 0;
+            if (cartCountEl) cartCountEl.textContent = '0';
+            showToast('Cleared Aura preview cart');
+          } else {
+            showToast('Aura preview cart is empty — click an item to test');
+          }
+        });
+      }
+
+      if (window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion) {
+        tiltCard.addEventListener('mousemove', (e) => {
+          const rect = tiltCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltCard.style.transform = `rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) translateY(-4px)`;
+        });
+        tiltCard.addEventListener('mouseleave', () => {
+          tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      }
     }
 
     // Animated Stat Counters
@@ -569,6 +741,13 @@
           const prefix = el.dataset.prefix || '';
           const suffix = el.dataset.suffix || '';
           const decimals = parseInt(el.dataset.decimals || '0', 10);
+
+          if (prefersReducedMotion) {
+            el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+            observer.unobserve(el);
+            return;
+          }
+
           const duration = 1100;
           const start = performance.now();
 
@@ -589,7 +768,7 @@
   }
 
   /* ---------------------------------------------------------
-     7. WORK PAGE: PORTFOLIO GRID, BEFORE/AFTER SLIDER & MODAL
+     7. WORK PAGE: PORTFOLIO GRID, BEFORE/AFTER SLIDER & SHAREABLE MODAL
   --------------------------------------------------------- */
   function initWorkPage() {
     const grid = document.getElementById('projects-grid');
@@ -597,6 +776,8 @@
 
     let activeFilter = 'All';
     let sortMode = 'Latest';
+    let currentFilteredList = [...PROJECTS];
+    let currentModalProjectId = null;
 
     const PROJECT_PREVIEWS = {
       'nova': `
@@ -762,8 +943,8 @@
         </div>`
     };
 
-    const renderProjects = () => {
-      let list = activeFilter === 'All'
+    const getOrderedProjects = () => {
+      const list = activeFilter === 'All'
         ? [...PROJECTS]
         : PROJECTS.filter((p) => p.category === activeFilter);
 
@@ -772,6 +953,12 @@
       } else {
         list.sort((a, b) => b.dateOrder - a.dateOrder);
       }
+      return list;
+    };
+
+    const renderProjects = () => {
+      const list = getOrderedProjects();
+      currentFilteredList = list;
 
       grid.innerHTML = list.map((p) => {
         const isLight = Boolean(p.light);
@@ -789,7 +976,7 @@
           </div>`;
 
         return `
-          <article class="group cursor-pointer" data-project-id="${p.id}">
+          <article tabindex="0" role="button" aria-label="Open ${p.title} case study" class="group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald rounded-xl" data-project-id="${p.id}">
             <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
               <div class="w-full h-full ${cardSurface} flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                 <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-15' : 'opacity-20 mix-blend-luminosity'}" loading="lazy" />
@@ -852,10 +1039,19 @@
       });
     }
 
-    // Card click -> Case Study Modal
+    // Card click or Enter/Space -> Case Study Modal
     grid.addEventListener('click', (e) => {
       const card = e.target.closest('[data-project-id]');
       if (card) openCaseStudy(card.getAttribute('data-project-id'));
+    });
+    grid.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-project-id]');
+        if (card) {
+          e.preventDefault();
+          openCaseStudy(card.getAttribute('data-project-id'));
+        }
+      }
     });
 
     // Before / After Interactive Slider
@@ -904,28 +1100,83 @@
       });
     }
 
-    // Case Study Modal Logic
+    // Case Study Modal Logic (Shareable ?project= URLs + Prev/Next + Focus Trap)
     const modal = document.getElementById('case-modal');
     const backdrop = document.getElementById('case-modal-backdrop');
     const closeBtn = document.getElementById('case-modal-close');
+    const prevBtn = document.getElementById('case-modal-prev');
+    const nextBtn = document.getElementById('case-modal-next');
+    const counterBadge = document.getElementById('case-modal-counter');
+    const modalTrap = createFocusTrap(modal);
+
+    const syncProjectQueryParam = (projectId) => {
+      try {
+        const url = new URL(window.location.href);
+        if (projectId) {
+          url.searchParams.set('project', projectId);
+        } else {
+          url.searchParams.delete('project');
+        }
+        window.history.replaceState(null, '', url.toString());
+      } catch (_) {}
+    };
 
     const closeModal = () => {
-      if (!modal) return;
+      if (!modal || modal.classList.contains('hidden')) return;
       modal.classList.add('hidden');
       document.body.style.overflow = '';
+      currentModalProjectId = null;
+      syncProjectQueryParam(null);
+      modalTrap.deactivate();
+    };
+
+    const cycleModalProject = (delta) => {
+      if (!currentModalProjectId) return;
+      const navList = currentFilteredList.some((item) => item.id === currentModalProjectId)
+        ? currentFilteredList
+        : PROJECTS;
+      const idx = navList.findIndex((item) => item.id === currentModalProjectId);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + navList.length) % navList.length;
+      openCaseStudy(navList[nextIdx].id, true);
     };
 
     if (backdrop) backdrop.addEventListener('click', closeModal);
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (prevBtn) prevBtn.addEventListener('click', () => cycleModalProject(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => cycleModalProject(1));
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      if (!modal || modal.classList.contains('hidden')) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key === 'Escape') {
         closeModal();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        cycleModalProject(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        cycleModalProject(1);
       }
     });
 
-    window.openCaseStudy = (projectId) => {
+    window.openCaseStudy = (projectId, keepFocus = false) => {
       const p = PROJECTS.find((item) => item.id === projectId) || PROJECTS[0];
       if (!modal || !p) return;
+
+      const wasHidden = modal.classList.contains('hidden');
+      currentModalProjectId = p.id;
+      syncProjectQueryParam(p.id);
+
+      const navList = currentFilteredList.some((item) => item.id === p.id)
+        ? currentFilteredList
+        : PROJECTS;
+      const activeIdx = navList.findIndex((item) => item.id === p.id);
+      if (counterBadge && activeIdx !== -1) {
+        counterBadge.textContent = `${activeIdx + 1} / ${navList.length}`;
+      }
 
       document.getElementById('case-modal-category').textContent = p.category;
       document.getElementById('case-modal-time').textContent = `Built in ${p.hours}h`;
@@ -1034,8 +1285,13 @@
         };
       }
 
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      if (wasHidden) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (!keepFocus) {
+          modalTrap.activate(closeBtn);
+        }
+      }
     };
 
     // Check URL query ?project=...
@@ -1047,13 +1303,15 @@
   }
 
   /* ---------------------------------------------------------
-     8. PRICING PAGE & INTERACTIVE QUOTE CONFIGURATOR
+     8. PRICING PAGE, MULTI-CURRENCY TOGGLE & QUOTE CONFIGURATOR
   --------------------------------------------------------- */
   function initPricingPage() {
     const colsContainer = document.getElementById('pricing-columns');
     const tierPillsEl = document.getElementById('quote-tier-pills');
     const addonPillsEl = document.getElementById('quote-addon-pills');
     const totalNumberEl = document.getElementById('quote-total-number');
+    const currencySymbolEl = document.getElementById('quote-currency-symbol');
+    const currencyLabelEl = document.getElementById('quote-currency-label');
     const deliveryDateEl = document.getElementById('quote-delivery-date');
     const applyBtn = document.getElementById('apply-quote-btn');
 
@@ -1062,51 +1320,71 @@
     let selectedTierId = 'standard';
     const selectedAddons = new Set();
 
-    // Render 3 Pricing Columns
-    colsContainer.innerHTML = PRICING_TIERS.map((tier, idx) => {
-      const borderClass = idx < 2 ? 'lg:border-r border-b lg:border-b-0 border-white/10' : '';
-      const highlightBg = tier.featured ? 'bg-white/[0.025]' : '';
-      return `
-        <div class="p-7 sm:p-10 ${borderClass} ${highlightBg} flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs uppercase tracking-widest ${tier.featured ? 'text-emerald' : 'text-muted'}">${tier.name}</span>
-              ${tier.featured ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-[10px] text-emerald">Most popular</span>' : ''}
-            </div>
-            <div class="flex items-baseline gap-2">
-              <span class="font-sans font-bold text-5xl sm:text-6xl tracking-tight text-ink">$${tier.price}</span>
-              <span class="font-mono text-xs text-muted">one-time · ${tier.delivery}</span>
-            </div>
-            <p class="mt-3 text-sm text-muted">${tier.tagline}</p>
+    const params = new URLSearchParams(window.location.search);
+    const urlCurrency = (params.get('currency') || 'USD').toUpperCase();
+    let activeCurrency = STUDIO_CONFIG.currencies[urlCurrency] ? urlCurrency : 'USD';
 
-            <ul class="mt-7 space-y-3 text-sm text-ink/90 hairline-t pt-6">
-              ${tier.features.map((f) => `
-                <li class="flex items-start gap-2.5">
-                  <span class="text-emerald font-mono text-xs mt-0.5">✓</span>
-                  <span>${f}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
+    const convertPrice = (usdAmount) => {
+      const cfg = STUDIO_CONFIG.currencies[activeCurrency] || STUDIO_CONFIG.currencies.USD;
+      return Math.round(usdAmount * cfg.rate);
+    };
 
-          <div class="mt-8 pt-4">
-            <button type="button" data-select-tier="${tier.id}" class="w-full py-3.5 rounded-full font-sans font-medium text-sm transition-colors ${tier.featured ? 'bg-emerald text-bg hover:opacity-90' : 'border border-white/20 text-ink hover:border-emerald hover:text-emerald'}">
-              Select ${tier.name} →
-            </button>
+    const getCurrencySymbol = () =>
+      (STUDIO_CONFIG.currencies[activeCurrency] || STUDIO_CONFIG.currencies.USD).symbol;
+
+    const renderPricingColumns = () => {
+      const sym = getCurrencySymbol();
+      colsContainer.innerHTML = PRICING_TIERS.map((tier, idx) => {
+        const borderClass = idx < 2 ? 'lg:border-r border-b lg:border-b-0 border-white/10' : '';
+        const highlightBg = tier.featured ? 'bg-white/[0.025]' : '';
+        const displayPrice = convertPrice(tier.price);
+
+        return `
+          <div class="p-7 sm:p-10 ${borderClass} ${highlightBg} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-xs uppercase tracking-widest ${tier.featured ? 'text-emerald' : 'text-muted'}">${tier.name}</span>
+                ${tier.featured ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-[10px] text-emerald">Most popular</span>' : ''}
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-sans font-bold text-5xl sm:text-6xl tracking-tight text-ink">${sym}${displayPrice}</span>
+                <span class="font-mono text-xs text-muted">one-time · ${tier.delivery}</span>
+              </div>
+              <p class="mt-3 text-sm text-muted">${tier.tagline}</p>
+
+              <ul class="mt-7 space-y-3 text-sm text-ink/90 hairline-t pt-6">
+                ${tier.features.map((f) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald font-mono text-xs mt-0.5">✓</span>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-4">
+              <button type="button" data-select-tier="${tier.id}" class="w-full py-3.5 rounded-full font-sans font-medium text-sm transition-colors ${tier.featured ? 'bg-emerald text-bg hover:opacity-90' : 'border border-white/20 text-ink hover:border-emerald hover:text-emerald'}">
+                Select ${tier.name} →
+              </button>
+            </div>
           </div>
-        </div>
-      `;
-    }).join('');
+        `;
+      }).join('');
+    };
 
     const updateQuoteUI = () => {
+      const sym = getCurrencySymbol();
       const tier = PRICING_TIERS.find((t) => t.id === selectedTierId) || PRICING_TIERS[1];
-      let total = tier.price;
+      let total = convertPrice(tier.price);
       selectedAddons.forEach((id) => {
         const found = PRICING_ADDONS.find((a) => a.id === id);
-        if (found) total += found.price;
+        if (found) total += convertPrice(found.price);
       });
 
+      if (currencySymbolEl) currencySymbolEl.textContent = sym;
       if (totalNumberEl) totalNumberEl.textContent = String(total);
+      if (currencyLabelEl) currencyLabelEl.textContent = `${activeCurrency} · one-time`;
+
       if (deliveryDateEl) {
         if (selectedAddons.has('rush')) {
           deliveryDateEl.textContent = 'Estimated delivery: Within 12 hours (Priority)';
@@ -1122,7 +1400,7 @@
           const active = t.id === selectedTierId;
           return `
             <button type="button" data-quote-tier="${t.id}" class="px-4 py-2 rounded-full text-xs font-mono transition-all ${active ? 'bg-emerald text-bg font-semibold' : 'bg-white/[0.03] border border-white/10 text-muted hover:text-ink'}">
-              ${t.name} ($${t.price})
+              ${t.name} (${sym}${convertPrice(t.price)})
             </button>
           `;
         }).join('');
@@ -1131,15 +1409,43 @@
       if (addonPillsEl) {
         addonPillsEl.innerHTML = PRICING_ADDONS.map((a) => {
           const active = selectedAddons.has(a.id);
+          const addonCost = convertPrice(a.price);
           return `
             <button type="button" data-quote-addon="${a.id}" class="px-3.5 py-2 rounded-full text-xs font-mono transition-all ${active ? 'bg-emerald/20 border border-emerald text-emerald' : 'bg-white/[0.03] border border-white/10 text-muted hover:text-ink'}">
-              ${active ? '✓ ' : '+ '}${a.label}
+              ${active ? '✓ ' : '+ '}${a.name} (+${sym}${addonCost})
             </button>
           `;
         }).join('');
       }
     };
 
+    const syncCurrencyButtons = () => {
+      document.querySelectorAll('.currency-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-currency') === activeCurrency;
+        btn.setAttribute('aria-pressed', String(isCurrent));
+        if (isCurrent) {
+          btn.classList.add('bg-emerald', 'text-bg', 'font-semibold');
+          btn.classList.remove('text-muted', 'hover:text-ink');
+        } else {
+          btn.classList.remove('bg-emerald', 'text-bg', 'font-semibold');
+          btn.classList.add('text-muted', 'hover:text-ink');
+        }
+      });
+    };
+
+    document.querySelectorAll('.currency-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-currency');
+        if (!code || !STUDIO_CONFIG.currencies[code]) return;
+        activeCurrency = code;
+        syncCurrencyButtons();
+        renderPricingColumns();
+        updateQuoteUI();
+      });
+    });
+
+    syncCurrencyButtons();
+    renderPricingColumns();
     updateQuoteUI();
 
     colsContainer.addEventListener('click', (e) => {
@@ -1173,15 +1479,16 @@
 
     if (applyBtn) {
       applyBtn.addEventListener('click', () => {
+        const sym = getCurrencySymbol();
         const tier = PRICING_TIERS.find((t) => t.id === selectedTierId) || PRICING_TIERS[1];
         const addonLabels = Array.from(selectedAddons).map((id) => {
           const found = PRICING_ADDONS.find((a) => a.id === id);
-          return found ? found.label : '';
+          return found ? `${found.name} (+${sym}${convertPrice(found.price)})` : '';
         }).filter(Boolean);
 
-        const total = totalNumberEl ? totalNumberEl.textContent : tier.price;
+        const total = totalNumberEl ? totalNumberEl.textContent : convertPrice(tier.price);
         sessionStorage.setItem('cloudy_prefill', JSON.stringify({
-          package: `${tier.name} ($${total} est.${addonLabels.length ? ' + ' + addonLabels.join(', ') : ''})`
+          package: `${tier.name} (${sym}${total} ${activeCurrency} est.${addonLabels.length ? ' + ' + addonLabels.join(', ') : ''})`
         }));
         window.location.href = 'order.html';
       });
@@ -1189,7 +1496,7 @@
   }
 
   /* ---------------------------------------------------------
-     9. PROCESS TIMELINE & FAQ ACCORDION (process.html)
+     9. PROCESS TIMELINE & SEARCHABLE/FILTERABLE FAQ (process.html)
   --------------------------------------------------------- */
   function initProcessAndFaqPage() {
     const stepsContainer = document.getElementById('process-steps-container');
@@ -1227,18 +1534,90 @@
     }
 
     const faqList = document.getElementById('faq-list');
+    const faqSearch = document.getElementById('faq-search');
+    const topicBtns = document.querySelectorAll('.faq-topic-btn');
+
     if (faqList) {
-      faqList.innerHTML = FAQ_ITEMS.map((item, idx) => `
-        <div class="border-b border-white/10">
-          <button type="button" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left group">
-            <span class="font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors">${item.q}</span>
-            <span class="faq-icon font-mono text-lg text-emerald shrink-0 transition-transform duration-200">${idx === 0 ? '−' : '+'}</span>
-          </button>
-          <div class="faq-answer ${idx === 0 ? '' : 'hidden'} pb-6 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
-            ${item.a}
+      let activeTopic = 'All';
+      let searchQuery = '';
+
+      const renderFaqList = () => {
+        const qNorm = searchQuery.trim().toLowerCase();
+        const filtered = FAQ_ITEMS.filter((item) => {
+          const matchesTopic = activeTopic === 'All' || item.topic === activeTopic;
+          const matchesSearch =
+            !qNorm ||
+            item.q.toLowerCase().includes(qNorm) ||
+            item.a.toLowerCase().includes(qNorm) ||
+            item.topic.toLowerCase().includes(qNorm);
+          return matchesTopic && matchesSearch;
+        });
+
+        if (!filtered.length) {
+          faqList.innerHTML = `
+            <div class="py-10 text-center border-b border-white/10 space-y-3">
+              <p class="font-sans text-base text-muted">No matching questions found for "${searchQuery.replace(/[<>"'&]/g, '')}".</p>
+              <button id="faq-clear-filters" type="button" class="px-4 py-2 rounded-full border border-white/15 font-mono text-xs text-emerald hover:border-emerald transition-colors">
+                Reset FAQ filters
+              </button>
+            </div>
+          `;
+          const clearBtn = document.getElementById('faq-clear-filters');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              activeTopic = 'All';
+              searchQuery = '';
+              if (faqSearch) faqSearch.value = '';
+              syncTopicPills();
+              renderFaqList();
+            });
+          }
+          return;
+        }
+
+        faqList.innerHTML = filtered.map((item, idx) => `
+          <div class="border-b border-white/10">
+            <button type="button" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left group">
+              <div class="space-y-1">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-emerald block">${item.topic}</span>
+                <span class="font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors block">${item.q}</span>
+              </div>
+              <span class="faq-icon font-mono text-lg text-emerald shrink-0 transition-transform duration-200">${idx === 0 ? '−' : '+'}</span>
+            </button>
+            <div class="faq-answer ${idx === 0 ? '' : 'hidden'} pb-6 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
+              ${item.a}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `).join('');
+      };
+
+      const syncTopicPills = () => {
+        topicBtns.forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-faq-topic') === activeTopic;
+          if (isCurrent) {
+            btn.classList.add('bg-emerald', 'text-bg', 'font-semibold');
+            btn.classList.remove('bg-white/[0.03]', 'border', 'border-white/10', 'text-muted');
+          } else {
+            btn.classList.remove('bg-emerald', 'text-bg', 'font-semibold');
+            btn.classList.add('bg-white/[0.03]', 'border', 'border-white/10', 'text-muted');
+          }
+        });
+      };
+
+      topicBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTopic = btn.getAttribute('data-faq-topic') || 'All';
+          syncTopicPills();
+          renderFaqList();
+        });
+      });
+
+      if (faqSearch) {
+        faqSearch.addEventListener('input', (e) => {
+          searchQuery = e.target.value || '';
+          renderFaqList();
+        });
+      }
 
       faqList.addEventListener('click', (e) => {
         const trigger = e.target.closest('.faq-trigger');
@@ -1251,17 +1630,29 @@
         if (answer) answer.classList.toggle('hidden', expanded);
         if (icon) icon.textContent = expanded ? '+' : '−';
       });
+
+      renderFaqList();
     }
   }
 
   /* ---------------------------------------------------------
-     10. ORDER CHAT INTAKE FLOW (order.html)
+     10. ORDER CHAT INTAKE FLOW (?pkg= PREFILL + LOCALSTORAGE DRAFTS)
   --------------------------------------------------------- */
   function initOrderChat() {
     const messagesEl = document.getElementById('chat-messages');
     const controlsEl = document.getElementById('chat-controls');
     const resetBtn = document.getElementById('chat-reset-btn');
     if (!messagesEl || !controlsEl) return;
+
+    const DRAFT_STORAGE_KEY = 'cloudy_order_draft_v8';
+
+    const PACKAGE_QUERY_MAP = {
+      starter: 'Starter ($10)',
+      standard: 'Standard ($25)',
+      pro: 'Pro / Storefront ($35)',
+      storefront: 'Pro / Storefront ($35)',
+      discord: 'Discord Server Hub'
+    };
 
     const QUESTIONS = [
       {
@@ -1299,6 +1690,31 @@
     let stepIndex = 0;
     let answers = {};
 
+    const saveDraft = () => {
+      try {
+        if (Object.keys(answers).length === 0) {
+          localStorage.removeItem(DRAFT_STORAGE_KEY);
+        } else {
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({ stepIndex, answers }));
+        }
+      } catch (_) {}
+    };
+
+    const clearDraft = () => {
+      try {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch (_) {}
+    };
+
+    const escapeHtml = (str) =>
+      String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+
     const appendBubble = (sender, text) => {
       const wrap = document.createElement('div');
       wrap.className = sender === 'studio' ? 'flex items-start gap-3' : 'flex justify-end';
@@ -1321,15 +1737,6 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
     };
 
-    const escapeHtml = (str) =>
-      String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[m]));
-
     const submitAnswer = (value) => {
       const clean = value.trim();
       if (!clean) return;
@@ -1337,6 +1744,7 @@
       answers[currentQ.key] = clean;
       appendBubble('user', clean);
       stepIndex += 1;
+      saveDraft();
 
       if (stepIndex < QUESTIONS.length) {
         setTimeout(() => {
@@ -1357,6 +1765,7 @@
       const prevQ = QUESTIONS[stepIndex];
       const prevVal = answers[prevQ.key] || '';
       delete answers[prevQ.key];
+      saveDraft();
 
       if (messagesEl.lastElementChild) messagesEl.removeChild(messagesEl.lastElementChild);
       if (messagesEl.lastElementChild) messagesEl.removeChild(messagesEl.lastElementChild);
@@ -1423,7 +1832,8 @@
         `• Aesthetic / Refs: ${answers.vibe || 'N/A'}`,
         `• Sections / Features: ${answers.features || 'N/A'}`,
         `• Client Contact: ${answers.contact || 'N/A'}`
-      ].join('\n');
+      ].join('
+');
 
       const mailtoHref = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(
         `New Website Project: ${answers.brand || 'cloudy.uk'}`
@@ -1461,34 +1871,104 @@
       }
     };
 
-    const startChat = () => {
+    const hydrateWithPackage = (pkgLabel) => {
+      appendBubble('studio', QUESTIONS[0].prompt);
+      answers.package = pkgLabel;
+      appendBubble('user', pkgLabel);
+      stepIndex = 1;
+      saveDraft();
+      appendBubble('studio', QUESTIONS[1].prompt);
+      renderControls();
+    };
+
+    const startChat = (forceFresh = false) => {
       stepIndex = 0;
       answers = {};
       messagesEl.innerHTML = '';
 
+      if (forceFresh) {
+        clearDraft();
+        try {
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete('pkg');
+          cleanUrl.searchParams.delete('package');
+          window.history.replaceState(null, '', cleanUrl.toString());
+        } catch (_) {}
+      }
+
+      // 1. Check URL ?pkg= or ?package= parameter
+      if (!forceFresh) {
+        const params = new URLSearchParams(window.location.search);
+        const rawPkg = (params.get('pkg') || params.get('package') || '').trim();
+        if (rawPkg) {
+          const mappedPkg = PACKAGE_QUERY_MAP[rawPkg.toLowerCase()] || rawPkg;
+          hydrateWithPackage(mappedPkg);
+          return;
+        }
+      }
+
+      // 2. Check sessionStorage prefill (from Pricing quote builder or Work modal)
       const prefillRaw = sessionStorage.getItem('cloudy_prefill');
       if (prefillRaw) {
         try {
           const prefill = JSON.parse(prefillRaw);
           sessionStorage.removeItem('cloudy_prefill');
           if (prefill.package) {
-            appendBubble('studio', QUESTIONS[0].prompt);
-            answers.package = prefill.package;
-            appendBubble('user', prefill.package);
-            stepIndex = 1;
-            appendBubble('studio', QUESTIONS[1].prompt);
-            renderControls();
+            hydrateWithPackage(prefill.package);
             return;
           }
         } catch (_) {}
       }
 
+      // 3. Restore auto-saved localStorage draft if present
+      if (!forceFresh) {
+        try {
+          const draftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (draftRaw) {
+            const draft = JSON.parse(draftRaw);
+            if (draft && draft.answers && typeof draft.answers === 'object') {
+              let restoredIdx = 0;
+              for (let i = 0; i < QUESTIONS.length; i += 1) {
+                const q = QUESTIONS[i];
+                const val = draft.answers[q.key];
+                if (val && typeof val === 'string') {
+                  appendBubble('studio', q.prompt);
+                  appendBubble('user', val);
+                  answers[q.key] = val;
+                  restoredIdx = i + 1;
+                } else {
+                  break;
+                }
+              }
+
+              if (restoredIdx > 0) {
+                stepIndex = restoredIdx;
+                if (stepIndex < QUESTIONS.length) {
+                  appendBubble('studio', QUESTIONS[stepIndex].prompt);
+                  renderControls();
+                } else {
+                  appendBubble('studio', 'Welcome back! Here is your saved project brief — copy it for Discord or send via email:');
+                  renderSummary();
+                }
+                return;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 4. Fresh conversation start
       appendBubble('studio', QUESTIONS[0].prompt);
       renderControls();
     };
 
-    if (resetBtn) resetBtn.addEventListener('click', startChat);
-    startChat();
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        startChat(true);
+        showToast('Draft cleared — started fresh');
+      });
+    }
+    startChat(false);
   }
 
   /* ---------------------------------------------------------

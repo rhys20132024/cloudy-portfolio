@@ -27,6 +27,27 @@
   <meta name="twitter:description" content="Hand-coded, mobile-first websites from $10. Zero subscriptions. Yours to keep." />
   <meta name="twitter:image" content="https://www.cloudy-web.uk/og-preview.png" />
 
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "cloudy.uk®",
+    "url": "https://www.cloudy-web.uk/",
+    "logo": "https://www.cloudy-web.uk/favicon.svg",
+    "image": "https://www.cloudy-web.uk/og-preview.png",
+    "description": "Custom hand-coded, mobile-first websites from $10, delivered in 24 hours with zero monthly fees.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "London",
+      "addressCountry": "GB"
+    },
+    "areaServed": "Worldwide",
+    "priceRange": "$10 - $35",
+    "email": "cloudybuck22@gmail.com"
+  }
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -220,39 +241,74 @@
                   <span class="w-2 h-2 rounded-full bg-white/20"></span>
                   <span class="w-2 h-2 rounded-full bg-white/20"></span>
                 </div>
-                <div class="hidden sm:flex items-center gap-4 text-[10px] text-muted font-sans">
-                  <span>Products</span>
-                  <span>About</span>
-                  <span>Journal</span>
+                <div class="flex items-center gap-3.5 text-[10px] font-sans" role="tablist" aria-label="Aura preview tabs">
+                  <button type="button" data-aura-tab="products" aria-selected="true" class="aura-tab text-ink font-medium transition-colors cursor-pointer">Products</button>
+                  <button type="button" data-aura-tab="about" aria-selected="false" class="aura-tab text-muted hover:text-ink transition-colors cursor-pointer">About</button>
+                  <button type="button" data-aura-tab="journal" aria-selected="false" class="aura-tab text-muted hover:text-ink transition-colors cursor-pointer">Journal</button>
                 </div>
-                <span class="font-mono text-[10px] text-muted">Cart (0)</span>
+                <button type="button" id="aura-cart-btn" class="font-mono text-[10px] text-muted hover:text-emerald transition-colors cursor-pointer" title="Click to reset cart">
+                  Cart (<span id="aura-cart-count">0</span>)
+                </button>
               </div>
 
               <div class="grid grid-cols-12 min-h-[250px] sm:min-h-[275px]">
                 <div class="col-span-7 p-4 sm:p-5 flex flex-col justify-between bg-[#141716]/90">
-                  <div>
-                    <div class="font-sans font-semibold text-xs text-ink tracking-tight mb-4">aura</div>
-                    <h2 class="font-serif text-2xl sm:text-[28px] leading-[1.04] text-ink">
-                      A calmer<br /><em class="italic">brighter you.</em>
-                    </h2>
-                    <p class="mt-2 text-[10px] leading-relaxed text-muted max-w-[190px]">
-                      Intentional essentials for a calmer everyday.
-                    </p>
-                    <span class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-bg text-[10px] font-medium">
-                      Shop collection →
-                    </span>
+                  <div id="aura-view-products" class="flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="font-sans font-semibold text-xs text-ink tracking-tight mb-4">aura</div>
+                      <h2 class="font-serif text-2xl sm:text-[28px] leading-[1.04] text-ink">
+                        A calmer<br /><em class="italic">brighter you.</em>
+                      </h2>
+                      <p class="mt-2 text-[10px] leading-relaxed text-muted max-w-[190px]">
+                        Intentional essentials for a calmer everyday.
+                      </p>
+                      <button type="button" data-aura-add="Collection Set" class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-bg text-[10px] font-medium hover:bg-emerald transition-colors cursor-pointer">
+                        Shop collection →
+                      </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-white/10">
+                      <button type="button" data-aura-add="Ceramic Vessel" title="Add Ceramic Vessel to cart" class="aspect-square rounded bg-[#212523] overflow-hidden ring-1 ring-transparent hover:ring-emerald/70 transition-all cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=200&q=75" alt="Minimal ceramic vessel" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity" />
+                      </button>
+                      <button type="button" data-aura-add="Linen Stack" title="Add Linen Stack to cart" class="aspect-square rounded bg-[#212523] overflow-hidden ring-1 ring-transparent hover:ring-emerald/70 transition-all cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=200&q=75" alt="Textured linen stack" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity" />
+                      </button>
+                      <button type="button" data-aura-add="Stoneware Object" title="Add Stoneware Object to cart" class="aspect-square rounded bg-[#212523] overflow-hidden ring-1 ring-transparent hover:ring-emerald/70 transition-all cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=200&q=75" alt="Warm interior object" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity" />
+                      </button>
+                    </div>
                   </div>
 
-                  <div class="grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-white/10">
-                    <div class="aspect-square rounded bg-[#212523] overflow-hidden">
-                      <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=200&q=75" alt="Minimal ceramic vessel" class="w-full h-full object-cover opacity-85" />
+                  <div id="aura-view-about" class="hidden flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="font-mono text-[9px] uppercase tracking-widest text-emerald mb-3">01 / PHILOSOPHY</div>
+                      <h2 class="font-serif text-2xl leading-[1.06] text-ink">
+                        Objects made<br /><em class="italic">to outlast trends.</em>
+                      </h2>
+                      <p class="mt-2.5 text-[10px] leading-relaxed text-muted">
+                        Small-batch ceramics and organic textiles crafted with quiet proportion and zero synthetic finishes.
+                      </p>
                     </div>
-                    <div class="aspect-square rounded bg-[#212523] overflow-hidden">
-                      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=200&q=75" alt="Textured linen stack" class="w-full h-full object-cover opacity-85" />
+                    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/10 font-mono text-[9px]">
+                      <div><span class="text-ink font-semibold block">100%</span><span class="text-muted">Natural clay</span></div>
+                      <div><span class="text-emerald font-semibold block">24h</span><span class="text-muted">UK dispatch</span></div>
                     </div>
-                    <div class="aspect-square rounded bg-[#212523] overflow-hidden">
-                      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=200&q=75" alt="Warm interior object" class="w-full h-full object-cover opacity-85" />
+                  </div>
+
+                  <div id="aura-view-journal" class="hidden flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="font-mono text-[9px] uppercase tracking-widest text-emerald mb-3">ISSUE 04 · NOTES</div>
+                      <h2 class="font-serif text-2xl leading-[1.06] text-ink">
+                        Designing<br /><em class="italic">quiet spaces.</em>
+                      </h2>
+                      <p class="mt-2 text-[10px] leading-relaxed text-muted">
+                        How morning light, raw stoneware, and unhurried routines reshape modern studio living.
+                      </p>
                     </div>
+                    <button type="button" data-aura-tab="products" class="text-left font-mono text-[9px] text-emerald hover:underline cursor-pointer pt-3 border-t border-white/10">
+                      ← Back to collection
+                    </button>
                   </div>
                 </div>
 

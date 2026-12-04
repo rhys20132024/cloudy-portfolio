@@ -25,6 +25,27 @@
   <meta name="twitter:description" content="Send your idea, preview in 24h, revise on Discord, and launch with full source files." />
   <meta name="twitter:image" content="https://www.cloudy-web.uk/og-preview.png" />
 
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "cloudy.uk®",
+    "url": "https://www.cloudy-web.uk/",
+    "logo": "https://www.cloudy-web.uk/favicon.svg",
+    "image": "https://www.cloudy-web.uk/og-preview.png",
+    "description": "Custom hand-coded, mobile-first websites from $10, delivered in 24 hours with zero monthly fees.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "London",
+      "addressCountry": "GB"
+    },
+    "areaServed": "Worldwide",
+    "priceRange": "$10 - $35",
+    "email": "cloudybuck22@gmail.com"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -197,9 +218,23 @@
     ========================================================== -->
     <section id="faq" class="hairline-t py-20 md:py-28">
       <div class="max-w-4xl mx-auto px-5 sm:px-8">
-        <div class="mb-12">
-          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">Answers</div>
-          <h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">Frequently asked</h2>
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">Answers</div>
+            <h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">Frequently asked</h2>
+          </div>
+          <div class="w-full sm:w-64">
+            <label for="faq-search" class="sr-only">Search frequently asked questions</label>
+            <input id="faq-search" type="search" placeholder="Search questions..." class="w-full bg-white/[0.03] border border-white/15 focus:border-emerald rounded-full px-4 py-2 text-xs font-mono text-ink placeholder:text-muted outline-none transition-colors" />
+          </div>
+        </div>
+
+        <div id="faq-topics" class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter FAQ by topic">
+          <button type="button" data-faq-topic="All" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-emerald text-bg font-semibold transition-all">All</button>
+          <button type="button" data-faq-topic="Delivery" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Delivery</button>
+          <button type="button" data-faq-topic="Pricing & Payment" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Pricing &amp; Payment</button>
+          <button type="button" data-faq-topic="Revisions" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Revisions</button>
+          <button type="button" data-faq-topic="Hosting & Files" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Hosting &amp; Files</button>
         </div>
 
         <div id="faq-list" class="border-t border-white/10"></div>

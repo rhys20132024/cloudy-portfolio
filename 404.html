@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | cloudy.uk®</title>
+  <meta name="description" content="The page you're looking for doesn't exist. Return to cloudy.uk®." />
+  <meta name="robots" content="noindex, follow" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2310E39A'/%3E%3Cg fill='%230A0A0B'%3E%3Ccircle cx='152' cy='290' r='78'/%3E%3Ccircle cx='250' cy='206' r='98'/%3E%3Ccircle cx='352' cy='282' r='86'/%3E%3Crect x='152' y='250' width='200' height='118'/%3E%3C/g%3E%3Cg fill='none' stroke='%2310E39A' stroke-width='23' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='204 252 160 286 204 320'/%3E%3Cline x1='272' y1='234' x2='240' y2='338'/%3E%3Cpolyline points='308 252 352 286 308 320'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg min-h-screen flex flex-col justify-between">
+
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
+      <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0">
+        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="work.html" class="hover:text-ink transition-colors py-1">Work</a>
+        <a href="pricing.html" class="hover:text-ink transition-colors py-1">Pricing</a>
+        <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
+        <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <a href="order.html" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
+          <span>Order now</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <div class="hidden xl:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap">
+          London <span id="nav-clock" class="text-ink">11:02:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="my-auto pt-32 pb-20 px-5 sm:px-8 lg:px-12">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 font-mono text-xs text-emerald mb-6">
+        <span>ERROR 404</span>
+        <span class="text-muted">•</span>
+        <span class="text-muted">ROUTE NOT FOUND</span>
+      </div>
+
+      <h1 class="font-serif text-6xl sm:text-8xl leading-[0.95] tracking-[-0.02em] text-ink">
+        Wrong turn, <em class="italic text-emerald">right studio.</em>
+      </h1>
+
+      <p class="mt-5 text-sm sm:text-base text-muted max-w-md mx-auto leading-relaxed">
+        That URL doesn't exist or was moved. Jump back to the homepage, inspect recent builds, or start your 24-hour site brief.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="index.html" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-bg font-sans font-medium text-sm hover:bg-emerald transition-colors">
+          <span>Back to home</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="work.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/20 text-ink font-sans font-medium text-sm hover:border-ink transition-colors">
+          See the work
+        </a>
+        <a href="order.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-emerald/40 text-emerald font-sans font-medium text-sm hover:bg-emerald/10 transition-colors">
+          Start a project
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hairline-t py-6">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+      <span>cloudy.uk® — Hand-coded websites delivered in 24h</span>
+      <span>London <span id="footer-clock" class="text-ink">11:02</span> · © 2026 cloudy.uk</span>
+    </div>
+  </footer>
+
+</body>
+</html>

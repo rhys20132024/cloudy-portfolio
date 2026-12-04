@@ -25,6 +25,27 @@
   <meta name="twitter:description" content="Hand-coded sites for brands, creators, and Discord communities." />
   <meta name="twitter:image" content="https://www.cloudy-web.uk/og-preview.png" />
 
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "cloudy.uk®",
+    "url": "https://www.cloudy-web.uk/",
+    "logo": "https://www.cloudy-web.uk/favicon.svg",
+    "image": "https://www.cloudy-web.uk/og-preview.png",
+    "description": "Custom hand-coded, mobile-first websites from $10, delivered in 24 hours with zero monthly fees.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "London",
+      "addressCountry": "GB"
+    },
+    "areaServed": "Worldwide",
+    "priceRange": "$10 - $35",
+    "email": "cloudybuck22@gmail.com"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -339,15 +360,25 @@
 
     <div class="relative z-10 max-w-5xl mx-auto h-full overflow-y-auto p-5 sm:p-8 lg:p-12 flex flex-col justify-between">
       <div class="bg-[#111113] border border-white/15 rounded-2xl p-6 sm:p-10 shadow-2xl my-auto">
-        <div class="flex items-center justify-between pb-6 hairline-b">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 hairline-b">
           <div class="flex items-center gap-3 font-mono text-xs text-muted">
             <span id="case-modal-category" class="text-emerald uppercase">Category</span>
             <span>/</span>
             <span id="case-modal-time">Built in 31h</span>
+            <span class="hidden sm:inline">•</span>
+            <span id="case-modal-counter" class="hidden sm:inline text-ink/70">1 / 12</span>
           </div>
-          <button id="case-modal-close" type="button" class="px-3.5 py-1.5 rounded-full border border-white/15 font-mono text-xs text-ink hover:border-emerald transition-colors">
-            Close [ESC]
-          </button>
+          <div class="flex items-center gap-2">
+            <button id="case-modal-prev" type="button" aria-label="Previous case study" class="px-3 py-1.5 rounded-full border border-white/15 font-mono text-xs text-muted hover:text-ink hover:border-emerald transition-colors">
+              ← Prev
+            </button>
+            <button id="case-modal-next" type="button" aria-label="Next case study" class="px-3 py-1.5 rounded-full border border-white/15 font-mono text-xs text-muted hover:text-ink hover:border-emerald transition-colors">
+              Next →
+            </button>
+            <button id="case-modal-close" type="button" class="px-3.5 py-1.5 rounded-full border border-white/15 font-mono text-xs text-ink hover:border-emerald transition-colors">
+              Close [ESC]
+            </button>
+          </div>
         </div>
 
         <div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
