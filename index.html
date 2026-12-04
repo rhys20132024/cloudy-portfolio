@@ -6,6 +6,10 @@
   <title>cloudy.uk® — Custom Hand-Coded Websites Delivered in 24 Hours</title>
   <meta name="description" content="One-person custom web design studio. Hand-coded, mobile-first websites from $10, delivered in 24 hours to 4 days. Orders via Discord (cloudy.uk) or email." />
 
+  <!-- Favicon & App Icon (cloudy.uk Cloud Code Logo) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2310E39A'/%3E%3Cg fill='%230A0A0B'%3E%3Ccircle cx='152' cy='290' r='78'/%3E%3Ccircle cx='250' cy='206' r='98'/%3E%3Ccircle cx='352' cy='282' r='86'/%3E%3Crect x='152' y='250' width='200' height='118'/%3E%3C/g%3E%3Cg fill='none' stroke='%2310E39A' stroke-width='23' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='204 252 160 286 204 320'/%3E%3Cline x1='272' y1='234' x2='240' y2='338'/%3E%3Cpolyline points='308 252 352 286 308 320'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="cloudy-logo-cloud-2048.png" />
+
   <!-- Open Graph / Discord Embed Meta Tags -->
   <meta property="og:title" content="cloudy.uk® — Websites that look expensive. Delivered in 24 hours." />
   <meta property="og:description" content="Hand-coded, mobile-first websites from $10. Zero subscriptions. Yours to keep." />
@@ -250,12 +254,42 @@
   <!-- Intro Loader (Shown once per session, < 1.3s, skippable) -->
   <div id="intro-loader" class="fixed inset-0 z-[120] bg-bg flex flex-col justify-between p-6 md:p-10 cursor-pointer" role="dialog" aria-label="Loading cloudy.uk">
     <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-      <span>cloudy.uk® — Studio</span>
+      <span class="inline-flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>cloudy.uk® — Studio</span>
+      </span>
       <button id="skip-loader" type="button" class="hover:text-ink transition-colors underline underline-offset-4">Skip</button>
     </div>
     <div class="my-auto overflow-hidden">
-      <div id="loader-wordmark" class="font-sans font-bold text-ink tracking-[-0.04em] text-5xl sm:text-7xl md:text-9xl translate-y-full">
-        CLOUDY<span class="text-emerald">.</span>
+      <div id="loader-wordmark" class="flex items-center gap-4 sm:gap-6 font-sans font-bold text-ink tracking-[-0.04em] text-5xl sm:text-7xl md:text-9xl translate-y-full">
+        <svg class="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>CLOUDY<span class="text-emerald">.</span></span>
       </div>
     </div>
     <div class="flex items-end justify-between hairline-t pt-4">
@@ -271,9 +305,23 @@
   ========================================================== -->
   <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between">
-      <!-- Left: Brand -->
-      <a href="#top" class="font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-80 transition-opacity" data-cursor="Top">
-        cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup>
+      <!-- Left: Brand Logo + Wordmark -->
+      <a href="#top" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group" data-cursor="Top">
+        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
       </a>
 
       <!-- Center: Desktop Links -->
@@ -452,7 +500,7 @@
         <div class="hairline-t mt-4 pt-6 pb-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-y-6">
           <div class="lg:col-span-3 sm:hairline-r pr-4">
             <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
-              <span class="stat-counter" data-target="120" data-suffix="+">10+</span>
+              <span class="stat-counter" data-target="120" data-suffix="+">120+</span>
             </div>
             <div class="mt-1 text-xs text-muted">sites shipped</div>
           </div>
@@ -966,7 +1014,20 @@
         <div class="hairline-t py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs">
           <div class="flex flex-wrap items-center gap-4">
             <button type="button" data-copy="cloudy.uk" data-cursor="Copy" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+                <rect width="512" height="512" rx="116" fill="#10E39A"/>
+                <g fill="#0A0A0B">
+                  <circle cx="152" cy="290" r="78"/>
+                  <circle cx="250" cy="206" r="98"/>
+                  <circle cx="352" cy="282" r="86"/>
+                  <rect x="152" y="250" width="200" height="118"/>
+                </g>
+                <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="204 252 160 286 204 320"/>
+                  <line x1="272" y1="234" x2="240" y2="338"/>
+                  <polyline points="308 252 352 286 308 320"/>
+                </g>
+              </svg>
               <span>Discord: cloudy.uk</span>
               <span class="text-muted text-[10px]">[Copy]</span>
             </button>
@@ -1068,6 +1129,23 @@
       contactEmail: 'cloudybuck22@gmail.com',
       formSubmitEndpoint: 'https://formsubmit.co/ajax/cloudybuck22@gmail.com',
     };
+
+    const CLOUDY_LOGO_SVG = `
+      <svg class="w-full h-full" viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" rx="116" fill="#10E39A"/>
+        <g fill="#0A0A0B">
+          <circle cx="152" cy="290" r="78"/>
+          <circle cx="250" cy="206" r="98"/>
+          <circle cx="352" cy="282" r="86"/>
+          <rect x="152" y="250" width="200" height="118"/>
+        </g>
+        <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="204 252 160 286 204 320"/>
+          <line x1="272" y1="234" x2="240" y2="338"/>
+          <polyline points="308 252 352 286 308 320"/>
+        </g>
+      </svg>
+    `;
 
     const PROJECTS = [
       {
@@ -1955,7 +2033,7 @@
         const wrapper = document.createElement('div');
         wrapper.className = 'flex items-start gap-3 max-w-[88%]';
 
-        const avatar = `<div class="w-7 h-7 rounded-full bg-emerald/15 border border-emerald/40 flex items-center justify-center font-mono text-[10px] font-bold text-emerald shrink-0 mt-0.5">c.</div>`;
+        const avatar = `<div class="w-7 h-7 rounded-lg overflow-hidden shrink-0 mt-0.5 shadow-sm">${CLOUDY_LOGO_SVG}</div>`;
 
         if (withTyping && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           wrapper.innerHTML = `
