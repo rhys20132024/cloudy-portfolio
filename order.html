@@ -12,36 +12,22 @@
   <meta property="og:description" content="Tell us what you need and get a live preview within 24 hours." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#10E39A" />
+  <meta property="og:site_name" content="cloudy.uk®" />
+  <meta property="og:url" content="https://cloudy.uk/order.html" />
+  <meta property="og:image" content="https://cloudy.uk/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Start a Project — cloudy.uk®" />
+  <meta name="twitter:description" content="Tell us what you need and get a live preview within 24 hours." />
+  <meta name="twitter:image" content="https://cloudy.uk/og-preview.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            bg: '#0A0A0B',
-            surface: '#111113',
-            ink: '#F2F0EA',
-            muted: '#8A8A85',
-            emerald: {
-              DEFAULT: '#10E39A',
-              dim: 'rgba(16, 227, 154, 0.14)',
-            },
-          },
-          fontFamily: {
-            sans: ['"Inter Tight"', 'system-ui', '-apple-system', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="tailwind.css" />
 
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
@@ -93,7 +79,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
           </span>
-          <span>Live — 2 slots open this week</span>
+          <span data-slots-desktop>Live — 2 slots open this week</span>
         </a>
         <div class="hidden lg:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
           London <span id="nav-clock" class="text-ink">11:02:00</span>
@@ -120,7 +106,7 @@
       <div class="flex items-center justify-between text-xs font-mono text-muted">
         <span class="inline-flex items-center gap-2 text-ink">
           <span class="w-2 h-2 rounded-full bg-emerald"></span>
-          2 slots open this week
+          <span data-slots-mobile>2 slots open this week</span>
         </span>
         <span>London <span id="mobile-clock" class="text-ink">11:02</span></span>
       </div>

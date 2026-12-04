@@ -9,6 +9,27 @@
   'use strict';
 
   /* ---------------------------------------------------------
+     0. CENTRALIZED STUDIO CONFIG
+  --------------------------------------------------------- */
+  const STUDIO_CONFIG = {
+    slotsOpen: 2,
+    availabilityText: 'Live — 2 slots open this week',
+    mobileAvailabilityText: '2 slots open this week',
+    discordHandle: 'cloudy.uk',
+    discordUrl: 'https://discord.com/app',
+    email: 'cloudybuck22@gmail.com'
+  };
+
+  function initStudioConfig() {
+    document.querySelectorAll('[data-slots-desktop]').forEach((el) => {
+      el.textContent = STUDIO_CONFIG.availabilityText;
+    });
+    document.querySelectorAll('[data-slots-mobile]').forEach((el) => {
+      el.textContent = STUDIO_CONFIG.mobileAvailabilityText;
+    });
+  }
+
+  /* ---------------------------------------------------------
      1. STUDIO DATA
   --------------------------------------------------------- */
   const PROJECTS = [
@@ -23,7 +44,6 @@
       badge: '20,000+ MEMBERS',
       headline: 'A gaming community that feels like home',
       sub: 'Weekly Tournaments · 24/7 Active Voice',
-      image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'Discord Widget API'],
       brief: 'NOVA needed a fast, dark-mode server hub to convert social visitors into verified Discord members with live tournament schedules.',
       built: 'Custom landing hub with live member counter, interactive rules drawer, staff roster, and custom Discord Open Graph embed tags.'
@@ -40,7 +60,6 @@
       badge: 'AW26 DROP',
       headline: 'Good Clothes Further™',
       sub: 'Streetwear for a brighter tomorrow.',
-      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
       tech: ['Semantic HTML', 'CSS Grid', 'Cart Drawer JS', 'Stripe Links'],
       brief: 'Independent streetwear label looking to replace a sluggish template store with an editorial lookbook and zero monthly platform fees.',
       built: 'Lightweight editorial storefront with interactive lookbook zoom, size-guide modal, slide-out bag, and direct Stripe checkout links.'
@@ -56,7 +75,6 @@
       badge: '99.98% UPTIME',
       headline: 'Real-time node & bot telemetry',
       sub: 'EU-West · US-East · Asia-Pacific',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS Custom Props', 'Fetch API', 'SVG Sparklines'],
       brief: 'Hosting provider wanted a clean public status page showing live cluster latency and incident history without paying for SaaS status tools.',
       built: 'Zero-dependency status dashboard with animated 90-day uptime bars, region latency badges, and JSON endpoint polling.'
@@ -72,7 +90,6 @@
       badge: '420K SUBS',
       headline: 'Films, presets & creator kit',
       sub: 'YouTube · Gear List · Sponsorships',
-      image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Lite YouTube Embed', 'GSAP'],
       brief: 'Filmmaker and YouTuber needed a fast link-in-bio + media kit page for brand sponsors and LUT pack downloads.',
       built: 'High-contrast creator portfolio with instant video lightbox, sponsor reach metrics, and one-click media kit download.'
@@ -88,7 +105,6 @@
       badge: 'FIVE-M SERVER',
       headline: 'Next-gen street racing & economy',
       sub: '128 Slots · Custom Cars · Whitelist',
-      image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'Server Query API'],
       brief: 'FiveM roleplay server launching Season 3 needed an immersive portal for whitelist applications and faction guides.',
       built: 'Sleek automotive-inspired landing page with live player count, faction cards, and direct Discord invite routing.'
@@ -104,7 +120,6 @@
       badge: 'STUDIO PLUGINS',
       headline: 'Analog warmth in every mix',
       sub: 'VST3 / AU · macOS & Windows',
-      image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Web Audio API', 'Tailwind CSS', 'JS'],
       brief: 'Independent DSP developer needed a product showcase with interactive dry/wet audio comparisons for a new saturation plugin.',
       built: 'Product launch page featuring an in-browser A/B audio toggle, spec table, and instant license checkout.'
@@ -120,7 +135,6 @@
       badge: 'DESIGN ENGINEER',
       headline: 'Interfaces built with precision',
       sub: 'Selected Works · Open Source · Notes',
-      image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS Grid', 'Vanilla JS'],
       brief: 'Frontend engineer wanted a minimalist personal site that loads in under 200ms with zero framework bloat.',
       built: 'Sub-25KB portfolio with keyboard navigation, project filter pills, and clean typography.'
@@ -136,7 +150,6 @@
       badge: 'API MONITOR',
       headline: 'Webhook & edge latency tracker',
       sub: 'Global Probes · SLA Reports',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Chart Logic JS'],
       brief: 'Developer tool startup needed a clean marketing & live telemetry preview page ahead of their Product Hunt launch.',
       built: 'Interactive telemetry preview card, live latency simulator, and early-access waitlist capture.'
@@ -152,7 +165,6 @@
       badge: 'TOP 50 RAID',
       headline: 'Competitive MMO guild & roster',
       sub: 'Raid Logs · Recruitment · Guides',
-      image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS3', 'Vanilla JS'],
       brief: 'Top-ranked raiding guild wanted a clean recruitment portal showing open class slots and boss progression.',
       built: 'Dark editorial guild portal with class priority badges, progression timeline, and trial application modal.'
@@ -169,7 +181,6 @@
       badge: 'SMALL BATCH',
       headline: 'Single-origin specialty coffee',
       sub: 'Roasted weekly in East London',
-      image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
       tech: ['HTML5', 'Tailwind CSS', 'JS'],
       brief: 'Micro-roastery needed a warm, editorial landing page for their seasonal beans and wholesale inquiries.',
       built: 'Tactile storefront layout with tasting notes matrix, grind selector, and wholesale contact flow.'
@@ -185,7 +196,6 @@
       badge: '15M+ VIEWS',
       headline: 'High-retention short-form editing',
       sub: 'Reels · TikTok · YouTube Shorts',
-      image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS3', 'JavaScript'],
       brief: 'Video editor needed a sharp portfolio showcasing vertical showreels, client results, and package pricing.',
       built: 'Mobile-first creator portfolio with vertical video cards, retention metrics, and instant Discord booking.'
@@ -201,7 +211,6 @@
       badge: '4,800 SERVERS',
       headline: 'Automated events & timezone sync',
       sub: 'Commands · Premium · Live Shard Status',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Searchable Docs JS'],
       brief: 'Verified Discord bot developer wanted a documentation hub and landing page with searchable slash commands.',
       built: 'Interactive command explorer, shard health overview, and clean invite CTA.'
@@ -600,7 +609,6 @@
           <article class="group cursor-pointer" data-project-id="${p.id}">
             <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
               <div class="w-full h-full ${cardSurface} p-5 flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-                <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-25' : 'opacity-30 mix-blend-luminosity'}" loading="lazy" />
                 <div class="relative z-10 flex items-center justify-between text-xs">
                   <span class="font-bold tracking-tight flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full" style="background:${p.accent}"></span>
@@ -740,21 +748,91 @@
       ).join('');
 
       const galleryEl = document.getElementById('case-modal-gallery');
+      galleryEl.className = 'pb-8';
+      const isLight = Boolean(p.light);
+      const frameBg = isLight
+        ? `${p.bg} text-[#171717]`
+        : `bg-gradient-to-br ${p.bg} text-white`;
+      const borderCol = isLight ? 'border-black/10' : 'border-white/10';
+      const subTextCol = isLight ? 'text-black/60' : 'text-white/60';
+      const inactiveTabCls = isLight ? 'bg-black/10 text-[#171717]' : 'bg-white/10 text-white/90';
+
       galleryEl.innerHTML = `
-        <div class="rounded-xl border border-white/10 bg-bg p-4 flex flex-col justify-between min-h-[150px]">
-          <span class="font-mono text-[10px] uppercase text-emerald">01 / Hero Architecture</span>
-          <p class="text-sm font-medium text-ink mt-2">${p.headline}</p>
-          <span class="font-mono text-[10px] text-muted mt-3">${p.sub}</span>
-        </div>
-        <div class="rounded-xl border border-white/10 overflow-hidden min-h-[150px] relative">
-          <img src="${p.image}" alt="${p.title} visual" class="w-full h-full object-cover" />
-        </div>
-        <div class="rounded-xl border border-white/10 bg-bg p-4 flex flex-col justify-between min-h-[150px]">
-          <span class="font-mono text-[10px] uppercase text-emerald">03 / Performance</span>
-          <div class="font-sans font-bold text-3xl text-ink mt-2">99<span class="text-emerald text-lg">/100</span></div>
-          <span class="font-mono text-[10px] text-muted mt-3">Mobile-first · Zero monthly fees</span>
+        <div class="rounded-xl border border-white/15 bg-[#0A0A0B] overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-white/10 bg-white/[0.03] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="ml-2 font-mono text-[11px] text-muted">https://${p.id}.cloudy.uk</span>
+            </div>
+            <div class="flex items-center gap-1.5 font-mono text-[11px]">
+              <button type="button" data-preview-mode="desktop" class="px-2.5 py-1 rounded bg-emerald text-bg font-semibold transition-colors">Desktop</button>
+              <button type="button" data-preview-mode="mobile" class="px-2.5 py-1 rounded bg-white/10 text-muted hover:text-ink transition-colors">Mobile</button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-6 bg-[#070708] flex justify-center">
+            <div id="live-demo-frame" class="w-full transition-all duration-300 rounded-xl border border-white/10 p-5 sm:p-7 ${frameBg}">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-4 border-b ${borderCol}">
+                <span class="font-bold flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full" style="background:${p.accent}"></span>${p.title}
+                </span>
+                <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                  <button type="button" data-demo-tab="overview" class="demo-tab px-2.5 py-1 rounded font-semibold" style="background:${p.accent}; color:#0A0A0B;">Overview</button>
+                  <button type="button" data-demo-tab="features" class="demo-tab px-2.5 py-1 rounded ${inactiveTabCls}">Features</button>
+                  <button type="button" data-demo-tab="specs" class="demo-tab px-2.5 py-1 rounded ${inactiveTabCls}">Specs</button>
+                </div>
+              </div>
+
+              <div id="live-demo-body" class="py-6">
+                <span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span>
+                <h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4>
+                <p class="mt-2 text-xs sm:text-sm opacity-75 max-w-lg">${p.built}</p>
+              </div>
+
+              <div class="pt-3 border-t ${borderCol} ${subTextCol} flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+                <span>${p.sub}</span>
+                <span>99/100 Lighthouse · Hand-coded</span>
+              </div>
+            </div>
+          </div>
         </div>
       `;
+
+      const frame = document.getElementById('live-demo-frame');
+      const demoBody = document.getElementById('live-demo-body');
+      galleryEl.querySelectorAll('[data-preview-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isMobile = btn.getAttribute('data-preview-mode') === 'mobile';
+          frame.style.maxWidth = isMobile ? '360px' : '100%';
+          galleryEl.querySelectorAll('[data-preview-mode]').forEach((b) => {
+            b.className = 'px-2.5 py-1 rounded bg-white/10 text-muted hover:text-ink transition-colors';
+          });
+          btn.className = 'px-2.5 py-1 rounded bg-emerald text-bg font-semibold transition-colors';
+        });
+      });
+
+      const tabCardBg = isLight ? 'bg-black/5' : 'bg-white/5';
+      const tabContent = {
+        overview: `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-75 max-w-lg">${p.built}</p>`,
+        features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs">✓ ${t}</div>`).join('')}</div>`,
+        specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours}h</div><div class="font-mono text-[10px] opacity-70">Turnaround</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">$0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
+      };
+
+      galleryEl.querySelectorAll('[data-demo-tab]').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          const key = tabBtn.getAttribute('data-demo-tab');
+          demoBody.innerHTML = tabContent[key];
+          galleryEl.querySelectorAll('[data-demo-tab]').forEach((t) => {
+            t.style.background = '';
+            t.style.color = '';
+            t.className = `demo-tab px-2.5 py-1 rounded ${inactiveTabCls}`;
+          });
+          tabBtn.style.background = p.accent;
+          tabBtn.style.color = '#0A0A0B';
+        });
+      });
 
       const orderBtn = document.getElementById('case-modal-order-btn');
       if (orderBtn) {
@@ -1083,7 +1161,20 @@
       }
     };
 
-    const renderControls = () => {
+    const goBack = () => {
+      if (stepIndex <= 0) return;
+      stepIndex -= 1;
+      const prevQ = QUESTIONS[stepIndex];
+      const prevVal = answers[prevQ.key] || '';
+      delete answers[prevQ.key];
+
+      if (messagesEl.lastElementChild) messagesEl.removeChild(messagesEl.lastElementChild);
+      if (messagesEl.lastElementChild) messagesEl.removeChild(messagesEl.lastElementChild);
+
+      renderControls(prevVal);
+    };
+
+    const renderControls = (prefillValue = '') => {
       const q = QUESTIONS[stepIndex];
       if (!q) return;
 
@@ -1097,10 +1188,17 @@
           </div>`
         : '';
 
+      const backBtnHtml = stepIndex > 0
+        ? `<button id="chat-back-btn" type="button" class="px-3.5 py-2.5 rounded-full border border-white/15 text-xs font-mono text-muted hover:text-ink hover:border-white/30 transition-colors shrink-0">
+            ← Back
+          </button>`
+        : '';
+
       controlsEl.innerHTML = `
         ${pillsHtml}
-        <form id="chat-input-form" class="flex items-center gap-2.5">
-          <input id="chat-text-input" type="text" required placeholder="${escapeHtml(q.placeholder)}" class="flex-1 bg-bg border border-white/15 focus:border-emerald rounded-full px-4 py-2.5 text-sm text-ink placeholder:text-muted outline-none transition-colors" />
+        <form id="chat-input-form" class="flex items-center gap-2">
+          ${backBtnHtml}
+          <input id="chat-text-input" type="text" required value="${escapeHtml(prefillValue)}" placeholder="${escapeHtml(q.placeholder)}" class="flex-1 bg-bg border border-white/15 focus:border-emerald rounded-full px-4 py-2.5 text-sm text-ink placeholder:text-muted outline-none transition-colors" />
           <button type="submit" class="px-5 py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity shrink-0">
             Send →
           </button>
@@ -1113,9 +1211,13 @@
         });
       });
 
+      const backBtn = document.getElementById('chat-back-btn');
+      if (backBtn) backBtn.addEventListener('click', goBack);
+
       const form = document.getElementById('chat-input-form');
       const input = document.getElementById('chat-text-input');
       if (form && input) {
+        input.focus({ preventScroll: true });
         form.addEventListener('submit', (e) => {
           e.preventDefault();
           submitAnswer(input.value);
@@ -1133,20 +1235,26 @@
         `• Client Contact: ${answers.contact || 'N/A'}`
       ].join('\n');
 
-      const mailtoHref = `mailto:cloudybuck22@gmail.com?subject=${encodeURIComponent(
+      const mailtoHref = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(
         `New Website Project: ${answers.brand || 'cloudy.uk'}`
       )}&body=${encodeURIComponent(briefText)}`;
 
       controlsEl.innerHTML = `
         <div class="space-y-4">
           <pre class="p-4 rounded-xl bg-bg border border-white/10 font-mono text-xs text-ink/90 whitespace-pre-wrap leading-relaxed">${escapeHtml(briefText)}</pre>
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
             <button id="copy-brief-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
-              <span>Copy brief &amp; Discord (cloudy.uk)</span>
+              <span>Copy brief (${STUDIO_CONFIG.discordHandle})</span>
             </button>
-            <a href="${mailtoHref}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-ink font-sans font-medium text-sm hover:border-emerald transition-colors">
-              <span>Send via Email ↗</span>
+            <a href="${STUDIO_CONFIG.discordUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#5865F2] text-white font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
+              <span>Open Discord ↗</span>
             </a>
+            <a href="${mailtoHref}" class="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/20 text-ink font-sans font-medium text-sm hover:border-emerald transition-colors">
+              <span>Email ↗</span>
+            </a>
+            <button id="summary-back-btn" type="button" class="px-4 py-3 rounded-full border border-white/15 font-mono text-xs text-muted hover:text-ink transition-colors">
+              ← Edit
+            </button>
           </div>
         </div>
       `;
@@ -1154,8 +1262,12 @@
       const copyBriefBtn = document.getElementById('copy-brief-btn');
       if (copyBriefBtn) {
         copyBriefBtn.addEventListener('click', () => {
-          copyText(briefText, 'Brief copied! Paste in Discord DM to cloudy.uk');
+          copyText(briefText, `Brief copied! Paste in Discord DM to ${STUDIO_CONFIG.discordHandle}`);
         });
+      }
+      const summaryBackBtn = document.getElementById('summary-back-btn');
+      if (summaryBackBtn) {
+        summaryBackBtn.addEventListener('click', goBack);
       }
     };
 
@@ -1193,6 +1305,7 @@
      INIT ALL
   --------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', () => {
+    initStudioConfig();
     initLondonClock();
     initNavigation();
     initMagneticButtons();

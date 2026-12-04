@@ -1,20 +1,19 @@
-cloudy.uk® — Complete Hand-Coded Website Bundle
-===============================================
+cloudy.uk® — Hand-Coded Studio Website (v5)
+===========================================
 
-All files are configured to live together in the main (root) folder:
-
-  cloudy-uk-website/
-  ├── index.html      (Home page, hero, stats, marquee, selected work preview)
-  ├── work.html       (Filterable portfolio, before/after slider, case study modal)
-  ├── pricing.html    (3 pricing tiers + interactive quote configurator)
-  ├── process.html    (4-step scroll workflow + FAQ accordion)
-  ├── order.html      (Interactive 5-step chat brief generator + Discord/email)
-  ├── styles.css      (Custom dark editorial styling, film grain, glass panels)
-  ├── script.js       (All interactive features across every page)
+Structure:
+  ├── index.html       (Homepage: hero, live clock, manifesto, work preview, capabilities)
+  ├── work.html        (Filterable portfolio with interactive Desktop/Mobile live demos + before/after slider)
+  ├── pricing.html     ($10 / $25 / $35 tiers + interactive quote configurator)
+  ├── process.html     (4-step workflow + searchable FAQ accordion)
+  ├── order.html       (Conversational project brief intake with Back/Edit & direct Discord link)
+  ├── tailwind.css     (Pre-compiled static Tailwind utility stylesheet — zero runtime CDN overhead)
+  ├── styles.css       (Editorial dark custom rules, film grain, marquee & reduced motion)
+  ├── script.js        (Centralized STUDIO_CONFIG, interactive previews, calculator & chat logic)
+  ├── og-preview.png   (1200x630 Discord & Open Graph social embed banner)
   └── README.txt
 
-How to preview:
-  Double-click index.html to open it in any web browser.
-
-How to deploy for free:
-  Drag and drop this folder directly into Cloudflare Pages, Vercel, or Netlify.
+Deployment Notes:
+  - Upload all files together to any static host (Cloudflare Pages, Vercel, Netlify, GitHub Pages).
+  - Update `https://cloudy.uk/` in the <head> Open Graph tags if deploying to a different domain.
+  - Edit `STUDIO_CONFIG` at the top of `script.js` to update weekly slot availability across all pages.
