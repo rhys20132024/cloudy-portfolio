@@ -598,6 +598,170 @@
     let activeFilter = 'All';
     let sortMode = 'Latest';
 
+    const PROJECT_PREVIEWS = {
+      'nova': `
+        <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
+          <div class="col-span-7">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 font-mono text-[9px] text-indigo-300 mb-1.5">● 20,418 ONLINE</span>
+            <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.1] tracking-tight">A gaming hub that feels like home</h2>
+            <span class="mt-2 inline-block px-2.5 py-1 rounded bg-indigo-500 text-white text-[9px] font-semibold">Join Discord →</span>
+          </div>
+          <div class="col-span-5 rounded-lg bg-black/55 border border-white/10 p-2.5 space-y-1.5 font-mono text-[8px]">
+            <div class="flex justify-between text-indigo-300"><span># general</span><span>142</span></div>
+            <div class="flex justify-between text-white/80"><span>🔊 Scrims</span><span>18/20</span></div>
+            <div class="flex justify-between text-white/60"><span>🏆 Cup</span><span>LIVE</span></div>
+          </div>
+        </div>`,
+      'palmer': `
+        <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
+          <div class="col-span-6">
+            <span class="font-mono text-[8px] uppercase tracking-wider text-black/50">AW26 Capsule</span>
+            <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.05] tracking-tight mt-0.5">Good Clothes Further™</h2>
+            <span class="mt-2 inline-block px-2.5 py-1 rounded-full bg-[#E05A47] text-white text-[9px] font-semibold">Shop Drop →</span>
+          </div>
+          <div class="col-span-6 grid grid-cols-2 gap-1.5">
+            <div class="rounded-lg bg-white/85 border border-black/10 p-1.5">
+              <div class="h-11 rounded bg-[#D5D0C5] mb-1"></div>
+              <div class="font-sans font-semibold text-[8px] truncate">Boxy Hoodie</div>
+              <div class="font-mono text-[8px] text-black/60">£78</div>
+            </div>
+            <div class="rounded-lg bg-white/85 border border-black/10 p-1.5">
+              <div class="h-11 rounded bg-[#222224] mb-1"></div>
+              <div class="font-sans font-semibold text-[8px] truncate">Work Jacket</div>
+              <div class="font-mono text-[8px] text-black/60">£115</div>
+            </div>
+          </div>
+        </div>`,
+      'kairo-status': `
+        <div class="my-auto space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sans font-bold text-base sm:text-lg tracking-tight">All Systems Operational</h2>
+            <span class="px-2 py-0.5 rounded bg-emerald/15 text-emerald font-mono text-[8px]">99.98% SLA</span>
+          </div>
+          <div class="rounded-lg bg-black/50 border border-white/10 p-2.5 space-y-1.5">
+            <div class="flex justify-between font-mono text-[8px]"><span>EU-West Cluster</span><span class="text-emerald">11ms</span></div>
+            <div class="grid grid-cols-12 gap-1 h-2.5">
+              <span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span>
+              <span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald/60"></span>
+              <span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span><span class="rounded-sm bg-emerald"></span>
+            </div>
+          </div>
+        </div>`,
+      'kaizen-yt': `
+        <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
+          <div class="col-span-6">
+            <span class="font-mono text-[8px] text-amber-400">420K SUBS</span>
+            <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.08] mt-0.5">Films, LUTs &amp; Creator Kit</h2>
+            <span class="mt-2 inline-block px-2.5 py-1 rounded-full bg-amber-400 text-bg text-[9px] font-semibold">Get LUT Pack</span>
+          </div>
+          <div class="col-span-6 rounded-lg bg-black/60 border border-white/10 p-2 flex flex-col justify-between h-20">
+            <div class="flex justify-between font-mono text-[7px] text-white/60"><span>LATEST FILM</span><span>4K</span></div>
+            <div class="mx-auto w-6 h-6 rounded-full bg-amber-400 text-bg flex items-center justify-center text-[9px] font-bold">▶</div>
+            <div class="font-sans text-[8px] font-medium truncate">Tokyo Night Color Grade</div>
+          </div>
+        </div>`,
+      'veloce-rp': `
+        <div class="my-auto space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sans font-bold text-base sm:text-lg tracking-tight">Season 3: Midnight Run</h2>
+            <span class="px-2 py-0.5 rounded bg-purple-400/20 text-purple-300 font-mono text-[8px]">114/128 LIVE</span>
+          </div>
+          <div class="rounded-lg bg-black/55 border border-white/10 px-3 py-2 flex items-center justify-between font-mono text-[8px]">
+            <span class="text-white/80">connect play.velocerp.gg</span>
+            <span class="px-2 py-0.5 rounded bg-purple-400 text-bg font-semibold">COPY IP</span>
+          </div>
+        </div>`,
+      'solis-audio': `
+        <div class="my-auto space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sans font-bold text-base sm:text-lg tracking-tight">Solis Tube Saturator</h2>
+            <span class="font-mono text-[9px] text-sky-400">$39 · VST3</span>
+          </div>
+          <div class="rounded-lg bg-black/55 border border-white/10 p-2 flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-sky-400 text-bg font-mono text-[8px] font-bold">A/B WET</span>
+            <div class="flex-1 flex items-center gap-1 h-5">
+              <span class="flex-1 h-2 bg-sky-400/60 rounded"></span><span class="flex-1 h-4 bg-sky-400 rounded"></span><span class="flex-1 h-3 bg-sky-400/70 rounded"></span>
+              <span class="flex-1 h-5 bg-sky-400 rounded"></span><span class="flex-1 h-3 bg-sky-400/80 rounded"></span><span class="flex-1 h-2 bg-sky-400/50 rounded"></span>
+            </div>
+            <span class="font-mono text-[8px] text-white/75">+6.4dB</span>
+          </div>
+        </div>`,
+      'mira-dev': `
+        <div class="my-auto space-y-2">
+          <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.1] tracking-tight">Interfaces built with precision</h2>
+          <div class="grid grid-cols-2 gap-1.5 font-mono text-[8px]">
+            <div class="rounded bg-black/45 border border-white/10 p-2">
+              <div class="text-emerald font-semibold">ui-primitives</div>
+              <div class="text-white/60 mt-0.5">★ 1.4k · Zero deps</div>
+            </div>
+            <div class="rounded bg-black/45 border border-white/10 p-2">
+              <div class="text-ink font-semibold">motion-spring</div>
+              <div class="text-white/60 mt-0.5">★ 890 · 1.8KB</div>
+            </div>
+          </div>
+        </div>`,
+      'pulse-metrics': `
+        <div class="my-auto space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sans font-bold text-base sm:text-lg tracking-tight">Edge Webhook Telemetry</h2>
+            <span class="font-mono text-[8px] text-blue-400">99.99% OK</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 font-mono text-[8px] text-center">
+            <div class="rounded bg-black/50 border border-white/10 p-1.5"><div class="text-blue-400 font-bold">8ms</div><div class="text-white/60">LON</div></div>
+            <div class="rounded bg-black/50 border border-white/10 p-1.5"><div class="text-blue-400 font-bold">24ms</div><div class="text-white/60">NYC</div></div>
+            <div class="rounded bg-black/50 border border-white/10 p-1.5"><div class="text-blue-400 font-bold">41ms</div><div class="text-white/60">TYO</div></div>
+          </div>
+        </div>`,
+      'aether-guild': `
+        <div class="my-auto space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sans font-bold text-base sm:text-lg tracking-tight">World #38 Mythic Roster</h2>
+            <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[8px]">8/8 CLEARED</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[8px]">
+            <span class="px-2 py-1 rounded bg-black/55 border border-amber-400/30 text-amber-300">● Fire Mage (High)</span>
+            <span class="px-2 py-1 rounded bg-black/55 border border-white/15 text-white/80">● Disc Priest (Open)</span>
+          </div>
+        </div>`,
+      'kinto-roast': `
+        <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
+          <div class="col-span-6">
+            <span class="font-mono text-[8px] uppercase text-amber-800">East London</span>
+            <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.08] mt-0.5">Single-Origin Specialty Beans</h2>
+            <span class="mt-2 inline-block px-2.5 py-1 rounded-full bg-amber-800 text-white text-[9px] font-semibold">Order Beans</span>
+          </div>
+          <div class="col-span-6 rounded-lg bg-white/85 border border-black/10 p-2 space-y-1">
+            <div class="font-mono text-[7px] uppercase text-amber-800">Ethiopia · Washed</div>
+            <div class="font-sans font-bold text-[10px]">Yirgacheffe Worka</div>
+            <div class="font-mono text-[8px] text-black/60">Bergamot · Peach · £14</div>
+          </div>
+        </div>`,
+      'vex-clips': `
+        <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
+          <div class="col-span-7">
+            <span class="font-mono text-[8px] text-pink-400">15.4M ORGANIC VIEWS</span>
+            <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.08] mt-0.5">High-Retention Short-Form</h2>
+            <span class="mt-2 inline-block px-2.5 py-1 rounded-full bg-pink-400 text-bg text-[9px] font-semibold">Book Edit Pack</span>
+          </div>
+          <div class="col-span-5 rounded-lg bg-black/55 border border-white/10 p-2 font-mono text-[8px] space-y-1">
+            <div class="text-pink-400 font-bold">78.4%</div>
+            <div class="text-white/75">Avg. 30s Retention</div>
+            <div class="text-white/50">Reels · Shorts</div>
+          </div>
+        </div>`,
+      'chronos-bot': `
+        <div class="my-auto space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sans font-bold text-base sm:text-lg tracking-tight">Timezone-Smart Events</h2>
+            <span class="px-2 py-0.5 rounded bg-emerald/20 text-emerald font-mono text-[8px]">4,812 SERVERS</span>
+          </div>
+          <div class="rounded-lg bg-black/55 border border-white/10 px-3 py-2 font-mono text-[8px] flex items-center justify-between">
+            <span class="text-emerald">/event create <span class="text-white/70">title:Scrims</span></span>
+            <span class="px-2 py-0.5 rounded bg-emerald text-bg font-bold">Add Bot</span>
+          </div>
+        </div>`
+    };
+
     const renderProjects = () => {
       let list = activeFilter === 'All'
         ? [...PROJECTS]
@@ -614,27 +778,41 @@
         const cardSurface = isLight
           ? `${p.bg} text-[#171717]`
           : `bg-gradient-to-br ${p.bg} text-white`;
+        const chromeBg = isLight ? 'bg-black/[0.05] border-black/10 text-black/65' : 'bg-black/45 border-white/10 text-white/70';
         const borderSub = isLight ? 'border-black/10 text-black/60' : 'border-white/10 text-white/60';
         const pillBg = isLight ? 'bg-black/10 text-[#171717]' : 'bg-white/10 text-white/90';
+
+        const customBody = PROJECT_PREVIEWS[p.id] || `
+          <div class="my-auto py-2">
+            <span class="inline-block px-2 py-0.5 rounded font-mono text-[9px] mb-1.5 ${pillBg}">${p.badge}</span>
+            <h2 class="font-sans font-bold text-lg sm:text-xl leading-[1.1] tracking-tight max-w-xs">${p.headline}</h2>
+          </div>`;
 
         return `
           <article class="group cursor-pointer" data-project-id="${p.id}">
             <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
-              <div class="w-full h-full ${cardSurface} p-5 flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-                <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-25' : 'opacity-30 mix-blend-luminosity'}" loading="lazy" />
-                <div class="relative z-10 flex items-center justify-between text-xs">
-                  <span class="font-bold tracking-tight flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full" style="background:${p.accent}"></span>
-                    ${p.title}
-                  </span>
-                  <span class="px-2 py-0.5 rounded font-mono text-[9px] ${pillBg}">${p.badge}</span>
+              <div class="w-full h-full ${cardSurface} flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-15' : 'opacity-20 mix-blend-luminosity'}" loading="lazy" />
+
+                <!-- Mini Browser Chrome -->
+                <div class="relative z-10 px-3.5 py-2 border-b ${chromeBg} flex items-center justify-between text-[9px] font-mono">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-35"></span>
+                    <span class="font-sans font-semibold text-[10px] ml-0.5">${p.title}</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded ${pillBg}">${p.badge}</span>
                 </div>
-                <div class="relative z-10 my-auto py-3">
-                  <h2 class="font-sans font-bold text-xl sm:text-2xl leading-[1.1] tracking-tight max-w-xs">${p.headline}</h2>
+
+                <!-- Bespoke Mini Website UI -->
+                <div class="relative z-10 px-4 py-2 flex-1 flex flex-col justify-center">
+                  ${customBody}
                 </div>
-                <div class="relative z-10 flex justify-between text-[10px] font-mono border-t ${borderSub} pt-2">
+
+                <!-- Mini Footer Strip -->
+                <div class="relative z-10 px-4 py-2 flex justify-between text-[9px] font-mono border-t ${borderSub} ${isLight ? 'bg-black/[0.03]' : 'bg-black/30'}">
                   <span>${p.sub}</span>
-                  <span>View →</span>
+                  <span class="font-semibold">Live Preview →</span>
                 </div>
               </div>
             </div>
@@ -800,9 +978,7 @@
               </div>
 
               <div id="live-demo-body" class="relative z-10 py-6">
-                <span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span>
-                <h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4>
-                <p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>
+                ${PROJECT_PREVIEWS[p.id] || `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`}
               </div>
 
               <div class="relative z-10 pt-3 border-t ${borderCol} ${subTextCol} flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
@@ -829,7 +1005,7 @@
 
       const tabCardBg = isLight ? 'bg-white/75 backdrop-blur-md' : 'bg-black/45 backdrop-blur-md';
       const tabContent = {
-        overview: `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`,
+        overview: PROJECT_PREVIEWS[p.id] || `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`,
         features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs">✓ ${t}</div>`).join('')}</div>`,
         specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours}h</div><div class="font-mono text-[10px] opacity-70">Turnaround</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">$0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
       };

@@ -6,7 +6,8 @@
   <title>Pricing &amp; Quote Configurator — cloudy.uk®</title>
   <meta name="description" content="Simple one-time pricing starting at $10. Build an instant custom quote with optional add-ons." />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2310E39A'/%3E%3Cg fill='%230A0A0B'%3E%3Ccircle cx='152' cy='290' r='78'/%3E%3Ccircle cx='250' cy='206' r='98'/%3E%3Ccircle cx='352' cy='282' r='86'/%3E%3Crect x='152' y='250' width='200' height='118'/%3E%3C/g%3E%3Cg fill='none' stroke='%2310E39A' stroke-width='23' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='204 252 160 286 204 320'/%3E%3Cline x1='272' y1='234' x2='240' y2='338'/%3E%3Cpolyline points='308 252 352 286 308 320'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2310E39A'/%3E%3Cg fill='%230A0A0B'%3E%3Ccircle cx='152' cy='290' r='78'/%3E%3Ccircle cx='250' cy='206' r='98'/%3E%3Ccircle cx='352' cy='282' r='86'/%3E%3Crect x='152' y='250' width='200' height='118'/%3E%3C/g%3E%3Cg fill='none' stroke='%2310E39A' stroke-width='23' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='204 252 160 286 204 320'/%3E%3Cline x1='272' y1='234' x2='240' y2='338'/%3E%3Cpolyline points='308 252 352 286 308 320'/%3E%3C/g%3E%3C/svg%3E" />
 
   <meta property="og:title" content="Pricing — cloudy.uk®" />
   <meta property="og:description" content="One-time rates from $10. Zero monthly subscriptions." />
@@ -75,22 +76,28 @@
         <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
       </nav>
 
-      <div class="hidden sm:flex items-center gap-4 lg:gap-6 shrink-0">
-        <a href="order.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-ink whitespace-nowrap">
+      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <a href="order.html" class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-muted hover:text-ink whitespace-nowrap">
           <span class="relative flex h-2 w-2 shrink-0">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
           </span>
           <span data-slots-desktop>Live — 2 slots open this week</span>
         </a>
-        <div class="hidden lg:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
+
+        <a href="order.html" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
+          <span>Order now</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="hidden xl:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
           London <span id="nav-clock" class="text-ink">11:02:00</span>
         </div>
-      </div>
 
-      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
-        <span id="mobile-menu-label">Menu</span>
-      </button>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
+          <span id="mobile-menu-label">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
