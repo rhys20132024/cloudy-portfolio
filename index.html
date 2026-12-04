@@ -132,23 +132,46 @@
       will-change: transform;
     }
 
-    /* Giant Wordmark Scaling */
+    /* Giant Wordmark Scaling — Unclipped & Responsive Across All Viewports */
     .hero-wordmark {
-      font-size: clamp(4.75rem, 19.6vw, 23rem);
-      line-height: 0.82;
-      letter-spacing: -0.048em;
+      font-size: clamp(3.4rem, 16.5vw, 18.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+      padding-top: 0.06em;
+      padding-bottom: 0.06em;
     }
 
     .footer-wordmark {
-      font-size: clamp(4.5rem, 19.2vw, 22rem);
-      line-height: 0.78;
+      font-size: clamp(3.1rem, 15.2vw, 17rem);
+      line-height: 1.02;
       letter-spacing: -0.045em;
+      white-space: nowrap;
+      padding-bottom: 0.08em;
+    }
+
+    /* Pure CSS Seamless Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    #velocity-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-wrapper:hover #velocity-marquee {
+      animation-play-state: paused;
     }
 
     /* Line Mask Reveal */
     .reveal-mask {
       overflow: hidden;
       display: block;
+      padding-bottom: 0.08em;
     }
     .reveal-line {
       display: block;
@@ -218,13 +241,16 @@
       background: #10E39A;
     }
 
-    /* Respect Reduced Motion */
+    /* Respect Reduced Motion (Slow down marquee rather than stopping it) */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+      #velocity-marquee {
+        animation: marqueeScroll 80s linear infinite !important;
       }
       #custom-cursor,
       #intro-loader {
@@ -274,8 +300,8 @@
       <button id="skip-loader" type="button" class="hover:text-ink transition-colors underline underline-offset-4">Skip</button>
     </div>
     <div class="my-auto overflow-hidden">
-      <div id="loader-wordmark" class="flex items-center gap-4 sm:gap-6 font-sans font-bold text-ink tracking-[-0.04em] text-5xl sm:text-7xl md:text-9xl translate-y-full">
-        <svg class="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+      <div id="loader-wordmark" class="flex items-center gap-3 sm:gap-6 font-sans font-bold text-ink tracking-[-0.04em] text-4xl sm:text-7xl md:text-9xl translate-y-full">
+        <svg class="w-10 h-10 sm:w-16 sm:h-16 md:w-24 md:h-24 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
           <rect width="512" height="512" rx="116" fill="#10E39A"/>
           <g fill="#0A0A0B">
             <circle cx="152" cy="290" r="78"/>
@@ -304,9 +330,9 @@
        1. STICKY MINIMAL NAVIGATION
   ========================================================== -->
   <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
       <!-- Left: Brand Logo + Wordmark -->
-      <a href="#top" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group" data-cursor="Top">
+      <a href="#top" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0" data-cursor="Top">
         <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
           <rect width="512" height="512" rx="116" fill="#10E39A"/>
           <g fill="#0A0A0B">
@@ -333,21 +359,21 @@
       </nav>
 
       <!-- Right: Availability Pill + Live London Clock -->
-      <div class="hidden sm:flex items-center gap-4 lg:gap-6">
-        <a href="#order" data-cursor="Book" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-ink">
-          <span class="relative flex h-2 w-2">
+      <div class="hidden sm:flex items-center gap-4 lg:gap-6 shrink-0">
+        <a href="#order" data-cursor="Book" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-ink whitespace-nowrap">
+          <span class="relative flex h-2 w-2 shrink-0">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
           </span>
           <span>Live — 2 slots open this week</span>
         </a>
-        <div class="font-mono text-xs text-muted tabular-nums tracking-tight" aria-label="Current London Time">
+        <div class="hidden lg:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
           London <span id="nav-clock" class="text-ink">11:02:00</span>
         </div>
       </div>
 
       <!-- Mobile Menu Trigger -->
-      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink">
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
         <span id="mobile-menu-label">Menu</span>
       </button>
     </div>
@@ -381,7 +407,7 @@
     <!-- =========================================================
          2. HERO SECTION
     ========================================================== -->
-    <section class="relative pt-24 md:pt-32 pb-6 overflow-hidden">
+    <section class="relative pt-24 md:pt-32 pb-6">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative">
 
         <!-- Upper Grid: Left Headline/CTAs + Center Floating 3D Browser + Right Mono Stack -->
@@ -389,7 +415,7 @@
 
           <!-- Left Column: Editorial Serif Headline & Action Buttons -->
           <div class="lg:col-span-5 pt-2 md:pt-4">
-            <h1 class="font-serif text-[3.1rem] sm:text-[4.25rem] xl:text-[4.85rem] leading-[0.98] tracking-[-0.02em] text-ink font-normal">
+            <h1 class="font-serif text-[2.95rem] sm:text-[4.25rem] xl:text-[4.85rem] leading-[1.06] tracking-[-0.02em] text-ink font-normal">
               <span class="reveal-mask"><span class="reveal-line">Websites that</span></span>
               <span class="reveal-mask"><span class="reveal-line"><em class="italic text-ink">look expensive.</em></span></span>
               <span class="reveal-mask"><span class="reveal-line">Delivered in 24 hours.</span></span>
@@ -430,10 +456,10 @@
               <!-- Mini Example Website Content ("aura") -->
               <div class="grid grid-cols-12 min-h-[250px] sm:min-h-[275px]">
                 <!-- Left Editorial Column -->
-                <div class="col-span-7 p-5 flex flex-col justify-between bg-[#141716]/90">
+                <div class="col-span-7 p-4 sm:p-5 flex flex-col justify-between bg-[#141716]/90">
                   <div>
                     <div class="font-sans font-semibold text-xs text-ink tracking-tight mb-4">aura</div>
-                    <h2 class="font-serif text-2xl sm:text-[28px] leading-[1.02] text-ink">
+                    <h2 class="font-serif text-2xl sm:text-[28px] leading-[1.04] text-ink">
                       A calmer<br /><em class="italic">brighter you.</em>
                     </h2>
                     <p class="mt-2 text-[10px] leading-relaxed text-muted max-w-[190px]">
@@ -487,39 +513,39 @@
           </div>
         </div>
 
-        <!-- Giant Edge-to-Edge Wordmark -->
+        <!-- Giant Edge-to-Edge Wordmark (Unclipped & Fully Responsive) -->
         <div class="relative z-10 mt-6 lg:mt-8 select-none">
-          <div class="flex items-baseline justify-between w-full">
-            <span class="hero-wordmark font-sans font-bold text-ink uppercase block w-full text-center lg:text-left">
-              CLOUDY<sup class="font-sans font-normal text-[0.14em] align-baseline ml-1 text-ink/90">®</sup>
+          <div class="flex items-baseline justify-center lg:justify-between w-full">
+            <span class="hero-wordmark font-sans font-bold text-ink uppercase inline-block text-center lg:text-left">
+              CLOUDY<sup class="font-sans font-normal text-[0.14em] align-super ml-1 text-ink/90">®</sup>
             </span>
           </div>
         </div>
 
         <!-- Stats Row Under Hairline -->
         <div class="hairline-t mt-4 pt-6 pb-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-y-6">
-          <div class="lg:col-span-3 sm:hairline-r pr-4">
+          <div class="lg:col-span-3 hairline-r pr-4">
             <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
               <span class="stat-counter" data-target="120" data-suffix="+">10+</span>
             </div>
             <div class="mt-1 text-xs text-muted">sites shipped</div>
           </div>
 
-          <div class="lg:col-span-3 lg:hairline-r sm:pl-6 pr-4">
+          <div class="lg:col-span-3 sm:hairline-r pl-5 sm:pl-6 pr-4">
             <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
               <span class="stat-counter" data-target="24" data-suffix="h">24h</span>
             </div>
             <div class="mt-1 text-xs text-muted">first preview</div>
           </div>
 
-          <div class="lg:col-span-3 sm:hairline-r lg:pl-6 pr-4">
+          <div class="lg:col-span-3 hairline-r lg:pl-6 pr-4">
             <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
               <span class="stat-counter" data-target="4.9" data-decimals="1" data-suffix="/5">4.9/5</span>
             </div>
             <div class="mt-1 text-xs text-muted">rating</div>
           </div>
 
-          <div class="lg:col-span-2 sm:pl-6 pr-4">
+          <div class="lg:col-span-2 pl-5 sm:pl-6 pr-4">
             <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
               <span class="stat-counter" data-prefix="$" data-target="0">$0</span>
             </div>
@@ -535,25 +561,31 @@
         </div>
 
         <!-- Bottom Micro-Bar -->
-        <div class="hairline-t pt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+        <div class="hairline-t pt-3 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
           <span>Custom websites for a brighter internet</span>
-          <span>London, UK</span>
+          <span class="shrink-0">London, UK</span>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         3. VELOCITY MARQUEE STRIP
+         3. VELOCITY MARQUEE STRIP (Pure CSS Seamless Loop + Lenis Boost)
     ========================================================== -->
-    <section aria-label="What we build" class="hairline-t hairline-b py-5 bg-white/[0.015] overflow-hidden select-none">
-      <div id="velocity-marquee" class="flex whitespace-nowrap will-change-transform">
-        <div class="marquee-track flex items-center gap-8 pr-8 font-sans text-lg sm:text-2xl font-medium tracking-tight text-ink/90">
+    <section aria-label="What we build" class="marquee-wrapper relative hairline-t hairline-b py-5 bg-white/[0.015] overflow-hidden select-none">
+      <!-- Soft Edge Fades -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-14 sm:w-28 bg-gradient-to-r from-bg to-transparent z-10" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-14 sm:w-28 bg-gradient-to-l from-bg to-transparent z-10" aria-hidden="true"></div>
+
+      <div id="velocity-marquee">
+        <div class="marquee-track flex items-center shrink-0 gap-8 pr-8 font-sans text-lg sm:text-2xl font-medium tracking-tight text-ink/90">
           <span>Discord server hubs</span><span class="text-emerald">•</span>
           <span>Storefronts</span><span class="text-emerald">•</span>
           <span>Creator pages</span><span class="text-emerald">•</span>
           <span>SaaS landings</span><span class="text-emerald">•</span>
           <span>Status dashboards</span><span class="text-emerald">•</span>
           <span>Portfolios</span><span class="text-emerald">•</span>
+        </div>
+        <div class="marquee-track flex items-center shrink-0 gap-8 pr-8 font-sans text-lg sm:text-2xl font-medium tracking-tight text-ink/90" aria-hidden="true">
           <span>Discord server hubs</span><span class="text-emerald">•</span>
           <span>Storefronts</span><span class="text-emerald">•</span>
           <span>Creator pages</span><span class="text-emerald">•</span>
@@ -576,8 +608,8 @@
             <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-3">
               Real projects. Real impact.
             </div>
-            <h2 class="font-sans font-bold text-5xl sm:text-6xl lg:text-7xl tracking-[-0.035em] text-ink leading-none">
-              Selected work<sup class="font-sans font-medium text-lg sm:text-2xl text-muted ml-1.5 align-top">(12)</sup>
+            <h2 class="font-sans font-bold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.035em] text-ink leading-none">
+              Selected work<sup class="font-sans font-medium text-base sm:text-2xl text-muted ml-1.5 align-top">(12)</sup>
             </h2>
           </div>
           <p class="text-sm sm:text-base text-muted max-w-xs leading-relaxed">
@@ -968,7 +1000,7 @@
           </div>
         </div>
 
-        <p class="mt-4 text-center font-mono text-[11px] text-muted">
+        <p class="mt-4 text-center font-mono text-[11px] text-muted break-words">
           Add <button type="button" data-copy="cloudy.uk" class="text-ink underline underline-offset-4 hover:text-emerald transition-colors">cloudy.uk</button> on Discord if your DMs are closed · Inquiries also route directly to <span class="text-ink">cloudybuck22@gmail.com</span>.
         </p>
 
@@ -994,12 +1026,12 @@
     <!-- =========================================================
          10. FINAL CALL TO ACTION & FOOTER
     ========================================================== -->
-    <footer class="hairline-t pt-20 md:pt-28 overflow-hidden">
+    <footer class="hairline-t pt-20 md:pt-28 pb-6 sm:pb-10">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
         <!-- Huge Serif CTA -->
         <div class="pb-16 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <h2 class="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-[-0.02em] text-ink">
+          <h2 class="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.98] tracking-[-0.02em] text-ink">
             Got an idea? <em class="italic">Let's build it.</em>
           </h2>
           <div>
@@ -1043,16 +1075,16 @@
             <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
           </nav>
 
-          <div class="flex items-center gap-6 font-mono text-muted">
+          <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
             <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
             <span>© 2026 cloudy.uk</span>
             <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top ↑</a>
           </div>
         </div>
 
-        <!-- Giant Wordmark Cropped by Bottom Edge -->
-        <div class="pt-6 select-none overflow-hidden" aria-hidden="true">
-          <div class="footer-wordmark font-sans font-bold text-ink tracking-[-0.045em] text-center translate-y-[16%]">
+        <!-- Giant Wordmark — Full Word Visible -->
+        <div class="pt-6 sm:pt-8 select-none text-center" aria-hidden="true">
+          <div class="footer-wordmark font-sans font-bold text-ink tracking-[-0.045em] inline-block">
             cloudy.uk
           </div>
         </div>
@@ -1164,7 +1196,7 @@
           'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80',
         ],
         previewHtml: `
-          <div class="w-full h-full bg-gradient-to-br from-[#17122B] via-[#100D1E] to-[#0A0912] p-5 flex flex-col justify-between text-white relative overflow-hidden">
+          <div class="w-full h-full bg-gradient-to-br from-[#17122B] via-[#100D1E] to-[#0A0912] p-4 sm:p-5 flex flex-col justify-between text-white relative overflow-hidden">
             <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=75" alt="NOVA gaming community preview" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity" loading="lazy" />
             <div class="relative z-10 flex items-center justify-between text-[10px]">
               <span class="font-bold tracking-tight flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>NOVA</span>
@@ -1179,7 +1211,7 @@
                 <span class="px-3 py-1 rounded bg-white/10 text-[9px]">View events</span>
               </div>
             </div>
-            <div class="relative z-10 grid grid-cols-4 gap-2 pt-2 border-t border-white/10 text-[8px] text-white/70">
+            <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/10 text-[8px] text-white/70">
               <div><strong class="text-white block">Tournaments</strong>Every week</div>
               <div><strong class="text-white block">Active chat</strong>24/7 voice</div>
               <div><strong class="text-white block">Giveaways</strong>Monthly</div>
@@ -1204,7 +1236,7 @@
           'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80',
         ],
         previewHtml: `
-          <div class="w-full h-full bg-[#ECEAE4] text-[#171717] p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="w-full h-full bg-[#ECEAE4] text-[#171717] p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between text-[10px]">
               <span class="font-bold tracking-tight">Palmer</span>
               <div class="flex gap-3 text-black/50"><span>Shop</span><span>Lookbook</span><span>About</span></div>
@@ -1246,7 +1278,7 @@
           'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80',
         ],
         previewHtml: `
-          <div class="w-full h-full bg-[#CFE0F5] text-[#172033] p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="w-full h-full bg-[#CFE0F5] text-[#172033] p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between text-[10px]">
               <span class="font-bold">zoe</span>
               <div class="flex gap-2.5 text-[#172033]/60 text-[9px]"><span>Links</span><span>About</span><span>Shop</span><span>Contact</span></div>
@@ -1288,7 +1320,7 @@
           'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80',
         ],
         previewHtml: `
-          <div class="w-full h-full bg-[#0C0E0E] text-[#F2F0EA] p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="w-full h-full bg-[#0C0E0E] text-[#F2F0EA] p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="flex items-center justify-between text-[10px]">
               <span class="font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald"></span>uptimehq</span>
               <div class="flex gap-2.5 text-muted text-[9px]"><span>Status</span><span>Incidents</span><span>Metrics</span></div>
@@ -1304,12 +1336,12 @@
                   <span class="px-2.5 py-1 rounded border border-white/15 text-[8px]">View demo</span>
                 </div>
               </div>
-              <div class="col-span-6 bg-white/[0.04] border border-white/10 rounded-lg p-2.5 space-y-1.5 text-[8px]">
+              <div class="col-span-6 bg-white/[0.04] border border-white/10 rounded-lg p-2.5 space-y-1.5 text-[7.5px] sm:text-[8px]">
                 <div class="flex justify-between font-mono text-[7px] text-muted"><span>System status</span><span class="text-emerald">99.98%</span></div>
-                <div class="flex justify-between items-center"><span>API</span><span class="text-emerald font-mono">Operational</span></div>
-                <div class="flex justify-between items-center"><span>Website</span><span class="text-emerald font-mono">Operational</span></div>
-                <div class="flex justify-between items-center"><span>Database</span><span class="text-emerald font-mono">Operational</span></div>
-                <div class="flex justify-between items-center"><span>Worker</span><span class="text-emerald font-mono">Operational</span></div>
+                <div class="flex justify-between items-center gap-1"><span>API</span><span class="text-emerald font-mono">Operational</span></div>
+                <div class="flex justify-between items-center gap-1"><span>Website</span><span class="text-emerald font-mono">Operational</span></div>
+                <div class="flex justify-between items-center gap-1"><span>Database</span><span class="text-emerald font-mono">Operational</span></div>
+                <div class="flex justify-between items-center gap-1"><span>Worker</span><span class="text-emerald font-mono">Operational</span></div>
               </div>
             </div>
             <div class="flex justify-between text-[8px] font-mono text-muted border-t border-white/10 pt-2">
@@ -1624,9 +1656,9 @@
               ${project.previewHtml}
             </div>
           </div>
-          <div class="mt-3 flex items-center justify-between text-xs sm:text-[13px]">
+          <div class="mt-3 flex items-center justify-between gap-2 text-xs sm:text-[13px]">
             <h3 class="font-sans font-medium text-ink group-hover:text-emerald transition-colors">${project.name}</h3>
-            <div class="text-muted">
+            <div class="text-muted shrink-0">
               <span>${project.category}</span>
               <span class="mx-1.5 text-white/20">/</span>
               <span>${project.buildTime}</span>
@@ -2434,7 +2466,7 @@
         });
       }
 
-      // Lenis Smooth Scroll + GSAP ScrollTrigger
+      // Lenis Smooth Scroll + Optional Marquee Scroll-Velocity Speed Boost
       if (window.Lenis && !prefersReduced) {
         const lenis = new Lenis({
           duration: 1.05,
@@ -2457,23 +2489,26 @@
           requestAnimationFrame(raf);
         }
 
-        // Velocity-reactive marquee strip
-        const marqueeTrack = document.querySelector('#velocity-marquee .marquee-track');
-        if (marqueeTrack) {
-          let xPercent = 0;
-          let velocityBoost = 0;
+        // Optional scroll-velocity speed boost for the CSS marquee
+        const marqueeEl = document.getElementById('velocity-marquee');
+        if (marqueeEl && typeof marqueeEl.getAnimations === 'function') {
+          let targetRate = 1;
+          let currentRate = 1;
+
           lenis.on('scroll', ({ velocity }) => {
-            velocityBoost = Math.min(2.5, Math.abs(velocity) * 0.04);
+            targetRate = 1 + Math.min(3.5, Math.abs(velocity) * 0.08);
           });
 
-          function tickMarquee() {
-            xPercent -= 0.045 + velocityBoost * 0.08;
-            velocityBoost *= 0.92;
-            if (xPercent <= -50) xPercent = 0;
-            marqueeTrack.style.transform = `translate3d(${xPercent}%, 0, 0)`;
-            requestAnimationFrame(tickMarquee);
+          function boostMarqueeOnScroll() {
+            currentRate += (targetRate - currentRate) * 0.12;
+            targetRate += (1 - targetRate) * 0.08;
+            const anims = marqueeEl.getAnimations();
+            if (anims.length > 0 && anims[0].playState === 'running') {
+              anims[0].playbackRate = currentRate;
+            }
+            requestAnimationFrame(boostMarqueeOnScroll);
           }
-          requestAnimationFrame(tickMarquee);
+          requestAnimationFrame(boostMarqueeOnScroll);
         }
       }
 
