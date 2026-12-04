@@ -52,10 +52,6 @@
 
   <div class="film-grain" aria-hidden="true"></div>
 
-  <div id="custom-cursor" class="hidden md:flex items-center justify-center w-3 h-3 rounded-full bg-emerald text-bg font-mono text-[10px] font-semibold uppercase tracking-wider select-none" aria-hidden="true">
-    <span id="cursor-label" class="opacity-0 transition-opacity duration-200 whitespace-nowrap"></span>
-  </div>
-
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[110] translate-y-6 opacity-0 pointer-events-none transition-all duration-300 ease-out">
     <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#151618] border border-white/15 shadow-2xl text-xs font-mono text-ink">
       <span class="w-2 h-2 rounded-full bg-emerald shrink-0"></span>
@@ -68,7 +64,7 @@
   ========================================================== -->
   <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
-      <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0" data-cursor="Home">
+      <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0">
         <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
           <rect width="512" height="512" rx="116" fill="#10E39A"/>
           <g fill="#0A0A0B">
@@ -94,7 +90,7 @@
       </nav>
 
       <div class="hidden sm:flex items-center gap-4 lg:gap-6 shrink-0">
-        <a href="order.html" data-cursor="Book" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-ink whitespace-nowrap">
+        <a href="order.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-ink whitespace-nowrap">
           <span class="relative flex h-2 w-2 shrink-0">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
@@ -226,7 +222,7 @@
             Got an idea? <em class="italic">Let's build it.</em>
           </h2>
           <div>
-            <a href="order.html" data-cursor="Let's go" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
+            <a href="order.html" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
               <span>Start a project</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -235,7 +231,7 @@
 
         <div class="hairline-t py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs">
           <div class="flex flex-wrap items-center gap-4">
-            <button type="button" data-copy="cloudy.uk" data-cursor="Copy" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
+            <button type="button" data-copy="cloudy.uk" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
                 <rect width="512" height="512" rx="116" fill="#10E39A"/>
                 <g fill="#0A0A0B">

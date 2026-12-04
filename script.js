@@ -428,44 +428,10 @@
   }
 
   /* ---------------------------------------------------------
-     5. CUSTOM CURSOR & MAGNETIC BUTTONS
+     5. MAGNETIC BUTTONS
   --------------------------------------------------------- */
-  function initCursorAndMagnets() {
-    const cursor = document.getElementById('custom-cursor');
-    const cursorLabel = document.getElementById('cursor-label');
+  function initMagneticButtons() {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-
-    if (cursor && isFinePointer) {
-      let mouseX = -100;
-      let mouseY = -100;
-      let curX = -100;
-      let curY = -100;
-
-      document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-      }, { passive: true });
-
-      document.addEventListener('mouseover', (e) => {
-        const target = e.target.closest('[data-cursor]');
-        if (target) {
-          const text = target.getAttribute('data-cursor');
-          if (cursorLabel) cursorLabel.textContent = text;
-          cursor.classList.add('cursor-expanded');
-        } else {
-          cursor.classList.remove('cursor-expanded');
-        }
-      });
-
-      const renderCursor = () => {
-        curX += (mouseX - curX) * 0.22;
-        curY += (mouseY - curY) * 0.22;
-        cursor.style.left = `${curX}px`;
-        cursor.style.top = `${curY}px`;
-        requestAnimationFrame(renderCursor);
-      };
-      requestAnimationFrame(renderCursor);
-    }
 
     if (isFinePointer) {
       document.querySelectorAll('.magnetic-btn').forEach((btn) => {
@@ -631,7 +597,7 @@
         const pillBg = isLight ? 'bg-black/10 text-[#171717]' : 'bg-white/10 text-white/90';
 
         return `
-          <article class="group cursor-pointer" data-project-id="${p.id}" data-cursor="Case study">
+          <article class="group cursor-pointer" data-project-id="${p.id}">
             <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
               <div class="w-full h-full ${cardSurface} p-5 flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                 <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-25' : 'opacity-30 mix-blend-luminosity'}" loading="lazy" />
@@ -1229,7 +1195,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initLondonClock();
     initNavigation();
-    initCursorAndMagnets();
+    initMagneticButtons();
     initHomePage();
     initWorkPage();
     initPricingPage();

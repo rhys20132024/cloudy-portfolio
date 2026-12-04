@@ -118,41 +118,6 @@ body {
   animation-play-state: paused;
 }
 
-/* Custom Cursor (Desktop Pointer Only) */
-@media (pointer: fine) {
-  #custom-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 130;
-    transform: translate(-50%, -50%);
-    transition:
-      width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      padding 0.22s ease,
-      opacity 0.2s ease;
-  }
-
-  #custom-cursor.cursor-expanded {
-    width: auto;
-    min-width: 68px;
-    height: 28px;
-    padding: 0 11px;
-    box-shadow: 0 8px 24px rgba(16, 227, 154, 0.35);
-  }
-
-  #custom-cursor.cursor-expanded #cursor-label {
-    opacity: 1;
-  }
-}
-
-@media (pointer: coarse) {
-  #custom-cursor {
-    display: none !important;
-  }
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
