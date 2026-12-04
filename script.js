@@ -212,7 +212,7 @@
     {
       id: 'starter',
       name: 'Starter',
-      price: 25,
+      price: 10,
       delivery: '24h delivery',
       tagline: 'Clean single-page landing or link hub.',
       featured: false,
@@ -227,7 +227,7 @@
     {
       id: 'standard',
       name: 'Standard',
-      price: 50,
+      price: 25,
       delivery: '24–36h delivery',
       tagline: 'Multi-section brand, creator, or Discord hub.',
       featured: true,
@@ -236,13 +236,13 @@
         'Interactive modals, filters & animations',
         'Custom icons & tailored typography',
         'Free Cloudflare / Vercel deploy help',
-        '3 rounds of revisions'
+        'Unlimited revisions until happy'
       ]
     },
     {
       id: 'pro',
       name: 'Pro / Storefront',
-      price: 85,
+      price: 35,
       delivery: '48h delivery',
       tagline: 'Full multi-page site, storefront, or dashboard.',
       featured: false,
@@ -257,10 +257,10 @@
   ];
 
   const PRICING_ADDONS = [
-    { id: 'extra-page', label: 'Extra page (+$10)', price: 10 },
-    { id: 'animations', label: 'Custom GSAP motion (+$10)', price: 10 },
-    { id: 'deploy', label: 'Full live deploy setup (+$10)', price: 10 },
-    { id: 'rush', label: '12h priority rush (+$15)', price: 15 }
+    { id: 'extra-page', label: 'Extra page (+$5)', price: 5 },
+    { id: 'animations', label: 'Custom GSAP motion (+$5)', price: 5 },
+    { id: 'deploy', label: 'Full live deploy setup (+$5)', price: 5 },
+    { id: 'rush', label: '12h priority rush (+$10)', price: 10 }
   ];
 
   const FAQ_ITEMS = [
@@ -1000,7 +1000,7 @@
         key: 'package',
         prompt: 'Hey! What kind of site or package are we building?',
         placeholder: 'Or type custom idea (e.g. Minecraft server hub)...',
-        options: ['Starter ($25)', 'Standard ($50)', 'Pro / Storefront ($85)', 'Discord Server Hub']
+        options: ['Starter ($10)', 'Standard ($25)', 'Pro / Storefront ($35)', 'Discord Server Hub']
       },
       {
         key: 'brand',
