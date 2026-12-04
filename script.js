@@ -1,5 +1,5 @@
 /* =========================================================
-   cloudy.uk® — Unified Studio Application Script (v8)
+   cloudy.uk® — Unified Studio Application Script (v9)
    Handles: Navigation, Focus Traps, Live London Clock & Status,
    Intro Loader (with Reduced Motion bypass), Interactive Aura
    Hero Preview, 3D Tilt, Work Portfolio & Shareable Modal
@@ -30,6 +30,26 @@
       EUR: { symbol: '€', rate: 0.9, code: 'EUR' }
     }
   };
+
+  function safeSessionGet(key) {
+    try {
+      return window.sessionStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeSessionSet(key, val) {
+    try {
+      window.sessionStorage.setItem(key, val);
+    } catch (_) {}
+  }
+
+  function safeSessionRemove(key) {
+    try {
+      window.sessionStorage.removeItem(key);
+    } catch (_) {}
+  }
 
   function getLondonHour() {
     try {
@@ -580,7 +600,9 @@
     const counterEl = document.getElementById('loader-counter');
     const wordmarkEl = document.getElementById('loader-wordmark');
     const skipBtn = document.getElementById('skip-loader');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const playHeroReveal = () => {
       const lines = document.querySelectorAll('.reveal-line');
@@ -595,7 +617,7 @@
     };
 
     if (loader) {
-      const alreadySeen = sessionStorage.getItem('cloudy_intro_done') === '1';
+      const alreadySeen = safeSessionGet('cloudy_intro_done') === '1';
       let dismissed = false;
       let interval = null;
 
@@ -603,7 +625,7 @@
         if (dismissed) return;
         dismissed = true;
         if (interval) clearInterval(interval);
-        sessionStorage.setItem('cloudy_intro_done', '1');
+        safeSessionSet('cloudy_intro_done', '1');
 
         if (instant || prefersReducedMotion) {
           loader.style.display = 'none';
@@ -620,6 +642,20 @@
           playHeroReveal();
         }, 420);
       };
+
+      // Bind Skip, click, and Escape immediately so user controls never fail
+      if (skipBtn) {
+        skipBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dismissLoader(false);
+        });
+      }
+      loader.addEventListener('click', () => dismissLoader(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !dismissed) {
+          dismissLoader(false);
+        }
+      });
 
       if (alreadySeen || prefersReducedMotion) {
         dismissLoader(true);
@@ -644,18 +680,8 @@
           }
         }, 42);
 
-        if (skipBtn) {
-          skipBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            dismissLoader(false);
-          });
-        }
-        loader.addEventListener('click', () => dismissLoader(false));
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !dismissed) {
-            dismissLoader(false);
-          }
-        });
+        // Hard safety net: auto-dismiss within 2.5s even if timers throttle
+        setTimeout(() => dismissLoader(false), 2500);
       }
     }
 
@@ -1278,7 +1304,7 @@
       const orderBtn = document.getElementById('case-modal-order-btn');
       if (orderBtn) {
         orderBtn.onclick = () => {
-          sessionStorage.setItem('cloudy_prefill', JSON.stringify({
+          safeSessionSet('cloudy_prefill', JSON.stringify({
             package: `${p.category} build (like ${p.title})`
           }));
           window.location.href = 'order.html';
@@ -1487,7 +1513,7 @@
         }).filter(Boolean);
 
         const total = totalNumberEl ? totalNumberEl.textContent : convertPrice(tier.price);
-        sessionStorage.setItem('cloudy_prefill', JSON.stringify({
+        safeSessionSet('cloudy_prefill', JSON.stringify({
           package: `${tier.name} (${sym}${total} ${activeCurrency} est.${addonLabels.length ? ' + ' + addonLabels.join(', ') : ''})`
         }));
         window.location.href = 'order.html';
@@ -1908,11 +1934,11 @@
       }
 
       // 2. Check sessionStorage prefill (from Pricing quote builder or Work modal)
-      const prefillRaw = sessionStorage.getItem('cloudy_prefill');
+      const prefillRaw = safeSessionGet('cloudy_prefill');
       if (prefillRaw) {
         try {
           const prefill = JSON.parse(prefillRaw);
-          sessionStorage.removeItem('cloudy_prefill');
+          safeSessionRemove('cloudy_prefill');
           if (prefill.package) {
             hydrateWithPackage(prefill.package);
             return;
@@ -1974,15 +2000,31 @@
   /* ---------------------------------------------------------
      INIT ALL
   --------------------------------------------------------- */
-  document.addEventListener('DOMContentLoaded', () => {
-    initStudioConfig();
-    initLondonClock();
-    initNavigation();
-    initMagneticButtons();
-    initHomePage();
-    initWorkPage();
-    initPricingPage();
-    initProcessAndFaqPage();
-    initOrderChat();
-  });
+  const bootStudioApp = () => {
+    [
+      initStudioConfig,
+      initLondonClock,
+      initNavigation,
+      initMagneticButtons,
+      initHomePage,
+      initWorkPage,
+      initPricingPage,
+      initProcessAndFaqPage,
+      initOrderChat
+    ].forEach((fn) => {
+      try {
+        fn();
+      } catch (err) {
+        if (window.console && typeof window.console.warn === 'function') {
+          window.console.warn('[cloudy.uk] Init warning:', fn.name, err);
+        }
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootStudioApp);
+  } else {
+    bootStudioApp();
+  }
 })();

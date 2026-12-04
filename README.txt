@@ -1,4 +1,4 @@
-cloudy.uk® — Hand-Coded Studio Website (v8)
+cloudy.uk® — Hand-Coded Studio Website (v9)
 ===========================================
 
 Structure:
@@ -20,3 +20,4 @@ Structure:
 Deployment Notes:
   - Upload all files together to your live domain (https://www.cloudy-web.uk/).
   - Edit `STUDIO_CONFIG` at the top of `script.js` to update weekly slot availability, London active hours, or currency conversion rates.
+  - v9 Fix: Added safe sessionStorage wrappers, readyState boot fallback, and CSS preloader failsafe so the intro screen never freezes at 000%.
