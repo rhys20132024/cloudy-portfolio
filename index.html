@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,10 +48,9 @@
     };
   </script>
 
-  <!-- GSAP + ScrollTrigger + Lenis (CDN) -->
+  <!-- GSAP + ScrollTrigger (CDN) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 
   <style>
     :root {
@@ -119,6 +118,12 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
+    /* Gentle Float Animation (Runs on both mobile and desktop) */
+    @keyframes heroCardFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+
     .hero-browser-glass {
       background: linear-gradient(145deg, rgba(24, 28, 27, 0.86), rgba(13, 15, 15, 0.92));
       backdrop-filter: blur(24px);
@@ -129,7 +134,8 @@
         0 0 65px -10px rgba(16, 227, 154, 0.24),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
       transform-style: preserve-3d;
-      will-change: transform;
+      will-change: transform, translate;
+      animation: heroCardFloat 5.5s ease-in-out infinite;
     }
 
     /* Giant Wordmark Scaling — Unclipped & Responsive Across All Viewports */
@@ -278,7 +284,7 @@
   </div>
 
   <!-- Intro Loader (Shown once per session, < 1.3s, skippable) -->
-  <div id="intro-loader" class="fixed inset-0 z-[10] bg-bg flex flex-col justify-between p-6 md:p-10 cursor-pointer" role="dialog" aria-label="Loading cloudy.uk">
+  <div id="intro-loader" class="fixed inset-0 z-[120] bg-bg flex flex-col justify-between p-6 md:p-10 cursor-pointer" role="dialog" aria-label="Loading cloudy.uk">
     <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
       <span class="inline-flex items-center gap-2.5">
         <svg class="w-5 h-5 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
@@ -433,7 +439,7 @@
           </div>
 
           <!-- Center Column: Floating 3D Frosted-Glass Browser Window -->
-          <div class="lg:col-span-5 relative flex justify-center lg:justify-end lg:-mb-24 xl:-mb-32 z-30" style="perspective: 100px;">
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end lg:-mb-24 xl:-mb-32 z-30" style="perspective: 1200px;">
             <!-- Soft Emerald Ambient Glow Underneath -->
             <div class="absolute -inset-4 bg-emerald/20 blur-3xl rounded-full opacity-70 pointer-events-none" aria-hidden="true"></div>
 
@@ -569,7 +575,7 @@
     </section>
 
     <!-- =========================================================
-         3. VELOCITY MARQUEE STRIP (Pure CSS Seamless Loop + Lenis Boost)
+         3. VELOCITY MARQUEE STRIP (Pure CSS Seamless Loop + Scroll Boost)
     ========================================================== -->
     <section aria-label="What we build" class="marquee-wrapper relative hairline-t hairline-b py-5 bg-white/[0.015] overflow-hidden select-none">
       <!-- Soft Edge Fades -->
@@ -1608,7 +1614,7 @@
     });
 
     /* -----------------------------------------------------------
-       6. HERO 3D TILT BROWSER WINDOW
+       6. HERO 3D TILT BROWSER WINDOW (Mobile + Desktop)
     ----------------------------------------------------------- */
     (function initHeroTilt() {
       const card = document.getElementById('hero-tilt-card');
@@ -2404,7 +2410,7 @@
     resetChatOrder(true);
 
     /* -----------------------------------------------------------
-       12. CUSTOM CURSOR, LENIS SMOOTH SCROLL & GSAP ANIMATIONS
+       12. CUSTOM CURSOR, NATIVE SCROLL MARQUEE BOOST & GSAP ANIMATIONS
     ----------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2466,42 +2472,24 @@
         });
       }
 
-      // Lenis Smooth Scroll + Optional Marquee Scroll-Velocity Speed Boost
-      if (window.Lenis && !prefersReduced) {
-        const lenis = new Lenis({
-          duration: 1.05,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
-        });
-
-        if (window.gsap && window.ScrollTrigger) {
-          gsap.registerPlugin(ScrollTrigger);
-          lenis.on('scroll', ScrollTrigger.update);
-          gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-          });
-          gsap.ticker.lagSmoothing(0);
-        } else {
-          function raf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(raf);
-          }
-          requestAnimationFrame(raf);
-        }
-
-        // Optional scroll-velocity speed boost for the CSS marquee
+      // Native-Scroll Velocity Boost for CSS Marquee (No heavy scroll hijacking)
+      if (!prefersReduced) {
         const marqueeEl = document.getElementById('velocity-marquee');
         if (marqueeEl && typeof marqueeEl.getAnimations === 'function') {
+          let lastScrollY = window.scrollY;
           let targetRate = 1;
           let currentRate = 1;
 
-          lenis.on('scroll', ({ velocity }) => {
-            targetRate = 1 + Math.min(3.5, Math.abs(velocity) * 0.08);
-          });
+          window.addEventListener('scroll', () => {
+            const currentY = window.scrollY;
+            const delta = Math.abs(currentY - lastScrollY);
+            lastScrollY = currentY;
+            targetRate = 1 + Math.min(3.2, delta * 0.045);
+          }, { passive: true });
 
           function boostMarqueeOnScroll() {
-            currentRate += (targetRate - currentRate) * 0.12;
-            targetRate += (1 - targetRate) * 0.08;
+            currentRate += (targetRate - currentRate) * 0.14;
+            targetRate += (1 - targetRate) * 0.1;
             const anims = marqueeEl.getAnimations();
             if (anims.length > 0 && anims[0].playState === 'running') {
               anims[0].playbackRate = currentRate;
@@ -2512,7 +2500,7 @@
         }
       }
 
-      // GSAP Hero Line Reveals, Stat Counters & Process Line
+      // GSAP Hero Line Reveals, Stat Counters & Process Line (Mobile + Desktop)
       if (window.gsap && window.ScrollTrigger && !prefersReduced) {
         gsap.registerPlugin(ScrollTrigger);
 
