@@ -127,7 +127,7 @@ footer .footer-wordmark-wrap {
 #velocity-marquee {
   display: flex;
   width: max-content;
-  animation: cloudyMarquee 28s linear infinite;
+  animation: cloudyMarquee 56s var(--ease-in-out) infinite alternate;
   will-change: transform;
 }
 
@@ -259,4 +259,231 @@ footer .footer-wordmark {
   footer .footer-wordmark {
     font-size: clamp(3.2rem, 16vw, 6.5rem);
   }
+}
+
+
+/* =========================================================
+   CLOUDY.UK DESIGN SYSTEM — CONSISTENCY & ACCESSIBILITY
+   ========================================================= */
+:root {
+  --bg: #0A0A0B;
+  --surface: #111113;
+  --ink: #F2F0EA;
+  --muted: #8A8A85;
+  --emerald: #10E39A;
+  --emerald-soft: rgba(16, 227, 154, 0.14);
+  --emerald-shadow: rgba(16, 227, 154, 0.18);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+}
+
+/* Alignment rhythm: shared edges, predictable sizing and no viewport drift. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  min-width: 320px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+main,
+header,
+footer,
+section,
+nav,
+article,
+aside {
+  min-width: 0;
+}
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+img,
+video {
+  display: block;
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+svg:not([width]):not([height]) {
+  width: 1em;
+  height: 1em;
+}
+
+/* Small interface copy uses the existing JetBrains Mono system font. */
+small,
+label,
+kbd,
+code,
+pre,
+.font-mono,
+.eyebrow,
+[data-eyebrow] {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+code,
+pre {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+/* Buttons and button-like links keep labels on one line. */
+button,
+[role="button"],
+a.magnetic-btn,
+a.mobile-nav-link {
+  white-space: nowrap;
+  max-width: 100%;
+}
+button,
+[role="button"] {
+  min-width: 0;
+}
+button > *,
+[role="button"] > * {
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  button,
+  [role="button"],
+  a.magnetic-btn {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Preserve a strong, visible keyboard focus ring on every interactive control. */
+:where(a, button, input, select, textarea, summary, [tabindex], [role="button"]):focus-visible {
+  outline: 2px solid var(--emerald) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px rgba(16, 227, 154, 0.12);
+}
+
+/* Keep the interface within the existing emerald-and-neutral hue family. */
+#toast[data-type="error"] > div {
+  border-color: rgba(16, 227, 154, 0.42);
+  box-shadow: 0 12px 34px rgba(16, 227, 154, 0.08);
+}
+#toast[data-type="error"] > div > span:first-child {
+  background-color: var(--emerald);
+}
+
+/* Coloured surfaces receive matching, restrained emerald-tinted shadows. */
+.bg-emerald,
+button.bg-emerald,
+a.bg-emerald {
+  box-shadow: 0 10px 28px var(--emerald-shadow);
+}
+
+/* Highlight marks intentionally extend beyond the glyphs. */
+mark,
+.text-highlight,
+.highlight {
+  position: relative;
+  display: inline;
+  padding-inline: 0.14em;
+  margin-inline: -0.14em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-color: var(--emerald-soft);
+  color: inherit;
+}
+
+/* Quotes sit outside the copy without changing its alignment. */
+blockquote {
+  position: relative;
+  isolation: isolate;
+}
+blockquote::before,
+blockquote::after {
+  position: absolute;
+  color: var(--emerald);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  pointer-events: none;
+  z-index: -1;
+}
+blockquote::before {
+  content: "“";
+  right: calc(100% + 0.12em);
+  top: -0.12em;
+}
+blockquote::after {
+  content: "”";
+  left: calc(100% + 0.12em);
+  bottom: -0.34em;
+}
+
+/* Animate composited properties only; avoid layout-triggering motion. */
+.reveal-group,
+.fade-group {
+  isolation: isolate;
+  will-change: opacity, transform;
+}
+#back-to-top {
+  transition-property: opacity, transform, border-color, color;
+  transition-timing-function: var(--ease-out);
+}
+a,
+button,
+summary,
+input,
+select,
+textarea {
+  transition-timing-function: var(--ease-out);
+}
+
+/* Respect reduced-motion preferences and avoid costly continuous effects. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-group,
+  .fade-group {
+    will-change: auto;
+  }
+}
+
+/* Narrow-screen guardrails for text, cards and footer wordmarks. */
+@media (max-width: 640px) {
+  .footer-wordmark-wrap,
+  .footer-wordmark {
+    max-width: 100%;
+  }
+  .footer-wordmark {
+    font-size: clamp(3rem, 15vw, 6.25rem);
+  }
+  blockquote::before {
+    right: calc(100% + 0.04em);
+  }
+  blockquote::after {
+    left: calc(100% + 0.04em);
+  }
+}
+
+
+/* Soft radial fades replace hard directional gradient overlays. */
+.soft-fade-bottom {
+  background: radial-gradient(ellipse 125% 90% at 50% 112%, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.36) 52%, transparent 100%);
+}
+.soft-fade-left {
+  background: radial-gradient(ellipse 95% 150% at 0% 50%, var(--bg) 0%, rgba(10, 10, 11, 0.72) 42%, transparent 100%);
+}
+.soft-fade-right {
+  background: radial-gradient(ellipse 95% 150% at 100% 50%, var(--bg) 0%, rgba(10, 10, 11, 0.72) 42%, transparent 100%);
 }
