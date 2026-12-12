@@ -127,7 +127,7 @@ footer .footer-wordmark-wrap {
 #velocity-marquee {
   display: flex;
   width: max-content;
-  animation: cloudyMarquee 56s var(--ease-in-out) infinite alternate;
+  animation: cloudyMarquee 24s linear infinite;
   will-change: transform;
 }
 
@@ -486,4 +486,13 @@ textarea {
 }
 .soft-fade-right {
   background: radial-gradient(ellipse 95% 150% at 100% 50%, var(--bg) 0%, rgba(10, 10, 11, 0.72) 42%, transparent 100%);
+}
+
+
+/* Shared responsive page-title scale across all inner pages. */
+.page-title {
+  font-size: clamp(2.5rem, calc(5vw + 0.5rem), 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
