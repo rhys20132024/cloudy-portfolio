@@ -5,7 +5,7 @@ const env=k=>{if(!process.env[k])throw Error("Missing "+k);return process.env[k]
 const sign=s=>crypto.createHmac("sha256",env("CLOUDY_ADMIN_SESSION_SECRET")).update(s).digest("base64url");
 function issue(res){const p=Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString("base64url");res.setHeader("Set-Cookie",COOKIE+"="+encodeURIComponent(p+"."+sign(p))+"; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age="+MAX_AGE);}
 function valid(req){try{const c=(req.headers.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="));if(!c)return false;const parts=decodeURIComponent(c.slice(COOKIE.length+1)).split(".");if(parts.length!==2)return false;const a=Buffer.from(sign(parts[0])),b=Buffer.from(parts[1]);if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return false;return JSON.parse(Buffer.from(parts[0],"base64url").toString()).exp>Date.now()/1000;}catch{return false;}}
-async function db(path,opts={}){const key=env("SUPABASE_SERVICE_ROLE_KEY"),base=env("SUPABASE_URL").replace(/\/+$/,"");const r=await fetch(base+"/rest/v1/"+path,{...opts,headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",...(opts.headers||{})}});const t=await r.text();let d;try{d=t?JSON.parse(t):null;}catch{d=t;}if(!r.ok)throw Error("Supabase request failed");return d;}
+async function db(path,opts={}){const key=env("SUPABASE_SERVICE_ROLE_KEY"),base=env("SUPABASE_URL").replace(/\/+$/,"");const r=await fetch(base+"/rest/v1/"+path,{...opts,headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",...(opts.headers||{})}});const t=await r.text();let d;try{d=t?JSON.parse(t):null;}catch{d=t;}if(!r.ok)throw Error("Supabase HTTP "+r.status+": "+String(d?.message||d?.hint||d?.details||"request failed"));return d;}
 const clean=(v,n=2000)=>typeof v==="string"?v.trim().slice(0,n):"";
 const statuses=["New","In progress","Awaiting payment","Completed","Cancelled"];
 module.exports=async function(req,res){
@@ -37,5 +37,5 @@ module.exports=async function(req,res){
   }
   if(action==="orders"&&req.method==="DELETE"){const rows=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=id",{method:"DELETE",headers:{Prefer:"return=representation"}});if(!rows?.length)return send(res,404,{error:"Order not found."});return send(res,200,{ok:true});}
   res.setHeader("Allow","GET, POST, PATCH, DELETE");return send(res,405,{error:"Method not allowed."});
- }catch(error){return send(res,500,{error:"Could not access your orders. Check the Supabase setup."});}
+ }catch(error){console.error("Cloudy admin orders API:",error);return send(res,500,{error:"Could not access your orders. Check the Supabase setup."});}
 };
