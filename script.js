@@ -669,19 +669,16 @@
 
         let progress = 0;
         interval = setInterval(() => {
-          progress += Math.floor(Math.random() * 14) + 7;
+          progress = Math.min(progress + Math.floor(Math.random() * 18) + 18, 100);
+          if (counterEl) counterEl.textContent = String(progress).padStart(3, '0');
           if (progress >= 100) {
-            progress = 100;
-            if (counterEl) counterEl.textContent = '100';
             clearInterval(interval);
-            setTimeout(() => dismissLoader(false), 240);
-          } else if (counterEl) {
-            counterEl.textContent = String(progress).padStart(3, '0');
+            setTimeout(() => dismissLoader(false), 100);
           }
-        }, 42);
+        }, 35);
 
-        // Hard safety net: auto-dismiss within 2.5s even if timers throttle
-        setTimeout(() => dismissLoader(false), 2500);
+        // Keep the intro brief and guarantee it cannot hold the page hostage.
+        setTimeout(() => dismissLoader(false), 1200);
       }
     }
 
