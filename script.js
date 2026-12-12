@@ -1573,52 +1573,7 @@
       window.addEventListener('scroll', updateStepsOnScroll, { passive: true });
     }
 
-    const faqList = document.getElementById('faq-list');
-    const faqSearch = document.getElementById('faq-search');
-    const topicBtns = document.querySelectorAll('.faq-topic-btn');
 
-    if (faqList) {
-      const faqItems = Array.from(faqList.querySelectorAll('.faq-item'));
-      let activeTopic = 'All';
-      let searchQuery = '';
-
-      const syncFaqFilters = () => {
-        const qNorm = searchQuery.trim().toLowerCase();
-        faqItems.forEach((item) => {
-          const text = item.textContent.toLowerCase();
-          const topic = item.getAttribute('data-faq-topic') || '';
-          const visible = (activeTopic === 'All' || topic === activeTopic) &&
-            (!qNorm || text.includes(qNorm));
-          item.hidden = !visible;
-        });
-      };
-
-      topicBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeTopic = btn.getAttribute('data-faq-topic') || 'All';
-          topicBtns.forEach((pill) => {
-            const selected = pill === btn;
-            pill.classList.toggle('bg-emerald', selected);
-            pill.classList.toggle('text-bg', selected);
-            pill.classList.toggle('font-semibold', selected);
-            pill.classList.toggle('bg-white/[0.03]', !selected);
-            pill.classList.toggle('border', !selected);
-            pill.classList.toggle('border-white/10', !selected);
-            pill.classList.toggle('text-muted', !selected);
-          });
-          syncFaqFilters();
-        });
-      });
-
-      if (faqSearch) {
-        faqSearch.addEventListener('input', () => {
-          searchQuery = faqSearch.value || '';
-          syncFaqFilters();
-        });
-      }
-
-      syncFaqFilters();
-    }
   }
 
   /* ---------------------------------------------------------

@@ -218,55 +218,41 @@
     ========================================================== -->
     <section id="faq" class="hairline-t py-20 md:py-28">
       <div class="max-w-4xl mx-auto px-5 sm:px-8">
-        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">Answers</div>
-            <h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">Frequently asked</h2>
-          </div>
-          <div class="w-full sm:w-64">
-            <label for="faq-search" class="sr-only">Search frequently asked questions</label>
-            <input id="faq-search" type="search" placeholder="Search questions..." class="w-full bg-white/[0.03] border border-white/15 focus:border-emerald rounded-full px-4 py-2 text-xs font-mono text-ink placeholder:text-muted outline-none transition-colors" />
-          </div>
-        </div>
-
-        <div id="faq-topics" class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter FAQ by topic">
-          <button type="button" data-faq-topic="All" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-emerald text-bg font-semibold transition-all">All</button>
-          <button type="button" data-faq-topic="Delivery" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Delivery</button>
-          <button type="button" data-faq-topic="Pricing & Payment" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Pricing &amp; Payment</button>
-          <button type="button" data-faq-topic="Revisions" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Revisions</button>
-          <button type="button" data-faq-topic="Hosting & Files" class="faq-topic-btn px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/[0.03] border border-white/10 text-muted hover:text-ink transition-all">Hosting &amp; Files</button>
+        <div class="mb-8">
+          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">Answers</div>
+          <h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">Frequently asked</h2>
         </div>
 
         <div id="faq-list" class="border-t border-white/10 divide-y divide-white/10">
-          <details class="faq-item group" data-faq-topic="Delivery">
+          <details class="faq-item group">
             <summary class="py-5 sm:py-6 flex items-center justify-between gap-5">
               <span class="min-w-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-emerald mb-1">Delivery</span><span class="block font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors">How do you deliver a custom website in 24 hours?</span></span>
               <span class="faq-native-icon shrink-0 text-emerald text-xl transition-transform" aria-hidden="true">+</span>
             </summary>
             <div class="pb-6 pr-8 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">Once you send your brief on Discord or through the order form, I build the site and send you a private live preview link. The 24-hour turnaround starts once I have the details needed to begin.</div>
           </details>
-          <details class="faq-item group" data-faq-topic="Pricing &amp; Payment">
+          <details class="faq-item group">
             <summary class="py-5 sm:py-6 flex items-center justify-between gap-5">
               <span class="min-w-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-emerald mb-1">Pricing &amp; Payment</span><span class="block font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors">Are there really zero monthly fees?</span></span>
               <span class="faq-native-icon shrink-0 text-emerald text-xl transition-transform" aria-hidden="true">+</span>
             </summary>
             <div class="pb-6 pr-8 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">The website build is a one-off payment. You receive the source files, and I can help you host the site on a free platform. A custom domain is optional and may have its own cost.</div>
           </details>
-          <details class="faq-item group" data-faq-topic="Delivery">
+          <details class="faq-item group">
             <summary class="py-5 sm:py-6 flex items-center justify-between gap-5">
               <span class="min-w-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-emerald mb-1">Delivery</span><span class="block font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors">What do I need to send before you start?</span></span>
               <span class="faq-native-icon shrink-0 text-emerald text-xl transition-transform" aria-hidden="true">+</span>
             </summary>
             <div class="pb-6 pr-8 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">Send your project name, the pages or sections you need, important links, preferred colours, and any example websites you like. A short bullet-point brief is enough to get started.</div>
           </details>
-          <details class="faq-item group" data-faq-topic="Revisions">
+          <details class="faq-item group">
             <summary class="py-5 sm:py-6 flex items-center justify-between gap-5">
               <span class="min-w-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-emerald mb-1">Revisions</span><span class="block font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors">How do payments and revisions work?</span></span>
               <span class="faq-native-icon shrink-0 text-emerald text-xl transition-transform" aria-hidden="true">+</span>
             </summary>
             <div class="pb-6 pr-8 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">You can review the live preview before the final handover. Reasonable changes to colours, text, and layout can be discussed and made during the revision stage.</div>
           </details>
-          <details class="faq-item group" data-faq-topic="Hosting &amp; Files">
+          <details class="faq-item group">
             <summary class="py-5 sm:py-6 flex items-center justify-between gap-5">
               <span class="min-w-0"><span class="block font-mono text-[10px] uppercase tracking-wider text-emerald mb-1">Hosting &amp; Files</span><span class="block font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors">Can I edit the site myself later?</span></span>
               <span class="faq-native-icon shrink-0 text-emerald text-xl transition-transform" aria-hidden="true">+</span>
