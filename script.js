@@ -619,12 +619,10 @@
     if (loader) {
       const alreadySeen = safeSessionGet('cloudy_intro_done') === '1';
       let dismissed = false;
-      let interval = null;
 
       const dismissLoader = (instant = false) => {
         if (dismissed) return;
         dismissed = true;
-        if (interval) clearInterval(interval);
         safeSessionSet('cloudy_intro_done', '1');
 
         if (instant || prefersReducedMotion) {
@@ -633,14 +631,15 @@
           return;
         }
 
-        loader.style.transition = 'transform 0.65s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease';
+        loader.dataset.dismissed = '1';
+        loader.style.transition = 'transform 0.28s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.28s ease';
         loader.style.transform = 'translateY(-100%)';
         loader.style.opacity = '0';
         loader.style.pointerEvents = 'none';
         setTimeout(() => {
           loader.style.display = 'none';
           playHeroReveal();
-        }, 420);
+        }, 280);
       };
 
       // Bind Skip, click, and Escape immediately so user controls never fail
@@ -667,18 +666,10 @@
           });
         }
 
-        let progress = 0;
-        interval = setInterval(() => {
-          progress = Math.min(progress + Math.floor(Math.random() * 18) + 18, 100);
-          if (counterEl) counterEl.textContent = String(progress).padStart(3, '0');
-          if (progress >= 100) {
-            clearInterval(interval);
-            setTimeout(() => dismissLoader(false), 100);
-          }
-        }, 35);
-
-        // Keep the intro brief and guarantee it cannot hold the page hostage.
-        setTimeout(() => dismissLoader(false), 1200);
+        // The inline loader owns the single countdown. Dismiss on that exact 100% frame.
+        const handleIntroComplete = () => dismissLoader(false);
+        window.addEventListener('cloudy:intro-complete', handleIntroComplete, { once: true });
+        if (window.__cloudyIntroComplete) dismissLoader(false);
       }
     }
 
