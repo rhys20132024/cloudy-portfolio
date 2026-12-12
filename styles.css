@@ -47,12 +47,18 @@ body {
   border-right: 1px solid var(--hairline);
 }
 
-/* Scrolled Header State */
-#site-nav.nav-scrolled {
-  background-color: rgba(10, 10, 11, 0.84);
-  backdrop-filter: blur(18px);
+/* Persistent glass navigation: readable over content at every scroll position. */
+#site-nav {
+  background-color: rgba(10, 10, 11, 0.78);
   -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border-bottom-color: rgba(255, 255, 255, 0.08);
+  isolation: isolate;
+}
+
+#site-nav.nav-scrolled {
+  background-color: rgba(10, 10, 11, 0.94);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
 }
 
 /* Frosted Glass Panels */
@@ -148,20 +154,8 @@ body {
   }
 }
 
-/* Preloader CSS Failsafe (auto-dismisses if JS is blocked or delayed) */
-@keyframes introLoaderFailsafe {
-  0%, 82% {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
+/* Loader visibility is controlled by script.js; no competing CSS animation. */
 #intro-loader {
-  animation: introLoaderFailsafe 3.2s ease forwards;
+  opacity: 1;
+  visibility: visible;
 }
