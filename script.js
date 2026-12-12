@@ -427,12 +427,13 @@
   --------------------------------------------------------- */
   let toastTimer = null;
 
-  function showToast(message) {
+  function showToast(message, type = 'success') {
     const toast = document.getElementById('toast');
     const toastMsg = document.getElementById('toast-message');
     if (!toast || !toastMsg) return;
 
     toastMsg.textContent = message;
+    toast.dataset.type = type === 'error' ? 'error' : 'success';
     toast.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
     toast.classList.add('translate-y-0', 'opacity-100');
 
@@ -440,7 +441,7 @@
     toastTimer = setTimeout(() => {
       toast.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
       toast.classList.remove('translate-y-0', 'opacity-100');
-    }, 2600);
+    }, 2800);
   }
 
   function copyText(text, label) {
@@ -460,13 +461,13 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
+    let copied = false;
     try {
-      document.execCommand('copy');
-      showToast(label || `Copied "${text}"`);
-    } catch (_) {
-      showToast(`Discord: ${text}`);
-    }
+      copied = document.execCommand('copy');
+    } catch (_) {}
     document.body.removeChild(ta);
+    if (copied) showToast(label || `Copied "${text}"`);
+    else showToast('Could not copy automatically — please copy it manually.', 'error');
   }
 
   document.addEventListener('click', (e) => {
@@ -523,6 +524,31 @@
     const menuLabel = document.getElementById('mobile-menu-label');
 
     if (nav) {
+      const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      const routeAliases = { '': 'index.html', 'index': 'index.html', 'work': 'work.html', 'pricing': 'pricing.html', 'process': 'process.html', 'order': 'order.html' };
+      const currentRoute = routeAliases[currentFile.replace(/\.html$/, '')] || currentFile;
+      nav.querySelectorAll('nav a[href]').forEach((link) => {
+        const target = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
+        if (target && target === currentRoute) {
+          link.setAttribute('aria-current', 'page');
+          link.classList.add('text-emerald', 'font-medium');
+          link.classList.remove('text-muted');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      if (menu) {
+        menu.querySelectorAll('a[href]').forEach((link) => {
+          const target = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
+          if (target && target === currentRoute) {
+            link.setAttribute('aria-current', 'page');
+            link.classList.add('text-emerald');
+            link.classList.remove('text-ink');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
       const onScroll = () => {
         if (window.scrollY > 20) {
           nav.classList.add('nav-scrolled');
@@ -1978,11 +2004,69 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
+        let storedDraft = false;
+        try { storedDraft = Boolean(localStorage.getItem(DRAFT_STORAGE_KEY)); } catch (_) {}
+        const hasDraft = Object.keys(answers).length > 0 || storedDraft;
+        if (hasDraft && !window.confirm('Clear your saved project brief and start again? This cannot be undone.')) return;
         startChat(true);
         showToast('Draft cleared — started fresh');
       });
     }
     startChat(false);
+  }
+
+  /* ---------------------------------------------------------
+     11. QUALITY-OF-LIFE: LAZY MEDIA & BACK-TO-TOP
+  --------------------------------------------------------- */
+  function initQualityOfLife() {
+    const applyImageDefaults = (root) => {
+      const images = [];
+      if (root instanceof HTMLImageElement) images.push(root);
+      if (root && typeof root.querySelectorAll === 'function') {
+        images.push(...root.querySelectorAll('img'));
+      }
+      images.forEach((img) => {
+        if (!img.hasAttribute('loading')) img.loading = 'lazy';
+        if (!img.hasAttribute('decoding')) img.decoding = 'async';
+      });
+    };
+
+    applyImageDefaults(document);
+    if ('MutationObserver' in window && document.body) {
+      const imageObserver = new MutationObserver((records) => {
+        records.forEach((record) => {
+          record.addedNodes.forEach((node) => {
+            if (node.nodeType === 1) applyImageDefaults(node);
+          });
+        });
+      });
+      imageObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (!document.getElementById('back-to-top')) {
+      const backToTop = document.createElement('button');
+      backToTop.id = 'back-to-top';
+      backToTop.type = 'button';
+      backToTop.setAttribute('aria-label', 'Back to top');
+      backToTop.setAttribute('title', 'Back to top');
+      backToTop.innerHTML = '<span aria-hidden="true">↑</span>';
+      backToTop.className = 'fixed bottom-6 left-6 z-[80] w-11 h-11 rounded-full border border-white/15 bg-[#151618]/90 text-ink shadow-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:border-emerald hover:text-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald';
+      document.body.appendChild(backToTop);
+
+      const syncBackToTop = () => {
+        const visible = window.scrollY > 520;
+        backToTop.classList.toggle('opacity-0', !visible);
+        backToTop.classList.toggle('pointer-events-none', !visible);
+        backToTop.classList.toggle('translate-y-3', !visible);
+        backToTop.classList.toggle('opacity-100', visible);
+        backToTop.classList.toggle('translate-y-0', visible);
+      };
+      syncBackToTop();
+      window.addEventListener('scroll', syncBackToTop, { passive: true });
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    }
   }
 
   /* ---------------------------------------------------------
@@ -1998,7 +2082,8 @@
       initWorkPage,
       initPricingPage,
       initProcessAndFaqPage,
-      initOrderChat
+      initOrderChat,
+      initQualityOfLife
     ].forEach((fn) => {
       try {
         fn();

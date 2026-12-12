@@ -159,3 +159,35 @@ body {
   opacity: 1;
   visibility: visible;
 }
+
+
+/* Quality-of-life refinements */
+:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+#toast[data-type="error"] > div {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+#toast[data-type="error"] > div > span:first-child {
+  background-color: #f87171;
+}
+#back-to-top {
+  -webkit-tap-highlight-color: transparent;
+}
+img {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+@media (max-width: 640px) {
+  #toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+  }
+  #back-to-top {
+    left: 1rem;
+    bottom: 1rem;
+  }
+}
