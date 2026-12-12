@@ -1578,100 +1578,46 @@
     const topicBtns = document.querySelectorAll('.faq-topic-btn');
 
     if (faqList) {
+      const faqItems = Array.from(faqList.querySelectorAll('.faq-item'));
       let activeTopic = 'All';
       let searchQuery = '';
 
-      const renderFaqList = () => {
+      const syncFaqFilters = () => {
         const qNorm = searchQuery.trim().toLowerCase();
-        const filtered = FAQ_ITEMS.filter((item) => {
-          const matchesTopic = activeTopic === 'All' || item.topic === activeTopic;
-          const matchesSearch =
-            !qNorm ||
-            item.q.toLowerCase().includes(qNorm) ||
-            item.a.toLowerCase().includes(qNorm) ||
-            item.topic.toLowerCase().includes(qNorm);
-          return matchesTopic && matchesSearch;
-        });
-
-        if (!filtered.length) {
-          faqList.innerHTML = `
-            <div class="py-10 text-center border-b border-white/10 space-y-3">
-              <p class="font-sans text-base text-muted">No matching questions found for "${searchQuery.replace(/[<>"'&]/g, '')}".</p>
-              <button id="faq-clear-filters" type="button" class="px-4 py-2 rounded-full border border-white/15 font-mono text-xs text-emerald hover:border-emerald transition-colors">
-                Reset FAQ filters
-              </button>
-            </div>
-          `;
-          const clearBtn = document.getElementById('faq-clear-filters');
-          if (clearBtn) {
-            clearBtn.addEventListener('click', () => {
-              activeTopic = 'All';
-              searchQuery = '';
-              if (faqSearch) faqSearch.value = '';
-              syncTopicPills();
-              renderFaqList();
-            });
-          }
-          return;
-        }
-
-        faqList.innerHTML = filtered.map((item, idx) => `
-          <div class="border-b border-white/10">
-            <button type="button" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left group">
-              <div class="space-y-1">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-emerald block">${item.topic}</span>
-                <span class="font-sans font-medium text-lg sm:text-xl text-ink group-hover:text-emerald transition-colors block">${item.q}</span>
-              </div>
-              <span class="faq-icon font-mono text-lg text-emerald shrink-0 transition-transform duration-200">${idx === 0 ? '−' : '+'}</span>
-            </button>
-            <div class="faq-answer ${idx === 0 ? '' : 'hidden'} pb-6 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
-              ${item.a}
-            </div>
-          </div>
-        `).join('');
-      };
-
-      const syncTopicPills = () => {
-        topicBtns.forEach((btn) => {
-          const isCurrent = btn.getAttribute('data-faq-topic') === activeTopic;
-          if (isCurrent) {
-            btn.classList.add('bg-emerald', 'text-bg', 'font-semibold');
-            btn.classList.remove('bg-white/[0.03]', 'border', 'border-white/10', 'text-muted');
-          } else {
-            btn.classList.remove('bg-emerald', 'text-bg', 'font-semibold');
-            btn.classList.add('bg-white/[0.03]', 'border', 'border-white/10', 'text-muted');
-          }
+        faqItems.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          const topic = item.getAttribute('data-faq-topic') || '';
+          const visible = (activeTopic === 'All' || topic === activeTopic) &&
+            (!qNorm || text.includes(qNorm));
+          item.hidden = !visible;
         });
       };
 
       topicBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           activeTopic = btn.getAttribute('data-faq-topic') || 'All';
-          syncTopicPills();
-          renderFaqList();
+          topicBtns.forEach((pill) => {
+            const selected = pill === btn;
+            pill.classList.toggle('bg-emerald', selected);
+            pill.classList.toggle('text-bg', selected);
+            pill.classList.toggle('font-semibold', selected);
+            pill.classList.toggle('bg-white/[0.03]', !selected);
+            pill.classList.toggle('border', !selected);
+            pill.classList.toggle('border-white/10', !selected);
+            pill.classList.toggle('text-muted', !selected);
+          });
+          syncFaqFilters();
         });
       });
 
       if (faqSearch) {
-        faqSearch.addEventListener('input', (e) => {
-          searchQuery = e.target.value || '';
-          renderFaqList();
+        faqSearch.addEventListener('input', () => {
+          searchQuery = faqSearch.value || '';
+          syncFaqFilters();
         });
       }
 
-      faqList.addEventListener('click', (e) => {
-        const trigger = e.target.closest('.faq-trigger');
-        if (!trigger) return;
-        const expanded = trigger.getAttribute('aria-expanded') === 'true';
-        const answer = trigger.nextElementSibling;
-        const icon = trigger.querySelector('.faq-icon');
-
-        trigger.setAttribute('aria-expanded', String(!expanded));
-        if (answer) answer.classList.toggle('hidden', expanded);
-        if (icon) icon.textContent = expanded ? '+' : '−';
-      });
-
-      renderFaqList();
+      syncFaqFilters();
     }
   }
 
@@ -1777,10 +1723,14 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
     };
 
+    let answerPending = false;
     const submitAnswer = (value) => {
+      if (answerPending || stepIndex >= QUESTIONS.length || typeof value !== 'string') return;
       const clean = value.trim();
       if (!clean) return;
+      answerPending = true;
       const currentQ = QUESTIONS[stepIndex];
+      if (!currentQ) { answerPending = false; return; }
       answers[currentQ.key] = clean;
       appendBubble('user', clean);
       stepIndex += 1;
@@ -1790,17 +1740,19 @@
         setTimeout(() => {
           appendBubble('studio', QUESTIONS[stepIndex].prompt);
           renderControls();
+          answerPending = false;
         }, 220);
       } else {
         setTimeout(() => {
           appendBubble('studio', 'All set! Your project brief is ready below. Copy it and DM cloudy.uk on Discord, or send directly via email:');
           renderSummary();
+          answerPending = false;
         }, 240);
       }
     };
 
     const goBack = () => {
-      if (stepIndex <= 0) return;
+      if (answerPending || stepIndex <= 0) return;
       stepIndex -= 1;
       const prevQ = QUESTIONS[stepIndex];
       const prevVal = answers[prevQ.key] || '';

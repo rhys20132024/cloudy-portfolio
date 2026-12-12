@@ -99,8 +99,19 @@ body {
 }
 
 .footer-wordmark {
+  display: inline-block;
   font-size: clamp(3.5rem, 15.2vw, 13.75rem);
-  line-height: 0.85;
+  line-height: 1.12;
+  padding: 0.04em 0 0.14em;
+  letter-spacing: -0.055em;
+  overflow: visible;
+}
+footer .footer-wordmark {
+  transform: translateY(-0.015em);
+}
+footer .footer-wordmark-wrap {
+  overflow: visible;
+  padding-bottom: 0.2em;
 }
 
 /* Seamless Marquee */
@@ -189,5 +200,63 @@ img {
   #back-to-top {
     left: 1rem;
     bottom: 1rem;
+  }
+}
+
+
+/* Footer wordmark descender and layout safeguards */
+footer .footer-wordmark-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+footer .footer-wordmark {
+  max-width: 100%;
+  white-space: nowrap;
+}
+#faq-list details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+#faq-list details > summary::-webkit-details-marker {
+  display: none;
+}
+#faq-list details[open] .faq-native-icon {
+  transform: rotate(45deg);
+}
+#faq-list details > summary:focus-visible,
+#chat-controls :focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 4px;
+}
+#chat-messages {
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+#chat-controls form {
+  min-width: 0;
+}
+#chat-controls input,
+#chat-controls textarea {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  #chat-controls form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.55rem;
+  }
+  #chat-controls form #chat-back-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  #chat-controls form input {
+    width: 100%;
+  }
+  #chat-controls form button[type="submit"] {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  footer .footer-wordmark {
+    font-size: clamp(3.2rem, 16vw, 6.5rem);
   }
 }
