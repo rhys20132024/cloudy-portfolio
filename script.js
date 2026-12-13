@@ -1779,8 +1779,7 @@
         `• Aesthetic / Refs: ${answers.vibe || 'N/A'}`,
         `• Sections / Features: ${answers.features || 'N/A'}`,
         `• Client Contact: ${answers.contact || 'N/A'}`
-      ].join('
-');
+      ].join('\\n');
 
       const mailtoHref = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(
         `New Website Project: ${answers.brand || 'cloudy.uk'}`

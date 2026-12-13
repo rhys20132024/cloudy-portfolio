@@ -1,11 +1,11 @@
 const crypto=require("node:crypto");
 const COOKIE="cloudy_admin_session",MAX_AGE=43200,attempts=new Map();
-const send=(res,status,data)=>{res.status(status).setHeader("Content-Type","application/json; charset=utf-8");res.end(JSON.stringify(data));};
+const send=(res,status,data)=>{res.status(status).setHeader("Content-Type","application/json; charset=utf-8").setHeader("Cache-Control","no-store, max-age=0");res.end(JSON.stringify(data));};
 const env=k=>{if(!process.env[k])throw Error("Missing "+k);return process.env[k];};
 const sign=s=>crypto.createHmac("sha256",env("CLOUDY_ADMIN_SESSION_SECRET")).update(s).digest("base64url");
 function issue(res){const p=Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString("base64url");res.setHeader("Set-Cookie",COOKIE+"="+encodeURIComponent(p+"."+sign(p))+"; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age="+MAX_AGE);}
 function valid(req){try{const c=(req.headers.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="));if(!c)return false;const parts=decodeURIComponent(c.slice(COOKIE.length+1)).split(".");if(parts.length!==2)return false;const a=Buffer.from(sign(parts[0])),b=Buffer.from(parts[1]);if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return false;return JSON.parse(Buffer.from(parts[0],"base64url").toString()).exp>Date.now()/1000;}catch{return false;}}
-async function db(path,opts={}){const key=env("SUPABASE_SERVICE_ROLE_KEY"),base=env("SUPABASE_URL").replace(/\/+$/,"");const r=await fetch(base+"/rest/v1/"+path,{...opts,headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",...(opts.headers||{})}});const t=await r.text();let d;try{d=t?JSON.parse(t):null;}catch{d=t;}if(!r.ok)throw Error("Supabase HTTP "+r.status+": "+String(d?.message||d?.hint||d?.details||"request failed"));return d;}
+async function db(path,opts={}){const key=env("SUPABASE_SERVICE_ROLE_KEY"),configured=new URL(env("SUPABASE_URL"));if(configured.protocol!=="https:"||!configured.hostname.endsWith(".supabase.co"))throw Error("SUPABASE_URL must be the HTTPS Supabase project URL");const base=configured.origin;const r=await fetch(base+"/rest/v1/"+path,{...opts,signal:AbortSignal.timeout(15000),headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",...(opts.headers||{})}});const t=await r.text();let d;try{d=t?JSON.parse(t):null;}catch{d=t;}if(!r.ok)throw Error("Supabase HTTP "+r.status+": "+String(d?.message||d?.hint||d?.details||"request failed"));return d;}
 const clean=(v,n=2000)=>typeof v==="string"?v.trim().slice(0,n):"";
 const statuses=["New","In progress","Awaiting payment","Completed","Cancelled"];
 module.exports=async function(req,res){
@@ -32,7 +32,7 @@ module.exports=async function(req,res){
     if(k==="amount"){const n=b.amount===""||b.amount==null?null:Number(b.amount);if(n!==null&&(!Number.isFinite(n)||n<0||n>1000000))return send(res,400,{error:"Enter a valid order amount."});u.amount=n;}
     else if(k==="status"){if(!statuses.includes(b.status))return send(res,400,{error:"Invalid status."});u.status=b.status;}
     else if(k==="due_date")u.due_date=/^\d{4}-\d{2}-\d{2}$/.test(b.due_date||"")?b.due_date:null;
-    else u[k]=clean(b[k],k==="notes"?4000:k==="contact"?240:180)||null;
+    else {const max=k==="notes"?4000:k==="contact"?240:k==="client_name"?120:180,value=clean(b[k],max);if((k==="client_name"||k==="project")&&!value)return send(res,400,{error:"Client name and project are required."});u[k]=value||null;}
    }u.updated_at=new Date().toISOString();const rows=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=*",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(u)});if(!rows?.length)return send(res,404,{error:"Order not found."});return send(res,200,{order:rows[0]});
   }
   if(action==="orders"&&req.method==="DELETE"){const rows=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=id",{method:"DELETE",headers:{Prefer:"return=representation"}});if(!rows?.length)return send(res,404,{error:"Order not found."});return send(res,200,{ok:true});}

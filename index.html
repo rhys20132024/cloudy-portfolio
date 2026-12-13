@@ -149,7 +149,9 @@
       if (!loader || !counter) return;
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion || sessionStorage.getItem('cloudy_intro_done') === '1') {
+      let introAlreadySeen = false;
+      try { introAlreadySeen = window.sessionStorage.getItem('cloudy_intro_done') === '1'; } catch (_) {}
+      if (reducedMotion || introAlreadySeen) {
         loader.style.display = 'none';
         window.__cloudyIntroComplete = true;
         return;
