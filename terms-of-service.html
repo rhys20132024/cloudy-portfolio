@@ -36,16 +36,89 @@
 @media(max-width:760px){.legal-layout{grid-template-columns:1fr;gap:20px;margin-top:26px}.legal-toc{position:static}.legal-toc-links{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.legal-section{grid-template-columns:24px minmax(0,1fr);gap:11px;padding:18px 16px;margin-bottom:10px}.legal-section-copy h2{font-size:18px}.legal-bottom{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.legal-toc-links{grid-template-columns:1fr}.legal-hero{border-radius:16px}.legal-meta{gap:8px 14px}.legal-section{padding:16px 13px;grid-template-columns:20px minmax(0,1fr)}}
 </style>
+
+<style>
+.back-to-top{min-height:44px}.back-to-top svg{width:17px;height:17px;flex:none}.back-to-top-label{white-space:nowrap}@media(max-width:480px){.back-to-top{right:16px;bottom:16px;padding:11px 13px}.back-to-top-label{font-size:10px}}
+</style>
 </head>
-<body class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
+<body id="top" class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
 <div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">×</button></div>
-<header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-white/10 bg-bg/90 backdrop-blur-xl">
-<div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
-<a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-.02em] text-ink hover:opacity-85 transition-opacity"><span class="w-7 h-7 rounded-lg bg-emerald text-bg grid place-items-center font-mono text-xs font-bold">&lt;/&gt;</span><span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span></a>
-<nav class="hidden sm:flex items-center gap-5 md:gap-8 text-xs sm:text-sm text-muted" aria-label="Primary navigation"><a href="work.html" class="hover:text-emerald transition-colors">Work</a><a href="pricing.html" class="hover:text-emerald transition-colors">Pricing</a><a href="process.html" class="hover:text-emerald transition-colors">Process</a><a href="process.html#faq" class="hover:text-emerald transition-colors">FAQ</a></nav>
-<a href="order.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald text-bg font-semibold text-xs hover:opacity-90 transition-opacity">Order now <span aria-hidden="true">→</span></a>
-</div></header>
-<main class="max-w-[1120px] mx-auto px-5 sm:px-8 lg:px-10 pt-28 md:pt-36 pb-20">
+<header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
+      <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0">
+        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
+          <rect width="512" height="512" rx="116" fill="#10E39A"/>
+          <g fill="#0A0A0B">
+            <circle cx="152" cy="290" r="78"/>
+            <circle cx="250" cy="206" r="98"/>
+            <circle cx="352" cy="282" r="86"/>
+            <rect x="152" y="250" width="200" height="118"/>
+          </g>
+          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="204 252 160 286 204 320"/>
+            <line x1="272" y1="234" x2="240" y2="338"/>
+            <polyline points="308 252 352 286 308 320"/>
+          </g>
+        </svg>
+        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="work.html" aria-current="page" class="text-emerald font-medium py-1">Work</a>
+        <a href="pricing.html" class="hover:text-ink transition-colors py-1">Pricing</a>
+        <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
+        <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <a href="order.html" class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-muted hover:text-ink whitespace-nowrap">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
+          </span>
+          <span data-slots-desktop>Live — 2 slots open this week</span>
+        </a>
+
+        <a href="order.html" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
+          <span>Order now</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="hidden xl:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
+          London <span id="nav-clock" class="text-ink">11:02:00</span>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
+          <span id="mobile-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+<!-- Mobile Full-Screen Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
+    <nav class="flex flex-col gap-4" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Home</a>
+      <a href="work.html" aria-current="page" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald">Work</a>
+      <a href="pricing.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Pricing</a>
+      <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process &amp; FAQ</a>
+      <a href="order.html" class="mobile-nav-link font-serif italic text-4xl text-emerald mt-2">Start a project →</a>
+    </nav>
+
+    <div class="space-y-4 hairline-t pt-6">
+      <div class="flex items-center justify-between text-xs font-mono text-muted">
+        <span class="inline-flex items-center gap-2 text-ink">
+          <span class="w-2 h-2 rounded-full bg-emerald"></span>
+          <span data-slots-mobile>2 slots open this week</span>
+        </span>
+        <span>London <span id="mobile-clock" class="text-ink">11:02</span></span>
+      </div>
+      <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">
+        Copy Discord: cloudy.uk
+      </button>
+    </div>
+  </div>
+
+<main class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 md:pt-36 pb-20">
 <div class="mb-7 flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-muted"><a href="index.html" class="hover:text-emerald">Home</a><span>/</span><span class="text-emerald">Terms of Service</span></div>
 <section class="legal-hero"><p class="legal-kicker">Working together, clearly</p><h1 class="legal-title">Terms <em>of Service</em></h1><p class="legal-lead">The practical ground rules for project enquiries, quotes, commissioned website work, payments and delivery.</p><div class="legal-meta"><span>Cloudy.uk® / Terms of Service</span><span>Last updated · 13 December 2026</span><span>Plain-language overview</span></div></section>
 <div class="legal-layout">
@@ -54,5 +127,68 @@
 <div class="legal-note"><strong>Need to get in touch?</strong> If you have a question about this terms of service, email <a href="mailto:cloudybuck22@gmail.com" class="text-emerald">cloudybuck22@gmail.com</a> and include enough detail for your request to be understood.</div>
 <div class="legal-bottom"><div><p class="font-mono text-[10px] uppercase tracking-widest text-emerald mb-2">Keep things clear</p><p class="text-sm text-ink">Have a project in mind?</p></div><div class="legal-bottom-links"><a href="order.html">Start a project ↗</a><a href="privacy-policy.html">Privacy Policy ↗</a><a href="index.html">Back home</a></div></div>
 </div></div></main>
-<footer class="hairline-t py-7"><div class="max-w-[1120px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row justify-between gap-4 text-xs text-muted"><span>© 2026 cloudy.uk®</span><div class="flex flex-wrap gap-5"><a href="privacy-policy.html" class="hover:text-emerald">Privacy</a><a href="terms-of-service.html" class="hover:text-emerald">Terms</a><a href="mailto:cloudybuck22@gmail.com" class="hover:text-emerald">Contact</a></div></div></footer>
+<footer class="hairline-t pt-20 md:pt-28 pb-6 sm:pb-10">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div class="pb-16 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <h2 class="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.98] tracking-[-0.02em] text-ink">
+            Got an idea? <em class="italic">Let's build it.</em>
+          </h2>
+          <div>
+            <a href="order.html" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
+              <span>Start a project</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hairline-t py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" data-copy="cloudy.uk" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
+                <rect width="512" height="512" rx="116" fill="#10E39A"/>
+                <g fill="#0A0A0B">
+                  <circle cx="152" cy="290" r="78"/>
+                  <circle cx="250" cy="206" r="98"/>
+                  <circle cx="352" cy="282" r="86"/>
+                  <rect x="152" y="250" width="200" height="118"/>
+                </g>
+                <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="204 252 160 286 204 320"/>
+                  <line x1="272" y1="234" x2="240" y2="338"/>
+                  <polyline points="308 252 352 286 308 320"/>
+                </g>
+              </svg>
+              <span>Discord: cloudy.uk</span>
+              <span class="text-muted text-[10px]">[Copy]</span>
+            </button>
+            <a href="mailto:cloudybuck22@gmail.com" class="font-mono text-muted hover:text-ink transition-colors">
+              cloudybuck22@gmail.com
+            </a>
+          </div>
+
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6 text-muted">
+            <a href="work.html" aria-current="page" class="text-emerald font-medium">Work</a>
+            <a href="pricing.html" class="hover:text-ink transition-colors">Pricing</a>
+            <a href="process.html" class="hover:text-ink transition-colors">Process</a>
+            <a href="process.html#faq" class="hover:text-ink transition-colors">FAQ</a>
+            <a href="order.html" class="hover:text-ink transition-colors">Order</a>
+            <a href="admin.html" class="hover:text-ink transition-colors">Dashboard</a>
+          <a href="privacy-policy.html" class="hover:text-ink transition-colors">Privacy</a><a href="terms-of-service.html" class="hover:text-ink transition-colors">Terms</a></nav>
+
+          <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
+            <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
+            <span>© 2026 cloudy.uk</span>
+            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top ↑</a>
+          </div>
+        </div>
+
+        <div class="pt-6 sm:pt-8 select-none text-center footer-wordmark-wrap" aria-hidden="true">
+          <div class="footer-wordmark font-sans font-bold text-ink tracking-[-0.045em] inline-block">
+            cloudy.uk
+          </div>
+        </div>
+
+      </div>
+    </footer>
 </body></html>

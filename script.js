@@ -1980,8 +1980,8 @@
       backToTop.type = 'button';
       backToTop.setAttribute('aria-label', 'Back to top');
       backToTop.setAttribute('title', 'Back to top');
-      backToTop.innerHTML = '<span aria-hidden="true">↑</span>';
-      backToTop.className = 'fixed bottom-6 left-6 z-[80] w-11 h-11 rounded-full border border-white/15 bg-[#151618]/90 text-ink shadow-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:border-emerald hover:text-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald';
+      backToTop.innerHTML = '<span class="back-to-top-label">Back to top</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      backToTop.className = 'back-to-top fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-[80] inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#111412]/95 px-4 py-3 text-[11px] font-mono tracking-wide text-ink shadow-[0_12px_36px_rgba(0,0,0,.35)] backdrop-blur-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:border-emerald/60 hover:bg-[#151b17] hover:text-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald';
       document.body.appendChild(backToTop);
 
       const syncBackToTop = () => {
