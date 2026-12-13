@@ -605,3 +605,5 @@ textarea {
 @font-face{font-family:"Instrument Serif";src:url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono[wght].ttf") format("truetype");font-style:normal;font-weight:100 800;font-display:swap}
+
+.order-chat-details>summary::-webkit-details-marker{display:none}.order-chat-details>summary::marker{content:""}.order-chat-details[open] .order-chat-chevron{transform:rotate(45deg)}.order-chat-details>summary:focus-visible{outline-offset:4px}
