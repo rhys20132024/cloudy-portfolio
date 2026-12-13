@@ -1051,30 +1051,19 @@
         return `
           <article tabindex="0" role="button" aria-label="Open ${p.title} case study" class="group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald rounded-xl" data-project-id="${p.id}">
             <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-surface">
-              <div class="w-full h-full ${cardSurface} flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-                <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-15' : 'opacity-20 mix-blend-luminosity'}" loading="lazy" />
-
-                <!-- Mini Browser Chrome -->
-                <div class="relative z-10 px-3.5 py-2 border-b ${chromeBg} flex items-center justify-between text-[9px] font-mono">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-current opacity-35"></span>
-                    <span class="font-sans font-semibold text-[10px] ml-0.5">${p.title}</span>
+              ${p.id === 'donut-crew' ? `
+                <img src="${p.image}" alt="${p.title} website preview" class="block w-full h-full object-cover" loading="lazy" />
+              ` : `
+                <div class="w-full h-full ${cardSurface} flex flex-col justify-between relative overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                  <img src="${p.image}" alt="${p.title} preview" class="absolute inset-0 w-full h-full object-cover ${isLight ? 'opacity-15' : 'opacity-20 mix-blend-luminosity'}" loading="lazy" />
+                  <div class="relative z-10 px-3.5 py-2 border-b ${chromeBg} flex items-center justify-between text-[9px] font-mono">
+                    <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span><span class="w-1.5 h-1.5 rounded-full bg-current opacity-35"></span><span class="font-sans font-semibold text-[10px] ml-0.5">${p.title}</span></div>
+                    <span class="px-1.5 py-0.5 rounded ${pillBg}">${p.badge}</span>
                   </div>
-                  <span class="px-1.5 py-0.5 rounded ${pillBg}">${p.badge}</span>
+                  <div class="relative z-10 px-4 py-2 flex-1 flex flex-col justify-center">${customBody}</div>
+                  <div class="relative z-10 px-4 py-2 flex justify-between text-[9px] font-mono border-t ${borderSub} ${isLight ? 'bg-black/[0.03]' : 'bg-black/30'}"><span>${p.sub}</span><span class="font-semibold">Live Preview →</span></div>
                 </div>
-
-                <!-- Bespoke Mini Website UI -->
-                <div class="relative z-10 px-4 py-2 flex-1 flex flex-col justify-center">
-                  ${customBody}
-                </div>
-
-                <!-- Mini Footer Strip -->
-                <div class="relative z-10 px-4 py-2 flex justify-between text-[9px] font-mono border-t ${borderSub} ${isLight ? 'bg-black/[0.03]' : 'bg-black/30'}">
-                  <span>${p.sub}</span>
-                  <span class="font-semibold">Live Preview →</span>
-                </div>
-              </div>
+              `}
             </div>
             <div class="mt-3 flex items-center justify-between text-xs sm:text-sm">
               <span class="font-medium text-ink group-hover:text-emerald transition-colors">${p.title}</span>
