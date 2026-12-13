@@ -69,3 +69,12 @@
 
 #enable-notifications{white-space:nowrap}
 @media(max-width:700px){.admin-actions{flex-wrap:wrap}.admin-actions button{flex:1}}
+
+.admin-clients-panel{padding:20px;margin-bottom:18px}
+.admin-client-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.admin-client-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:13px;border:1px solid var(--admin-line);border-radius:11px;background:#0b0d0e;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .18s,background .18s}
+.admin-client-card:hover{border-color:rgba(16,227,154,.5);background:rgba(16,227,154,.04)}
+.admin-client-card strong,.admin-client-card small{display:block;overflow-wrap:anywhere}
+.admin-client-card strong{font-size:12px}.admin-client-card small{font-size:10px;color:var(--admin-muted);margin-top:4px}
+.admin-client-meta{text-align:right;flex:none}.admin-client-meta b{display:block;color:var(--emerald);font:10px "JetBrains Mono",monospace}.admin-client-meta small{display:block}
+@media(max-width:650px){.admin-client-directory{grid-template-columns:1fr}.admin-clients-panel{padding:15px}}
