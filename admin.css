@@ -66,3 +66,6 @@
 .admin-calendar-day i{position:absolute;right:2px;top:1px;font:8px "JetBrains Mono",monospace;color:var(--emerald);font-style:normal}
 @media(max-width:850px){.admin-insights-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.admin-insight-panel{padding:15px}.admin-revenue-chart{gap:5px}.admin-chart-value{font-size:8px}.admin-calendar{gap:3px}}
+
+#enable-notifications{white-space:nowrap}
+@media(max-width:700px){.admin-actions{flex-wrap:wrap}.admin-actions button{flex:1}}
