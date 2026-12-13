@@ -593,3 +593,10 @@ textarea {
 }
 
 .guided-progress{margin:0 0 18px}.guided-progress-meta{display:flex;justify-content:space-between;gap:12px;color:#aab4ae;font:10px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}.guided-progress-track{height:4px;margin-top:10px;border-radius:20px;background:#ffffff12;overflow:hidden}.guided-progress-track span{display:block;width:33.333%;height:100%;border-radius:20px;background:#10e39a;transition:width .25s ease}.guided-wizard-panel[hidden]{display:none}.guided-wizard-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guided-wizard-controls{display:flex;gap:8px;margin-right:auto}.guided-step-primary,.guided-step-secondary{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 15px;color:#f2f5f2;background:#ffffff08;font:600 11px "Inter Tight",sans-serif;cursor:pointer}.guided-step-primary{background:#10e39a;color:#08110d;border-color:#10e39a}.guided-step-secondary[hidden],.guided-step-primary[hidden]{display:none}.guided-form-footer{flex-wrap:wrap}.guided-form-footer button[hidden]{display:none}@media(max-width:640px){.guided-wizard-panel{grid-template-columns:1fr}.guided-wizard-panel .guided-form-full{grid-column:auto}.guided-wizard-controls{width:100%;margin:0}.guided-step-primary,.guided-step-secondary{flex:1}.guided-form-footer{gap:10px}}
+
+/* Guided wizard retains the same field styling after labels are moved into steps. */
+.guided-wizard-panel label{display:flex;flex-direction:column;gap:7px;color:#aab4ae;font-size:11px}
+.guided-wizard-panel input,.guided-wizard-panel select,.guided-wizard-panel textarea{width:100%;min-width:0;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:#090b0a;color:#f2f5f2;padding:12px 13px;font:13px "Inter Tight",sans-serif;outline:none}
+.guided-wizard-panel input:focus,.guided-wizard-panel select:focus,.guided-wizard-panel textarea:focus{border-color:#10e39a;box-shadow:0 0 0 3px rgba(16,227,154,.1)}
+.guided-wizard-panel textarea{resize:vertical;min-height:120px}
+.guided-wizard-panel .guided-form-full{grid-column:1/-1}
