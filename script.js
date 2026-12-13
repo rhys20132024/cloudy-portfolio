@@ -151,6 +151,22 @@
   --------------------------------------------------------- */
   const PROJECTS = [
     {
+      id: 'donut-crew',
+      title: 'Donut Crew',
+      category: 'Communities',
+      hours: null,
+      dateOrder: 13,
+      bg: 'from-[#101d25] via-[#101820] to-[#090d12]',
+      accent: '#8DE5FF',
+      badge: 'DONUTSMP COMMUNITY',
+      headline: 'A community for DonutSMP players',
+      sub: 'Community · Builds · Trading · Projects',
+      image: 'https://i.imgur.com/7HlKgCB.jpeg',
+      tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+      brief: 'Donut Crew needed a dedicated online home for its DonutSMP community, making it easy for players to understand what the community offers, explore its work and join the Discord.',
+      built: 'A responsive, single-page community website with a clear introduction, service highlights, community information, a visual gallery and direct Discord calls to action.'
+    },
+    {
       id: 'nova',
       title: 'NOVA',
       category: 'Communities',
@@ -827,6 +843,16 @@
     let currentModalProjectId = null;
 
     const PROJECT_PREVIEWS = {
+      'donut-crew': `
+        <div class="my-auto space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[8px] uppercase tracking-[.18em] text-sky-200">DONUTSMP COMMUNITY</span>
+            <span class="rounded-full bg-sky-300/15 border border-sky-200/20 px-2 py-1 text-[8px] text-sky-100">JOIN THE CREW ↗</span>
+          </div>
+          <h2 class="font-sans font-bold text-xl sm:text-2xl leading-[1.05] tracking-tight">A place to play<br><span class="text-sky-200">together.</span></h2>
+          <p class="text-[9px] text-white/65 max-w-[230px] leading-relaxed">Build, trade and meet other DonutSMP players.</p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[8px] text-white/70"><span class="rounded-full bg-white/10 px-2 py-1">BUILDING</span><span class="rounded-full bg-white/10 px-2 py-1">MIDDLEMAN</span><span class="rounded-full bg-white/10 px-2 py-1">COMMUNITY</span></div>
+        </div>`,
       'nova': `
         <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
           <div class="col-span-7">
@@ -1052,7 +1078,7 @@
             </div>
             <div class="mt-3 flex items-center justify-between text-xs sm:text-sm">
               <span class="font-medium text-ink group-hover:text-emerald transition-colors">${p.title}</span>
-              <span class="text-muted">${p.category} / Built in ${p.hours}h</span>
+              <span class="text-muted">${p.category} / ${p.hours ? `Built in ${p.hours}h` : 'Community website'}</span>
             </div>
             <a class="project-detail-link" href="projects/${p.id}.html" aria-label="View ${p.title} project details">View project details ↗</a>
           </article>
@@ -1229,7 +1255,7 @@
       }
 
       document.getElementById('case-modal-category').textContent = p.category;
-      document.getElementById('case-modal-time').textContent = `Built in ${p.hours}h`;
+      document.getElementById('case-modal-time').textContent = p.hours ? `Built in ${p.hours}h` : 'Community website';
       document.getElementById('case-modal-title').textContent = p.title;
       document.getElementById('case-modal-brief').textContent = p.brief;
       document.getElementById('case-modal-built').textContent = p.built;
@@ -1308,7 +1334,7 @@
       const tabContent = {
         overview: PROJECT_PREVIEWS[p.id] || `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`,
         features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs">✓ ${t}</div>`).join('')}</div>`,
-        specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours}h</div><div class="font-mono text-[10px] opacity-70">Turnaround</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">$0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
+        specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours ? `${p.hours}h` : "Custom"}</div><div class="font-mono text-[10px] opacity-70">${p.hours ? "Turnaround" : "Project type"}</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">$0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
       };
 
       galleryEl.querySelectorAll('[data-demo-tab]').forEach((tabBtn) => {
