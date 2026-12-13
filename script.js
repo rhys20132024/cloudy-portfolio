@@ -161,7 +161,7 @@
       badge: 'DONUTSMP COMMUNITY',
       headline: 'A community for DonutSMP players',
       sub: 'Community · Builds · Trading · Projects',
-      image: 'https://i.imgur.com/7HlKgCB.jpeg',
+      image: 'https://i.imgur.com/SIM6Fwb.jpeg',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
       brief: 'Donut Crew needed a dedicated online home for its DonutSMP community, making it easy for players to understand what the community offers, explore its work and join the Discord.',
       built: 'A responsive, single-page community website with a clear introduction, service highlights, community information, a visual gallery and direct Discord calls to action.'
