@@ -591,12 +591,3 @@ textarea {
     height: 26px;
   }
 }
-
-
-/* Site-wide interaction, accessibility and responsive finishing. */
-:where(a,button,input,select,textarea):focus-visible{outline:2px solid #10e39a;outline-offset:3px}
-html{scroll-behavior:smooth;scroll-padding-top:6rem}
-img{max-width:100%;height:auto}
-::selection{background:rgba(16,227,154,.28);color:#f5fff9}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media(max-width:640px){.site-announcement{margin-top:64px}.guided-intake{box-shadow:0 12px 36px rgba(0,0,0,.18)}}
