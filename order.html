@@ -57,8 +57,10 @@
 
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
+  <div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">×</button></div>
 
   <div class="film-grain" aria-hidden="true"></div>
 
@@ -152,7 +154,7 @@
     <!-- =========================================================
          ORDER SECTION (Chat Form + Discord/Email Contact)
     ========================================================== -->
-    <section class="pt-28 md:pt-36 pb-20 md:pb-28">
+    <section class="pt-28 md:pt-36 pb-20 md:pb-28"><div class="max-w-3xl mx-auto px-5 sm:px-8"><section class="guided-intake"><div class="guided-intake-heading"><div><span class="site-eyebrow">PROJECT ENQUIRY / 01</span><h2>Tell me what you're <em>building.</em></h2><p>Send a few details and your enquiry will go straight into my project dashboard.</p></div><span class="guided-intake-time">Active hours: 11am–8pm UK</span></div><form id="guided-order-form" class="guided-order-form"><div class="guided-form-grid"><label>Your name<input name="name" required maxlength="120" autocomplete="name" placeholder="Name or username"></label><label>Discord username or email<input name="contact" required maxlength="240" autocomplete="email" placeholder="How can I reach you?"></label><label>What do you need?<select name="project_type" required><option value="">Choose a project type</option><option>Community website</option><option>Creator / portfolio website</option><option>Dashboard or web tool</option><option>Storefront</option><option>Discord bot / integration</option><option>Other</option></select></label><label>Estimated budget<select name="budget"><option value="">Not sure yet</option><option>Under $15</option><option>$15–$25</option><option>$25–$50</option><option>$50+</option></select></label><label class="guided-form-full">Project brief<textarea name="brief" required minlength="15" maxlength="3000" rows="5" placeholder="What should the website do? Include features, pages, colours or examples you have in mind."></textarea></label><label class="guided-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="guided-form-footer"><p id="guided-order-message" role="status" aria-live="polite">No payment is taken through this form. I'll contact you to discuss the details.</p><button id="guided-order-submit" type="submit">Send project enquiry <span aria-hidden="true">→</span></button></div></form></section></div>
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
 
         <div class="text-center mb-10">

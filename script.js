@@ -20,8 +20,8 @@
     discordHandle: 'cloudy.uk',
     discordUrl: 'https://discord.com/app',
     email: 'cloudybuck22@gmail.com',
-    activeStartHour: 8,
-    activeEndHour: 23,
+    activeStartHour: 11,
+    activeEndHour: 20,
     onlineStatusText: '● Online now · replies fast',
     overnightStatusText: '◐ Overnight in London · replies by 9am UK',
     currencies: {
@@ -66,12 +66,18 @@
 
   function updateStudioAvailability() {
     const hour = getLondonHour();
-    const isOnline = hour >= STUDIO_CONFIG.activeStartHour && hour < STUDIO_CONFIG.activeEndHour;
+    const settings = window.CLOUDY_SITE_SETTINGS || {};
+    const isOnline = hour >= 11 && hour < 20;
+    const state = settings.availability || 'available';
+    const message = state === 'closed' ? 'Not accepting new projects' : state === 'limited' ? 'Limited availability' : isOnline ? 'Online now · active until 8pm UK' : 'Offline · active hours 11am–8pm UK';
+    const active = state === 'available' && isOnline;
     document.querySelectorAll('[data-studio-status]').forEach((el) => {
-      el.textContent = isOnline ? STUDIO_CONFIG.onlineStatusText : STUDIO_CONFIG.overnightStatusText;
-      el.classList.toggle('text-emerald', isOnline);
-      el.classList.toggle('text-amber-400', !isOnline);
+      el.textContent = message;
+      el.classList.toggle('text-emerald', active);
+      el.classList.toggle('text-amber-400', !active);
     });
+    const label = state === 'closed' ? 'Currently unavailable' : state === 'limited' ? 'Limited project slots' : 'Taking new projects';
+    document.querySelectorAll('[data-slots-desktop], [data-slots-mobile]').forEach((el) => { el.textContent = label; });
   }
 
   function initStudioConfig() {
@@ -82,6 +88,7 @@
       el.textContent = STUDIO_CONFIG.mobileAvailabilityText;
     });
     updateStudioAvailability();
+    window.addEventListener('cloudy:settings', updateStudioAvailability);
     setInterval(updateStudioAvailability, 30000);
   }
 
@@ -1047,6 +1054,7 @@
               <span class="font-medium text-ink group-hover:text-emerald transition-colors">${p.title}</span>
               <span class="text-muted">${p.category} / Built in ${p.hours}h</span>
             </div>
+            <a class="project-detail-link" href="projects/${p.id}.html" aria-label="View ${p.title} project details">View project details ↗</a>
           </article>
         `;
       }).join('');
@@ -1082,6 +1090,7 @@
     // Card click or Enter/Space -> Case Study Modal
     grid.addEventListener('click', (e) => {
       const card = e.target.closest('[data-project-id]');
+      if (e.target.closest('a')) return;
       if (card) openCaseStudy(card.getAttribute('data-project-id'));
     });
     grid.addEventListener('keydown', (e) => {

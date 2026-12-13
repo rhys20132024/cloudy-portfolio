@@ -32,3 +32,17 @@ revoke all on public.cloudy_order_activity from anon, authenticated;
 grant all on public.cloudy_order_activity to service_role;
 create index if not exists cloudy_order_activity_created_at_idx
  on public.cloudy_order_activity(created_at desc);
+
+-- Public site controls: availability and announcement bar.
+create table if not exists public.cloudy_site_settings (
+ id text primary key default 'site' check (id = 'site'),
+ availability text not null default 'available' check (availability in ('available','limited','closed')),
+ announcement_enabled boolean not null default false,
+ announcement_text text not null default '',
+ updated_at timestamptz not null default now()
+);
+alter table public.cloudy_site_settings enable row level security;
+revoke all on public.cloudy_site_settings from anon, authenticated;
+grant all on public.cloudy_site_settings to service_role;
+insert into public.cloudy_site_settings (id, availability, announcement_enabled, announcement_text)
+values ('site','available',false,'') on conflict (id) do nothing;
