@@ -1095,6 +1095,7 @@
     });
     grid.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.closest('a')) return;
         const card = e.target.closest('[data-project-id]');
         if (card) {
           e.preventDefault();
