@@ -8,6 +8,7 @@ function valid(req){try{const c=(req.headers.cookie||"").split(";").map(x=>x.tri
 async function db(path,opts={}){const key=env("SUPABASE_SERVICE_ROLE_KEY"),configured=new URL(env("SUPABASE_URL"));if(configured.protocol!=="https:"||!configured.hostname.endsWith(".supabase.co"))throw Error("SUPABASE_URL must be the HTTPS Supabase project URL");const base=configured.origin;const r=await fetch(base+"/rest/v1/"+path,{...opts,signal:AbortSignal.timeout(15000),headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",...(opts.headers||{})}});const t=await r.text();let d;try{d=t?JSON.parse(t):null;}catch{d=t;}if(!r.ok)throw Error("Supabase HTTP "+r.status+": "+String(d?.message||d?.hint||d?.details||"request failed"));return d;}
 const clean=(v,n=2000)=>typeof v==="string"?v.trim().slice(0,n):"";
 const statuses=["New","In progress","Awaiting payment","Completed","Cancelled"];
+async function logActivity(order,type,message){try{await db("cloudy_order_activity",{method:"POST",body:JSON.stringify({order_id:order.id||null,client_name:order.client_name,project:order.project,event_type:type,message})});}catch(error){console.error("Cloudy activity log:",error);}}
 module.exports=async function(req,res){
  const action=String(req.query?.action||"orders");
  if(action==="login"&&req.method==="POST"){
@@ -19,23 +20,25 @@ module.exports=async function(req,res){
  if(!valid(req))return send(res,401,{error:"Please sign in again."});
  try{
   if(action==="orders"&&req.method==="GET")return send(res,200,{orders:await db("cloudy_orders?select=*&order=created_at.desc")});
+  if(action==="activity"&&req.method==="GET")return send(res,200,{activity:await db("cloudy_order_activity?select=*&order=created_at.desc&limit=40")});
   if(action==="orders"&&req.method==="POST"){
    const b=req.body||{},amount=b.amount===""||b.amount==null?null:Number(b.amount);
    if(!clean(b.client_name,120)||!clean(b.project,180))return send(res,400,{error:"Client name and project are required."});
    if(amount!==null&&(!Number.isFinite(amount)||amount<0||amount>1000000))return send(res,400,{error:"Enter a valid order amount."});
-   const row={client_name:clean(b.client_name,120),project:clean(b.project,180),amount,status:statuses.includes(b.status)?b.status:"New",contact:clean(b.contact,240)||null,due_date:/^\d{4}-\d{2}-\d{2}$/.test(b.due_date||"")?b.due_date:null,notes:clean(b.notes,4000)||null};
-   const rows=await db("cloudy_orders?select=*",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(row)});return send(res,201,{order:rows?.[0]||null});
+   const paid=b.paid_amount===""||b.paid_amount==null?0:Number(b.paid_amount);if(!Number.isFinite(paid)||paid<0||paid>1000000)return send(res,400,{error:"Enter a valid amount paid."});
+   const row={client_name:clean(b.client_name,120),project:clean(b.project,180),amount,paid_amount:paid,status:statuses.includes(b.status)?b.status:"New",contact:clean(b.contact,240)||null,due_date:/^\d{4}-\d{2}-\d{2}$/.test(b.due_date||"")?b.due_date:null,notes:clean(b.notes,4000)||null};
+   const rows=await db("cloudy_orders?select=*",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(row)});if(rows?.[0])await logActivity(rows[0],"created","Order created");return send(res,201,{order:rows?.[0]||null});
   }
   const id=String(req.query?.id||"");if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return send(res,400,{error:"Invalid order ID."});
   if(action==="orders"&&req.method==="PATCH"){
-   const b=req.body||{},u={};for(const k of ["client_name","project","amount","status","contact","due_date","notes"]){if(!(k in b))continue;
-    if(k==="amount"){const n=b.amount===""||b.amount==null?null:Number(b.amount);if(n!==null&&(!Number.isFinite(n)||n<0||n>1000000))return send(res,400,{error:"Enter a valid order amount."});u.amount=n;}
+   const b=req.body||{},u={};for(const k of ["client_name","project","amount","paid_amount","status","contact","due_date","notes"]){if(!(k in b))continue;
+    if(k==="amount"||k==="paid_amount"){const n=b[k]===""||b[k]==null?(k==="paid_amount"?0:null):Number(b[k]);if(n!==null&&(!Number.isFinite(n)||n<0||n>1000000))return send(res,400,{error:k==="amount"?"Enter a valid order amount.":"Enter a valid amount paid."});u[k]=n;}
     else if(k==="status"){if(!statuses.includes(b.status))return send(res,400,{error:"Invalid status."});u.status=b.status;}
     else if(k==="due_date")u.due_date=/^\d{4}-\d{2}-\d{2}$/.test(b.due_date||"")?b.due_date:null;
     else {const max=k==="notes"?4000:k==="contact"?240:k==="client_name"?120:180,value=clean(b[k],max);if((k==="client_name"||k==="project")&&!value)return send(res,400,{error:"Client name and project are required."});u[k]=value||null;}
-   }u.updated_at=new Date().toISOString();const rows=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=*",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(u)});if(!rows?.length)return send(res,404,{error:"Order not found."});return send(res,200,{order:rows[0]});
+   }u.updated_at=new Date().toISOString();const rows=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=*",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(u)});if(!rows?.length)return send(res,404,{error:"Order not found."});await logActivity(rows[0],"updated","Order details updated");return send(res,200,{order:rows[0]});
   }
-  if(action==="orders"&&req.method==="DELETE"){const rows=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=id",{method:"DELETE",headers:{Prefer:"return=representation"}});if(!rows?.length)return send(res,404,{error:"Order not found."});return send(res,200,{ok:true});}
+  if(action==="orders"&&req.method==="DELETE"){const existing=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=id,client_name,project");if(!existing?.length)return send(res,404,{error:"Order not found."});const rows=await db("cloudy_orders?id=eq."+encodeURIComponent(id)+"&select=id",{method:"DELETE",headers:{Prefer:"return=representation"}});if(!rows?.length)return send(res,404,{error:"Order not found."});await logActivity(existing[0],"deleted","Order deleted");return send(res,200,{ok:true});}
   res.setHeader("Allow","GET, POST, PATCH, DELETE");return send(res,405,{error:"Method not allowed."});
  }catch(error){console.error("Cloudy admin orders API:",error);return send(res,500,{error:"Could not access your orders. Check the Supabase setup."});}
 };

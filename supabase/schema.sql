@@ -14,3 +14,21 @@ revoke all on public.cloudy_orders from anon, authenticated;
 grant all on public.cloudy_orders to service_role;
 create index if not exists cloudy_orders_created_at_idx on public.cloudy_orders(created_at desc);
 create index if not exists cloudy_orders_status_idx on public.cloudy_orders(status);
+-- Dashboard enhancements: payment tracking and a private activity timeline.
+alter table public.cloudy_orders
+ add column if not exists paid_amount numeric(10,2) not null default 0
+ check (paid_amount >= 0);
+create table if not exists public.cloudy_order_activity (
+ id uuid primary key default gen_random_uuid(),
+ order_id uuid,
+ client_name text not null,
+ project text not null,
+ event_type text not null,
+ message text not null,
+ created_at timestamptz not null default now()
+);
+alter table public.cloudy_order_activity enable row level security;
+revoke all on public.cloudy_order_activity from anon, authenticated;
+grant all on public.cloudy_order_activity to service_role;
+create index if not exists cloudy_order_activity_created_at_idx
+ on public.cloudy_order_activity(created_at desc);

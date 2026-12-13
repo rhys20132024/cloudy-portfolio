@@ -20,3 +20,29 @@
 @media(max-width:900px){.admin-toolbar{align-items:stretch;flex-direction:column}.admin-search-wrap{max-width:none}.admin-toolbar-controls{justify-content:flex-start}.admin-toolbar-controls select{flex:1;min-width:145px}}
 @media(max-width:600px){.admin-results-row{flex-direction:column;gap:4px}.admin-toolbar-controls>*{flex:1}.admin-toolbar-controls .admin-clear{flex-basis:100%}.admin-actions button{min-width:0;padding-inline:10px}.admin-stat{padding:15px}.admin-stat small{line-height:1.4}}
 @media(prefers-reduced-motion:reduce){.admin-toast{transition:none}.admin-row-action{transition:none}}
+
+.admin-extra-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:14px;margin:18px 0}
+.admin-extra-panel,.admin-activity-panel{padding:20px;min-width:0}
+.admin-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.admin-section-heading h2{font:400 1.65rem "Instrument Serif",Georgia,serif;margin:5px 0 0}
+.admin-panel-note{font:10px "JetBrains Mono",monospace;color:var(--admin-muted)}
+.admin-kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow-x:auto;padding-bottom:4px}
+.admin-kanban-column{min-width:120px;background:#090a0b;border:1px solid var(--admin-line);border-radius:12px;padding:9px}
+.admin-kanban-title{display:flex;justify-content:space-between;gap:5px;font:9px "JetBrains Mono",monospace;color:var(--admin-muted);margin-bottom:9px}
+.admin-kanban-count{color:var(--emerald)}
+.admin-kanban-card{display:block;width:100%;text-align:left;background:#151819;border:1px solid #ffffff12;border-radius:9px;padding:9px;margin-top:7px;color:var(--ink)}
+.admin-kanban-card strong,.admin-kanban-card small{display:block;overflow-wrap:anywhere}
+.admin-kanban-card strong{font-size:11px}.admin-kanban-card small{font-size:10px;color:var(--admin-muted);margin-top:4px}
+.admin-kanban-card select{width:100%;margin-top:8px;background:#090a0b;border:1px solid var(--admin-line);border-radius:6px;color:var(--ink);font-size:10px;padding:5px}
+.admin-deadline-item,.admin-activity-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff10}
+.admin-deadline-item:last-child,.admin-activity-item:last-child{border-bottom:0}
+.admin-deadline-item strong,.admin-activity-item strong{display:block;font-size:12px;font-weight:600}
+.admin-deadline-item small,.admin-activity-item small{display:block;color:var(--admin-muted);font-size:10px;margin-top:4px;line-height:1.5}
+.admin-deadline-date{font:10px "JetBrains Mono",monospace;white-space:nowrap;color:var(--admin-muted)}
+.admin-deadline-date.is-overdue{color:#fca5a5}
+.admin-activity-panel{margin-bottom:18px}
+.admin-activity-list{max-height:300px;overflow:auto}
+.admin-activity-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--emerald);margin-top:5px}
+.admin-activity-copy{flex:1;min-width:0}
+@media(max-width:900px){.admin-extra-grid{grid-template-columns:1fr}.admin-kanban{grid-template-columns:repeat(4,minmax(145px,1fr))}}
+@media(max-width:560px){.admin-extra-panel,.admin-activity-panel{padding:15px}.admin-section-heading{align-items:flex-start;flex-direction:column}.admin-panel-note{font-size:9px}}
