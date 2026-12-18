@@ -1,30 +1,26 @@
-.project-page-nav{position:sticky;top:0;z-index:1000;max-width:none;margin:0;padding:18px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px;background:rgba(244,239,230,.96);border-bottom:1px solid rgba(79,93,66,.25);backdrop-filter:blur(14px)}
-.project-brand{font:700 19px "Inter Tight",sans-serif;color:#252c1e;text-decoration:none;white-space:nowrap}
-.project-brand span{font-size:9px;color:#59634d}
-.project-page-nav nav{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);font:11px "JetBrains Mono",monospace;color:#4f5d42}
-.project-page-nav nav a,.project-back{color:#4f5d42;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.project-page-nav nav a:last-child{padding:0 16px;background:#b04b1d;color:#fffaf2;border-radius:3px}
-.project-page-nav a:hover,.project-back:hover{color:#b04b1d}
-.project-page-main{width:min(1100px,calc(100% - 40px));margin:auto;padding:44px 0 80px}
-.project-back{font:11px "JetBrains Mono",monospace}
-.project-hero{padding:42px 0 34px}
-.project-kicker{display:block;color:#b04b1d;font:600 10px "JetBrains Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
-.project-hero h1{font:400 clamp(46px,8vw,88px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;color:#252c1e;margin:18px 0 14px}
-.project-hero>p{font:400 clamp(18px,2.4vw,25px) "Instrument Serif",serif;color:#59634d}
-.project-hero-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin:25px 0;color:#59634d;font:10px "JetBrains Mono",monospace}
-.project-hero img{display:block;width:100%;aspect-ratio:16/9;max-height:560px;object-fit:cover;border:1px solid rgba(79,93,66,.25);border-radius:4px;margin-top:30px;background:#ebe5d9}
-.project-image-caption{font:11px/1.6 "JetBrains Mono",monospace;color:#59634d;margin-top:10px}
-.project-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:40px 0;border-bottom:1px solid rgba(79,93,66,.25)}
-.project-detail-grid h2,.project-cta h2{font:400 32px "Instrument Serif",Georgia,serif;color:#252c1e;margin:10px 0}
-.project-detail-grid p{color:#394332;font-size:14px;line-height:1.8}
-.project-tech{padding:30px 0;border-bottom:1px solid rgba(79,93,66,.25)}
-.project-tech>div{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
-.project-tech>div span{border:1px solid rgba(79,93,66,.35);border-radius:2px;padding:8px 12px;color:#394332;font:10px "JetBrains Mono",monospace}
-.project-cta{margin-top:32px;padding:28px;border:1px solid rgba(79,93,66,.28);border-radius:4px;background:#ebe5d9;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.project-cta h2{font-size:34px}
-.project-cta h2 em{color:#b04b1d}
-.project-cta>a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:3px;background:#b04b1d;color:#fffaf2;text-decoration:none;font-size:12px;font-weight:600}
-.project-page-footer{max-width:1100px;margin:auto;padding:24px 0 40px;border-top:1px solid rgba(79,93,66,.25);display:flex;justify-content:space-between;gap:16px;color:#59634d;font:10px "JetBrains Mono",monospace}
-.project-page-footer a{color:#252c1e;text-decoration:none}
+/* Project detail pages use the same charcoal / chalk / signal-lime system as the main site. */
+.project-page-nav{position:sticky;top:0;z-index:1000;max-width:none;margin:0;padding:18px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px;background:rgba(10,10,11,.94);border-bottom:1px solid rgba(242,240,234,.12);backdrop-filter:blur(18px)}
+.project-brand{font:700 19px "Inter Tight",sans-serif;color:#F2F0EA;text-decoration:none;white-space:nowrap}.project-brand span{font-size:9px;color:#D7F36A}
+.project-page-nav nav{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);font:11px "JetBrains Mono",monospace;color:#8A8A85}
+.project-page-nav nav a,.project-back{color:#8A8A85;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.project-page-nav nav a:last-child{padding:0 16px;background:#D7F36A;color:#0A0A0B;border-radius:3px}
+.project-page-nav a:hover,.project-back:hover{color:#D7F36A}
+.project-page-main{width:min(1100px,calc(100% - 40px));margin:auto;padding:44px 0 80px;color:#F2F0EA}
+.project-back{font:11px "JetBrains Mono",monospace}.project-hero{padding:42px 0 34px}
+.project-kicker{display:block;color:#D7F36A;font:600 10px "JetBrains Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
+.project-hero h1{font:400 clamp(46px,8vw,88px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;color:#F2F0EA;margin:18px 0 14px}
+.project-hero>p{font:400 clamp(18px,2.4vw,25px) "Instrument Serif",serif;color:#A6A69F}
+.project-hero-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin:25px 0;color:#8A8A85;font:10px "JetBrains Mono",monospace}
+.project-hero img{display:block;width:100%;aspect-ratio:16/9;max-height:560px;object-fit:cover;border:1px solid rgba(242,240,234,.14);border-radius:3px;margin-top:30px;background:#111113}
+.project-image-caption{font:11px/1.6 "JetBrains Mono",monospace;color:#8A8A85;margin-top:10px}
+.project-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:40px 0;border-bottom:1px solid rgba(242,240,234,.12)}
+.project-detail-grid h2,.project-cta h2{font:400 32px "Instrument Serif",Georgia,serif;color:#F2F0EA;margin:10px 0}
+.project-detail-grid p{color:#B8B8B1;font-size:14px;line-height:1.8}.project-tech{padding:30px 0;border-bottom:1px solid rgba(242,240,234,.12)}
+.project-tech>div{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.project-tech>div span{border:1px solid rgba(242,240,234,.16);border-radius:3px;padding:8px 12px;color:#D0D0C9;font:10px "JetBrains Mono",monospace;background:#111113}
+.project-cta{margin-top:32px;padding:28px;border:1px solid rgba(242,240,234,.14);border-radius:3px;background:#111113;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.project-cta h2{font-size:34px}.project-cta h2 em{color:#D7F36A}
+.project-cta>a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:3px;background:#D7F36A;color:#0A0A0B;text-decoration:none;font-size:12px;font-weight:700}
+.project-page-footer{max-width:1100px;margin:auto;padding:24px 0 40px;border-top:1px solid rgba(242,240,234,.12);display:flex;justify-content:space-between;gap:16px;color:#8A8A85;font:10px "JetBrains Mono",monospace}
+.project-page-footer a{color:#F2F0EA;text-decoration:none}.project-page-footer a:hover{color:#D7F36A}
 @media(max-width:650px){.project-page-nav{padding:12px 16px;align-items:flex-start}.project-page-nav nav{gap:8px;flex-wrap:wrap;justify-content:flex-end;font-size:9px}.project-page-nav nav a{min-height:36px}.project-page-main{width:calc(100% - 32px);padding:28px 0 55px}.project-hero{padding-top:28px}.project-detail-grid{grid-template-columns:1fr;gap:22px}.project-cta{align-items:flex-start;flex-direction:column}.project-page-footer{padding:22px 16px 34px}}
 @media(max-width:360px){.project-page-nav{flex-direction:column}.project-page-nav nav{justify-content:flex-start}.project-page-nav nav a:last-child{padding:0 10px}}
