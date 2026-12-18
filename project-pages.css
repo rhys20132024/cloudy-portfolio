@@ -24,3 +24,44 @@
 .project-page-footer a{color:#F2F0EA;text-decoration:none}.project-page-footer a:hover{color:#D7F36A}
 @media(max-width:650px){.project-page-nav{padding:12px 16px;align-items:flex-start}.project-page-nav nav{gap:8px;flex-wrap:wrap;justify-content:flex-end;font-size:9px}.project-page-nav nav a{min-height:36px}.project-page-main{width:calc(100% - 32px);padding:28px 0 55px}.project-hero{padding-top:28px}.project-detail-grid{grid-template-columns:1fr;gap:22px}.project-cta{align-items:flex-start;flex-direction:column}.project-page-footer{padding:22px 16px 34px}}
 @media(max-width:360px){.project-page-nav{flex-direction:column}.project-page-nav nav{justify-content:flex-start}.project-page-nav nav a:last-child{padding:0 10px}}
+
+
+/* Shared Cloudy identity for every individual case-study page. */
+.project-page-nav{
+ position:sticky;top:0;z-index:1100;min-height:68px;
+ padding:12px max(20px,calc((100vw - 1200px)/2));
+ background:rgba(10,12,10,.96)!important;
+ border-bottom:1px solid rgba(242,240,234,.12)!important;
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.project-brand{color:#F2F0EA!important;font-family:"Inter Tight",Arial,sans-serif}
+.project-brand span,.project-kicker,.project-back:hover,.project-page-footer a:hover{color:#D7F36A!important}
+.project-page-nav nav{gap:clamp(12px,2.5vw,28px);font-family:"JetBrains Mono",monospace}
+.project-page-nav nav a,.project-back{color:#A1AAA2!important}
+.project-page-nav nav a:hover,.project-back:hover{color:#F2F0EA!important}
+.project-page-nav nav a:last-child,.project-cta>a{
+ background:#D7F36A!important;color:#0A0A0B!important;border:1px solid #D7F36A!important;border-radius:5px!important;
+}
+.project-page-nav nav a:last-child:hover,.project-cta>a:hover{background:#E3F98A!important;color:#0A0A0B!important}
+.project-page-main{color:#F2F0EA!important}
+.project-hero h1,.project-detail-grid h2,.project-cta h2{color:#F2F0EA!important}
+.project-hero>p,.project-detail-grid p{color:#A1AAA2!important}
+.project-hero img{background:#111513!important;border-color:rgba(242,240,234,.12)!important}
+.project-hero-meta,.project-image-caption,.project-page-footer{color:#A1AAA2!important}
+.project-detail-grid,.project-tech,.project-page-footer{border-color:rgba(242,240,234,.12)!important}
+.project-tech>div span,.project-cta{background:#111513!important;border-color:rgba(242,240,234,.12)!important}
+.project-tech>div span{color:#C4CBC4!important}
+.project-cta{border-radius:7px!important}
+.project-cta h2 em{color:#D7F36A!important}
+@media(max-width:650px){
+ .project-page-nav{padding:10px 16px;align-items:center;flex-wrap:wrap}
+ .project-page-nav nav{gap:6px 12px;flex-wrap:wrap;justify-content:flex-end}
+ .project-page-nav nav a{min-height:38px;font-size:10px}
+ .project-page-nav nav a:last-child{padding-inline:10px}
+ .project-page-footer{padding-inline:16px}
+}
+@media(max-width:360px){
+ .project-page-nav{flex-direction:row;align-items:center}
+ .project-page-nav nav{justify-content:flex-end}
+ .project-page-nav nav a:last-child{padding-inline:8px}
+}

@@ -100,3 +100,36 @@ body{background:#F4EFE6!important;color:#252C1E!important}
 .admin-error{color:#9c301f!important}
 :where(button,a,input,select,textarea):focus-visible{outline:3px solid #B04B1D!important;outline-offset:3px!important}
 @media(max-width:700px){.admin-shell{width:calc(100% - 28px);padding-top:18px}.admin-heading-row{align-items:flex-start;flex-direction:column}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-site-settings-grid{grid-template-columns:1fr}.admin-toolbar{flex-wrap:wrap}.admin-toolbar select{min-width:0;flex:1}}
+
+
+/* Private workspace — align with the public Cloudy charcoal / forest palette. */
+:root{
+ --admin-bg:#0A0A0B;--admin-panel:#111513;--admin-raised:#151B17;
+ --admin-text:#F2F0EA;--admin-muted:#A1AAA2;--admin-accent:#D7F36A;
+ --admin-border:rgba(242,240,234,.12);
+}
+html,body{background:var(--admin-bg)!important;color:var(--admin-text)!important;color-scheme:dark!important}
+.admin-shell{color:var(--admin-text)!important}
+.admin-topbar,.admin-panel,.admin-stat,.admin-dialog,.admin-login-form,.admin-table-wrap{
+ background:var(--admin-panel)!important;border-color:var(--admin-border)!important;color:var(--admin-text)!important;
+}
+.admin-brand,.admin-topbar a,.admin-table,.admin-table th,.admin-table td,.admin-heading-row h1,.admin-section-heading h2{color:var(--admin-text)!important}
+.admin-muted,.admin-subtitle,.admin-panel-note,.admin-footnote,.admin-stat small,.admin-stat>span,.admin-empty{color:var(--admin-muted)!important}
+.admin-eyebrow,.admin-stat strong,.admin-status[data-status="Completed"],.admin-deadline-date{color:var(--admin-accent)!important}
+.admin-login h1 em,.admin-heading-row h1 em{color:var(--admin-accent)!important}
+.admin-panel,.admin-stat{border:1px solid var(--admin-border)!important;box-shadow:0 14px 36px rgba(0,0,0,.16)!important}
+.admin-primary{background:var(--admin-accent)!important;color:#0A0A0B!important;border-color:var(--admin-accent)!important}
+.admin-primary:hover{background:#E3F98A!important;color:#0A0A0B!important}
+.admin-secondary,.admin-row-action,.admin-close{background:#151B17!important;color:var(--admin-text)!important;border-color:var(--admin-border)!important}
+.admin-secondary:hover,.admin-row-action:hover{border-color:rgba(215,243,106,.45)!important;color:var(--admin-accent)!important}
+.admin-danger{background:rgba(248,113,113,.1)!important;color:#FCA5A5!important;border-color:rgba(248,113,113,.35)!important}
+.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea,.admin-toolbar input,.admin-toolbar select,.admin-search-wrap input,.admin-site-settings-grid input,.admin-site-settings-grid select{
+ background:#0B100D!important;color:var(--admin-text)!important;border:1px solid var(--admin-border)!important;
+}
+.admin-form-grid input:focus,.admin-form-grid select:focus,.admin-form-grid textarea:focus,.admin-toolbar input:focus,.admin-toolbar select:focus,.admin-search-wrap input:focus,.admin-site-settings-grid input:focus,.admin-site-settings-grid select:focus{
+ outline:2px solid var(--admin-accent)!important;outline-offset:2px!important;border-color:var(--admin-accent)!important;
+}
+.admin-table th,.admin-table td,.admin-activity-item,.admin-deadline-item,.admin-kanban-column,.admin-client-card{border-color:var(--admin-border)!important}
+.admin-kanban-card,.admin-client-card{background:var(--admin-raised)!important;color:var(--admin-text)!important}
+.admin-dialog::backdrop{background:rgba(0,0,0,.76)!important;backdrop-filter:blur(5px)}
+.admin-toast{background:var(--admin-raised)!important;color:var(--admin-text)!important;border:1px solid var(--admin-border)!important}

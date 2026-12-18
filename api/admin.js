@@ -1,6 +1,6 @@
 const crypto=require("node:crypto");
 const COOKIE="cloudy_admin_session",MAX_AGE=43200,attempts=new Map();
-const send=(res,status,data)=>{res.status(status).setHeader("Content-Type","application/json; charset=utf-8").setHeader("Cache-Control","no-store, max-age=0").setHeader("X-Content-Type-Options","nosniff").setHeader("Referrer-Policy","strict-origin-when-cross-origin");res.end(JSON.stringify(data));};
+const send=(res,status,data)=>{res.status(status).setHeader("Content-Type","application/json; charset=utf-8").setHeader("Cache-Control","no-store, max-age=0").setHeader("X-Content-Type-Options","nosniff").setHeader("X-Frame-Options","DENY").setHeader("Referrer-Policy","strict-origin-when-cross-origin").setHeader("Permissions-Policy","camera=(), microphone=(), geolocation=()").setHeader("Cross-Origin-Opener-Policy","same-origin");res.end(JSON.stringify(data));};
 const env=k=>{if(!process.env[k])throw Error("Missing "+k);return process.env[k];};
 const sign=s=>crypto.createHmac("sha256",env("CLOUDY_ADMIN_SESSION_SECRET")).update(s).digest("base64url");
 function issue(res){const p=Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString("base64url");res.setHeader("Set-Cookie",COOKIE+"="+encodeURIComponent(p+"."+sign(p))+"; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age="+MAX_AGE);}
@@ -13,6 +13,18 @@ function validDateOnly(value){if(typeof value!=="string"||!/^\\d{4}-\\d{2}-\\d{2
 const statuses=["New","In progress","Awaiting payment","Completed","Cancelled"];
 const publicAttempts=new Map();
 function publicLimit(req){const ip=requestIp(req),now=Date.now();pruneMap(publicAttempts,now);const a=publicAttempts.get(ip)||{count:0,until:now+900000};if(now>=a.until){a.count=0;a.until=now+900000;}if(a.count>=4)return false;a.count++;publicAttempts.set(ip,a);return true;}
+const allowedOrigins=new Set(["https://cloudy-web.uk","https://www.cloudy-web.uk"]);
+function trustedMutationOrigin(req){
+ let source=req.headers.origin;
+ if(!source&&req.headers.referer){try{source=new URL(req.headers.referer).origin;}catch{return false;}}
+ if(!source)return false;
+ try{
+  const origin=new URL(source).origin;
+  if(allowedOrigins.has(origin))return true;
+  const deployment=process.env.VERCEL_URL;
+  return Boolean(deployment&&origin==="https://"+deployment);
+ }catch{return false;}
+}
 const defaultSettings={availability:"available",announcement_enabled:false,announcement_text:"",active_start:11,active_end:20};
 const normalizeSettings=row=>{const start=Number(row?.active_start),end=Number(row?.active_end),valid=Number.isInteger(start)&&start>=0&&start<=23&&Number.isInteger(end)&&end>=1&&end<=24&&start<end;return {...defaultSettings,...(row||{}),availability:["available","limited","closed"].includes(row?.availability)?row.availability:defaultSettings.availability,active_start:valid?start:11,active_end:valid?end:20,announcement_enabled:row?.announcement_enabled===true,announcement_text:clean(row?.announcement_text,240)};};
 async function logActivity(order,type,message){try{await db("cloudy_order_activity",{method:"POST",body:JSON.stringify({order_id:order.id||null,client_name:order.client_name,project:order.project,event_type:type,message})});}catch(error){console.error("Cloudy activity log:",error);}}
