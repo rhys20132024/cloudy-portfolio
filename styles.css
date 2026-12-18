@@ -2732,7 +2732,7 @@ body.cloudy-reference-page footer .footer-wordmark{color:#174c32!important}
 @media(prefers-reduced-motion:reduce){body.cloudy-reference-page .cloudy-project-sheet,body.cloudy-reference-page .cloudy-project-sheet:hover{transition:none!important;transform:none!important}}
 
 /* Final responsive corrections: mobile menu flex, bounded collage and headings. */
-@media(max-width:760px){
+@media(max-width:780px){
   body.cloudy-reference-page #site-nav #mobile-menu.flex{display:flex!important;flex-direction:column!important}
   body.cloudy-reference-page #site-nav #mobile-menu .site-mobile-links{display:flex!important;flex-direction:column!important;gap:14px!important}
   body.cloudy-reference-page .cloudy-reference-collage{width:100%!important;max-width:440px!important;height:clamp(218px,61vw,270px)!important;overflow:hidden!important;transform:none!important;margin:18px auto 0!important}
