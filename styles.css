@@ -1895,7 +1895,6 @@ footer .footer-wordmark { color: #4f5d42 !important; }
 #intro-loader svg polyline, #intro-loader svg line { stroke: #f4efe6 !important; }
 .loader-progress-track { background: rgba(79,93,66,.2) !important; }
 .loader-progress-bar { background: #D7F36A !important; }
- 50% { opacity:1; } }
 @media(max-width:767px){
 .cloudy-home-steps article { grid-template-columns: 32px minmax(0,1fr) 20px !important; gap: 10px !important; }
 }
