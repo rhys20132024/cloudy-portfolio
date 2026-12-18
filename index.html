@@ -121,129 +121,38 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-start relative z-20">
           <!-- Left Column -->
-          <div class="lg:col-span-5 pt-2 md:pt-4">
+          <div class="lg:col-span-6 pt-2 md:pt-4">
             <h1 class="font-serif text-[2.95rem] sm:text-[4.25rem] xl:text-[4.85rem] leading-[1.06] tracking-[-0.02em] text-ink font-normal">
-              <span class="reveal-mask"><span class="reveal-line">A good website</span></span>
-              <span class="reveal-mask"><span class="reveal-line"><em class="italic text-ink">starts with your idea.</em></span></span>
+              <span class="reveal-mask"><span class="reveal-line">A proper website</span></span>
+              <span class="reveal-mask"><span class="reveal-line"><em class="italic text-ink">without the agency price.</em></span></span>
             </h1>
 
-            <p class="cloudy-hero-intro">I make custom websites for small businesses, creators and online communities. You’ll see a first version within 24 hours. Prices start at £10.</p>
+            <p class="cloudy-hero-intro">Custom-built websites for small businesses, creators and communities. See a first preview within 24 hours. One-off prices start at £10, and the source files are yours when the job is done.</p>
             <div class="mt-7 flex flex-wrap items-center gap-3.5">
               <a href="order.html" class="magnetic-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-bg font-sans font-medium text-sm tracking-tight hover:bg-emerald transition-colors duration-200">
-                <span>Start a project</span>
+                <span>Get a quote</span>
                 <span aria-hidden="true">-></span>
               </a>
               <a href="work.html" class="magnetic-btn inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/20 text-ink font-sans font-medium text-sm tracking-tight hover:border-ink transition-colors duration-200">
-                See the work
+                See recent work
               </a>
             </div>
           </div>
 
-          <!-- A working sample site, presented as a studio proof sheet -->
-          <div class="lg:col-span-5 relative flex justify-center lg:justify-end lg:-mb-24 xl:-mb-32 z-30" style="perspective: 1200px;">
-            <div id="hero-tilt-card" class="hero-browser-glass demo-viewport w-full max-w-[460px] rounded-2xl overflow-hidden transition-transform duration-200 ease-out" data-concept="STUDIO SAMPLE / SMALL GOODS">
-              <div class="px-4 py-2.5 flex items-center justify-between border-b border-white/10 bg-black/30">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-white/30"></span>
-                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
-                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
-                </div>
-                <div class="flex items-center gap-3.5 text-[10px] font-sans" role="tablist" aria-label="Sample website preview tabs">
-                  <button type="button" data-aura-tab="products" role="tab" aria-controls="aura-view-products" aria-selected="true" class="aura-tab text-ink font-medium transition-colors cursor-pointer">Products</button>
-                  <button type="button" data-aura-tab="about" role="tab" aria-controls="aura-view-about" aria-selected="false" class="aura-tab text-muted hover:text-ink transition-colors cursor-pointer">About</button>
-                  <button type="button" data-aura-tab="journal" role="tab" aria-controls="aura-view-journal" aria-selected="false" class="aura-tab text-muted hover:text-ink transition-colors cursor-pointer">Journal</button>
-                </div>
-                <button type="button" id="aura-cart-btn" class="font-mono text-[10px] text-muted hover:text-emerald transition-colors cursor-pointer" title="Click to reset cart">
-                  Cart (<span id="aura-cart-count">0</span>)
-                </button>
+          <div class="lg:col-span-6 cloudy-hero-visual">
+            <div class="cloudy-hero-poster" aria-label="Cloudy studio offer: custom websites from ten pounds, first preview within twenty-four hours">
+              <div class="cloudy-poster-top"><span>INDEPENDENT WEB STUDIO</span><span>UK / EST. 2024</span></div>
+              <div class="cloudy-poster-main">
+                <div class="cloudy-poster-index">A BETTER<br>PLACE TO<br>START ONLINE.</div>
+                <div class="cloudy-poster-price"><small>PROJECTS FROM</small><strong>£10<span>+</span></strong></div>
+                <div class="cloudy-poster-side">MADE TO YOUR BRIEF · NOT A THEME</div>
               </div>
-
-              <div class="grid grid-cols-12 min-h-[250px] sm:min-h-[275px]">
-                <div class="col-span-7 p-4 sm:p-5 flex flex-col justify-between bg-[#141716]/90">
-                  <div id="aura-view-products" class="flex-1 flex flex-col justify-between">
-                    <div>
-                      <div class="font-sans font-semibold text-xs text-ink tracking-tight mb-4">MORROW / OBJECTS</div>
-                      <h2 class="font-serif text-2xl sm:text-[28px] leading-[1.04] text-ink">
-                        Objects for<br /><em class="italic">everyday use.</em>
-                      </h2>
-                      <p class="mt-2 text-[10px] leading-relaxed text-muted max-w-[190px]">
-                        A small collection of useful things, made to last.
-                      </p>
-                      <button type="button" data-aura-add="Collection Set" class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-bg text-[10px] font-medium hover:bg-emerald transition-colors cursor-pointer">
-                        View the collection ->
-                      </button>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-white/10">
-                      <button type="button" data-aura-add="Ceramic Vessel" title="Add Ceramic Vessel to cart" class="aspect-square rounded bg-[#212523] overflow-hidden ring-1 ring-transparent hover:ring-emerald/70 transition-all cursor-pointer">
-                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=200&q=75" alt="Minimal ceramic vessel" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity"  width="200" height="200" decoding="async" />
-                      </button>
-                      <button type="button" data-aura-add="Linen Stack" title="Add Linen Stack to cart" class="aspect-square rounded bg-[#212523] overflow-hidden ring-1 ring-transparent hover:ring-emerald/70 transition-all cursor-pointer">
-                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=200&q=75" alt="Textured linen stack" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity"  width="200" height="200" decoding="async" />
-                      </button>
-                      <button type="button" data-aura-add="Stoneware Object" title="Add Stoneware Object to cart" class="aspect-square rounded bg-[#212523] overflow-hidden ring-1 ring-transparent hover:ring-emerald/70 transition-all cursor-pointer">
-                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=200&q=75" alt="Warm interior object" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity"  width="200" height="200" decoding="async" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div id="aura-view-about" class="hidden flex-1 flex flex-col justify-between">
-                    <div>
-                      <div class="font-mono text-[9px] uppercase tracking-widest text-emerald mb-3">01 / PHILOSOPHY</div>
-                      <h2 class="font-serif text-2xl leading-[1.06] text-ink">
-                        Made slowly.<br /><em class="italic">Used every day.</em>
-                      </h2>
-                      <p class="mt-2.5 text-[10px] leading-relaxed text-muted">
-                        A fictional homeware shop used to show how a real product website could work.
-                      </p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/10 font-mono text-[9px]">
-                      <div><span class="text-ink font-semibold block">100%</span><span class="text-muted">Made with care</span></div>
-                      <div><span class="text-emerald font-semibold block">24h</span><span class="text-muted">First preview</span></div>
-                    </div>
-                  </div>
-
-                  <div id="aura-view-journal" class="hidden flex-1 flex flex-col justify-between">
-                    <div>
-                      <div class="font-mono text-[9px] uppercase tracking-widest text-emerald mb-3">ISSUE 04 · NOTES</div>
-                      <h2 class="font-serif text-2xl leading-[1.06] text-ink">
-                        Notes from<br /><em class="italic">the workshop.</em>
-                      </h2>
-                      <p class="mt-2 text-[10px] leading-relaxed text-muted">
-                        A closer look at the details behind the collection.
-                      </p>
-                    </div>
-                    <button type="button" data-aura-tab="products" class="text-left font-mono text-[9px] text-emerald hover:underline cursor-pointer pt-3 border-t border-white/10">
-                      <- Back to collection
-                    </button>
-                  </div>
-                </div>
-
-                <div class="col-span-5 relative bg-[#1E2220] overflow-hidden">
-                  <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=500&q=80" alt="Botanical branch in minimalist stoneware" class="w-full h-full object-cover brightness-95"  width="500" height="500" decoding="async" />
-                  <div class="absolute inset-0 soft-fade-bottom"></div>
-                  <div class="absolute bottom-3 left-3 right-3 text-[9px] font-sans leading-tight text-ink/90">
-                    A little less noise.<br />
-                    <span class="text-muted">— More living.</span>
-                  </div>
-                </div>
-              </div>
+              <div class="cloudy-poster-bottom"><span>FIRST PREVIEW</span><strong>WITHIN 24 HOURS</strong><span class="cloudy-poster-arrow" aria-hidden="true">↗</span></div>
+              <div class="cloudy-poster-foot"><span>ONE PERSON. DIRECT CONTACT.</span><span>THE FILES ARE YOURS.</span></div>
             </div>
+            <p class="cloudy-poster-caption"><span>01 / THE OFFER</span><span>Small studio. Proper websites.</span></p>
           </div>
-
-          <!-- Right Column -->
-          <div class="lg:col-span-2 flex flex-row lg:flex-col justify-between lg:items-end text-left lg:text-right pt-2 gap-6">
-            <p class="text-xs sm:text-[13px] leading-relaxed text-muted max-w-[190px]">
-              From <span class="text-ink font-medium">£10</span> — hand-coded,<br class="hidden sm:inline" />
-              mobile-first, yours to keep.
-            </p>
-
-            <div class="cloudy-studio-note">
-              <span>Studio note / 001</span>
-              <strong>Built around<br>the brief.</strong>
-              <small>Not around a template.</small>
-            </div>
-          </div>
+          <!-- Price and ownership details are shown in the studio poster. -->
         </div>
 
         <!-- Giant Edge-to-Edge Wordmark -->
@@ -258,15 +167,13 @@
         <!-- Stats Row -->
         <div class="hairline-t mt-4 pt-6 pb-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-y-6">
           <div class="lg:col-span-3 hairline-r pr-4">
-            <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
-              Made
-            </div>
-            <div class="mt-1 text-xs text-muted">to your brief</div>
+            <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">From £10</div>
+            <div class="mt-1 text-xs text-muted">one-off pricing</div>
           </div>
 
           <div class="lg:col-span-3 sm:hairline-r pl-5 sm:pl-6 pr-4">
             <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
-              <span class="stat-counter" data-target="24" data-suffix="h">24h</span>
+              24h
             </div>
             <div class="mt-1 text-xs text-muted">first preview</div>
           </div>
@@ -278,9 +185,9 @@
 
           <div class="lg:col-span-2 pl-5 sm:pl-6 pr-4">
             <div class="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ink tabular-nums">
-              <span class="stat-counter" data-prefix="£" data-target="0">£0</span>
+              Included
             </div>
-            <div class="mt-1 text-xs text-muted">hosting can be free</div>
+            <div class="mt-1 text-xs text-muted">source files included</div>
           </div>
 
           <div class="hidden lg:flex lg:col-span-1 flex-col items-end justify-center font-mono text-[9px] leading-[1.35] tracking-[0.16em] uppercase text-muted text-right">
@@ -333,11 +240,11 @@
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-2">A few things made here</div>
-            <h2 id="work-preview-heading" class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">Recent work</h2>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-2">Work, experiments & concepts</div>
+            <h2 id="work-preview-heading" class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">A look at the work</h2>
           </div>
           <a href="work.html" class="inline-flex items-center gap-2 font-sans font-medium text-sm text-emerald hover:opacity-85 transition-opacity">
-            <span>See projects and process</span>
+            <span>Browse all projects</span>
             <span aria-hidden="true">-></span>
           </a>
         </div>
@@ -460,8 +367,8 @@
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">The practical bits</div>
-            <h2 id="services-heading" class="font-sans font-bold text-3xl sm:text-4xl tracking-tight text-ink">What’s included</h2>
+            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">No hidden extras</div>
+            <h2 id="services-heading" class="font-sans font-bold text-3xl sm:text-4xl tracking-tight text-ink">What you actually get</h2>
           </div>
           <a href="pricing.html" class="font-mono text-xs text-muted hover:text-emerald transition-colors">
             See packages from £10 ->
@@ -515,7 +422,7 @@
     <section class="cloudy-home-process py-20 md:py-28">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <div class="lg:col-span-4"><div class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald mb-3">No mystery process</div><h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em]">From first message<br>to <em class="font-serif font-normal">finished site.</em></h2><p class="mt-4 text-sm text-muted leading-relaxed max-w-sm">You tell me what you need. I build it, show you the work and make the agreed changes.</p><a href="process.html" class="inline-flex mt-6 text-sm text-emerald hover:text-ink transition-colors">See the full process -></a></div>
+          <div class="lg:col-span-4"><div class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald mb-3">A straightforward process</div><h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em]">From first message<br>to <em class="font-serif font-normal">finished site.</em></h2><p class="mt-4 text-sm text-muted leading-relaxed max-w-sm">You tell me what you need. I build it, show you the work and make the agreed changes.</p><a href="process.html" class="inline-flex mt-6 text-sm text-emerald hover:text-ink transition-colors">See the full process -></a></div>
           <div class="lg:col-span-8 cloudy-home-steps">
             <article><span>01</span><div><h3>Share your idea</h3><p>Tell me what you need, what it should include and any examples you like.</p></div><b>-></b></article>
             <article><span>02</span><div><h3>Review your preview</h3><p>See the first version, then send over any changes you'd like.</p></div><b>-></b></article>
@@ -530,7 +437,7 @@
 
         <div class="pb-16 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
           <h2 class="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.98] tracking-[-0.02em] text-ink">
-            Have a project? <em class="italic">Tell me about it.</em>
+            Need a website? <em class="italic">Let's talk.</em>
           </h2>
           <div>
             <a href="order.html" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
@@ -575,7 +482,7 @@
           <a href="privacy-policy.html" class="hover:text-ink transition-colors">Privacy</a><a href="terms-of-service.html" class="hover:text-ink transition-colors">Terms</a></nav>
 
           <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
-            <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
+            <span>UK studio <span id="footer-clock" class="text-ink">11:02</span></span>
             <span>© 2026 cloudy.uk</span>
             <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top </a>
           </div>
