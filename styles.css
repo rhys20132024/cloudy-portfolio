@@ -607,3 +607,290 @@ textarea {
 @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono[wght].ttf") format("truetype");font-style:normal;font-weight:100 800;font-display:swap}
 
 .order-chat-details>summary::-webkit-details-marker{display:none}.order-chat-details>summary::marker{content:""}.order-chat-details[open] .order-chat-chevron{transform:rotate(45deg)}.order-chat-details>summary:focus-visible{outline-offset:4px}
+
+
+/* =========================================================
+   CLOUDY.UK — EDITORIAL SYSTEM / DECEMBER 2026
+   A restrained, typographic layer over the existing site.
+   Existing markup, forms, navigation and application hooks remain intact.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #0c0c0e;
+  --surface: #131315;
+  --surface-raised: #19191b;
+  --ink: #eeeDE7;
+  --muted: #96958e;
+  --emerald: #b8ef45;
+  --emerald-soft: rgba(184,239,69,.10);
+  --emerald-shadow: transparent;
+  --hairline: rgba(238,237,231,.13);
+  --page-gutter: clamp(1.1rem, 5vw, 5rem);
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+}
+
+html, body {
+  background: var(--bg) !important;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  scroll-behavior: smooth;
+}
+body { font-weight: 400; letter-spacing: -.012em; }
+h1,h2,h3,h4,h5,h6,
+.font-sans, .font-serif,
+.guided-intake-heading h2,
+.cloudy-home-steps h3,
+.cloudy-preview-caption b {
+  font-family: "Space Grotesk", sans-serif !important;
+  letter-spacing: -.045em;
+}
+h1,h2 { line-height: .98; }
+p { text-wrap: pretty; }
+small, label, kbd, code, pre, .font-mono, .eyebrow, [data-eyebrow],
+.site-eyebrow, .site-announcement, .cloudy-preview-caption,
+.cloudy-preview-note, .cloudy-window-bar span {
+  font-family: "IBM Plex Mono", monospace !important;
+  letter-spacing: .045em;
+}
+.text-emerald, .text-green-400, .text-green-300 { color: var(--emerald) !important; }
+.bg-emerald, button.bg-emerald, a.bg-emerald {
+  background: var(--emerald) !important;
+  color: #17190f !important;
+  box-shadow: none !important;
+}
+.border-emerald\/40, .hover\\:border-emerald\/40:hover { border-color: rgba(184,239,69,.5) !important; }
+
+/* No decorative atmosphere, blur blobs or gradient washes. */
+.cloudy-hero::before,
+.cloudy-hero .absolute.blur-3xl,
+.cloudy-hero .absolute[class*="blur-"],
+.soft-fade-bottom, .soft-fade-left, .soft-fade-right {
+  display: none !important;
+  background: none !important;
+  filter: none !important;
+}
+.cloudy-home-process,
+.guided-intake,
+.site-announcement,
+.cloudy-community,
+.cloudy-creator,
+.cloudy-workspace-chart,
+.cloudy-preview-orb {
+  background-image: none !important;
+}
+.cloudy-home-process { background-color: transparent !important; }
+.cloudy-community { background-color: #17201a !important; }
+.cloudy-creator { background-color: #201a16 !important; }
+.cloudy-workspace-chart {
+  background-color: #141719 !important;
+}
+.cloudy-preview-orb {
+  background: #8eaa4b !important;
+  box-shadow: none !important;
+  opacity: .9;
+}
+
+/* Architectural geometry: hairlines over shadows, square corners over pills. */
+*, *::before, *::after { box-shadow: none !important; }
+:where(button, .magnetic-btn, a.magnetic-btn, .guided-form-footer button,
+.guided-step-primary, .guided-step-secondary, #mobile-menu-btn,
+#chat-controls button, .site-announcement button) {
+  border-radius: 2px !important;
+  transition: color .15s ease-out, background-color .15s ease-out,
+              border-color .15s ease-out, opacity .15s ease-out !important;
+}
+:where(article, .glass-panel, .hero-browser-glass, .cloudy-preview-window,
+.guided-intake, .guided-form-grid input, .guided-form-grid select,
+.guided-form-grid textarea, .guided-wizard-panel input,
+.guided-wizard-panel select, .guided-wizard-panel textarea,
+#chat-messages, #chat-controls input, #chat-controls textarea) {
+  border-radius: 3px !important;
+}
+.hero-browser-glass, .glass-panel {
+  background: #141416 !important;
+  border: 1px solid var(--hairline) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform-style: flat;
+}
+#site-nav, #site-nav.nav-scrolled {
+  background: rgba(12,12,14,.96) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--hairline) !important;
+}
+#site-nav.nav-scrolled { box-shadow: none !important; }
+.cloudy-preview-window {
+  background: #141416 !important;
+  border: 1px solid var(--hairline) !important;
+  transition: border-color .15s ease-out !important;
+}
+.cloudy-preview-card:hover .cloudy-preview-window {
+  transform: none !important;
+  border-color: rgba(184,239,69,.55) !important;
+}
+::-webkit-scrollbar-thumb { border-radius: 0 !important; }
+::-webkit-scrollbar-thumb:hover { background: var(--emerald) !important; }
+
+/* Navigation and calls to action: compact, deliberate, never capsule-shaped. */
+#site-nav a, #site-nav button { letter-spacing: -.01em; }
+#site-nav .bg-white\\/\\[0\\.03\\] {
+  border-radius: 2px !important;
+}
+a.magnetic-btn, .magnetic-btn {
+  transform: none !important;
+}
+a.magnetic-btn:hover, .magnetic-btn:hover {
+  transform: none !important;
+}
+#mobile-menu {
+  background: #0c0c0e !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#mobile-menu .mobile-nav-link { font-family: "Space Grotesk", sans-serif !important; }
+
+/* Hero: left-aligned, oversized type and a quieter product demonstration. */
+.cloudy-hero {
+  padding-top: clamp(7.5rem, 13vw, 12rem) !important;
+}
+.cloudy-hero h1 {
+  max-width: 10.5ch;
+  font-size: clamp(3.25rem, 7.2vw, 7.2rem) !important;
+  line-height: .91 !important;
+  letter-spacing: -.075em !important;
+  font-weight: 500 !important;
+}
+.cloudy-hero h1 em { color: var(--ink) !important; font-style: normal; }
+.cloudy-hero .reveal-mask { padding-bottom: .08em; }
+.cloudy-hero .reveal-line { will-change: auto; }
+#hero-tilt-card { border-radius: 3px !important; }
+#hero-tilt-card > div:first-child { background: #19191b !important; }
+#hero-tilt-card .rounded-full,
+#hero-tilt-card [class*="rounded-"] { border-radius: 2px !important; }
+
+/* Sections: a consistent editorial grid and stronger vertical rhythm. */
+main > section:not(.cloudy-hero) {
+  padding-top: clamp(5rem, 9vw, 9rem);
+  padding-bottom: clamp(5rem, 9vw, 9rem);
+}
+main > section > .max-w-\[1440px\],
+main > section > .max-w-7xl,
+main > section > .max-w-6xl {
+  width: min(100% - 2 * var(--page-gutter), 1440px);
+}
+.cloudy-preview-grid {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) !important;
+  gap: 2.25rem !important;
+  align-items: start;
+}
+.cloudy-preview-card:last-child { grid-column: 1 / -1; }
+.cloudy-preview-card:last-child .cloudy-preview-window { max-width: 100% !important; }
+.cloudy-preview-caption { padding: 1rem 0; border-bottom: 1px solid var(--hairline); }
+.cloudy-preview-caption b { font-size: 14px !important; }
+.cloudy-preview-copy strong, .cloudy-creator-center strong,
+.cloudy-workspace-main>strong {
+  font-family: "Space Grotesk", sans-serif !important;
+  font-weight: 500;
+  letter-spacing: -.06em;
+}
+.cloudy-home-steps article { grid-template-columns: 3rem minmax(0,1fr) 1rem; gap: 1.25rem; padding: 1.6rem 0; }
+.cloudy-home-steps article > span { color: var(--emerald); }
+.cloudy-home-steps h3 { font-size: clamp(1.1rem,2vw,1.4rem); font-weight: 500; }
+.cloudy-home-steps article > b { color: var(--muted); }
+
+/* Forms and guided ordering keep their existing fields and behaviour. */
+.guided-intake {
+  padding: clamp(1.2rem,3vw,2.5rem) !important;
+  background: #131315 !important;
+  border: 1px solid var(--hairline) !important;
+}
+.guided-intake-heading h2 { font-weight: 500 !important; }
+.guided-intake-heading h2 em { font-family: "Space Grotesk",sans-serif !important; font-style: normal; }
+.guided-form-grid label, .guided-wizard-panel label { color: #c1c0b9 !important; }
+.guided-form-grid input, .guided-form-grid select, .guided-form-grid textarea,
+.guided-wizard-panel input, .guided-wizard-panel select, .guided-wizard-panel textarea,
+#chat-controls input, #chat-controls textarea {
+  background: #0d0d0f !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 2px !important;
+  font: 400 14px "Space Grotesk",sans-serif !important;
+}
+.guided-form-grid input:focus, .guided-form-grid select:focus,
+.guided-form-grid textarea:focus, .guided-wizard-panel input:focus,
+.guided-wizard-panel select:focus, .guided-wizard-panel textarea:focus {
+  border-color: var(--emerald) !important;
+  outline: none;
+}
+.guided-form-footer button, .guided-step-primary {
+  background: var(--emerald) !important;
+  color: #17190f !important;
+  border: 1px solid var(--emerald) !important;
+  border-radius: 2px !important;
+  font: 600 12px "IBM Plex Mono",monospace !important;
+  letter-spacing: .02em;
+}
+.guided-step-secondary {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 2px !important;
+}
+.guided-progress-track, .guided-progress-track span { border-radius: 0 !important; }
+.guided-progress-track { background: rgba(255,255,255,.1) !important; }
+.guided-progress-track span { background: var(--emerald) !important; }
+.site-announcement {
+  background: #191d12 !important;
+  color: var(--emerald) !important;
+  border-color: rgba(184,239,69,.22) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+.site-announcement::before { box-shadow: none !important; }
+.site-announcement button {
+  border-radius: 2px !important;
+  background: transparent !important;
+  border-color: rgba(184,239,69,.3) !important;
+  color: var(--emerald) !important;
+}
+
+/* Toast, footer, focus and utility details. */
+#toast > div {
+  border-radius: 2px !important;
+  background: #19191b !important;
+  border: 1px solid var(--hairline) !important;
+}
+:where(a,button,input,select,textarea,summary,[tabindex],[role="button"]):focus-visible {
+  outline: 2px solid var(--emerald) !important;
+  outline-offset: 3px !important;
+  box-shadow: none !important;
+}
+a { text-underline-offset: .22em; }
+a:hover { text-decoration-color: var(--emerald); }
+.footer-wordmark { font-family: "Space Grotesk",sans-serif !important; font-weight: 500 !important; }
+footer { border-top: 1px solid var(--hairline); }
+.film-grain { opacity: .018; }
+#intro-loader { background: var(--bg) !important; }
+#loader-wordmark { font-family: "Space Grotesk",sans-serif !important; letter-spacing: -.075em !important; }
+#loader-wordmark .text-emerald { color: var(--emerald) !important; }
+.loader-progress-track, .loader-progress-bar { border-radius: 0 !important; }
+.loader-progress-bar { background: var(--emerald) !important; }
+
+@media (max-width: 850px) {
+  .cloudy-preview-grid { grid-template-columns: 1fr 1fr !important; gap: 1rem !important; }
+}
+@media (max-width: 640px) {
+  .cloudy-hero { padding-top: 7.25rem !important; }
+  .cloudy-hero h1 { font-size: clamp(3.15rem, 14vw, 5.1rem) !important; }
+  .cloudy-preview-grid { grid-template-columns: 1fr !important; }
+  .cloudy-preview-card:last-child { grid-column: auto; }
+  main > section:not(.cloudy-hero) { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .guided-intake { padding: 1.15rem !important; }
+  #toast > div { border-radius: 2px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .cloudy-preview-card:hover .cloudy-preview-window { transform: none !important; }
+}
