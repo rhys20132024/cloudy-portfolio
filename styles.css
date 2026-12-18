@@ -1176,3 +1176,69 @@ footer{border-color:var(--border-subtle)!important}
 .font-mono,small,label,kbd,code,pre,.eyebrow,[data-eyebrow]{font-family:var(--font-mono)!important}
 .cloudy-preview-orb{background:#1a2923!important;box-shadow:none!important;filter:none!important}
 .soft-fade-bottom,.soft-fade-left,.soft-fade-right{display:none!important;background:none!important;filter:none!important}
+
+
+/* Targeted navigation repair: one primary nav, consistent stacking and mobile panel. */
+#site-nav{
+  z-index:1000!important;
+  isolation:isolate;
+  position:fixed;
+  inset:0 0 auto;
+}
+#site-nav .site-primary-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  min-height:4rem;
+  position:relative;
+  margin-inline:auto;
+}
+#site-nav .site-nav-links{
+  display:flex;
+  align-items:center;
+  gap:clamp(1rem,2.1vw,2rem);
+  white-space:nowrap;
+}
+#site-nav .site-nav-links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  text-decoration:none;
+}
+#mobile-menu.site-mobile-menu{
+  position:fixed!important;
+  z-index:1001!important;
+  inset:0!important;
+  width:100vw;
+  min-height:100dvh;
+  padding:6.5rem clamp(1.25rem,6vw,4rem) 2rem;
+  overflow-y:auto;
+  background:rgba(9,9,11,.985);
+  border-top:1px solid rgba(255,255,255,.09);
+}
+#mobile-menu-btn{
+  position:relative;
+  z-index:1002!important;
+  min-width:44px;
+  min-height:44px;
+  justify-content:center;
+}
+#mobile-menu .mobile-nav-link{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  line-height:1.08;
+  text-decoration:none;
+}
+#mobile-menu [data-copy]{
+  min-height:46px;
+}
+@media(max-width:767px){
+  #site-nav .site-primary-nav{min-height:4.25rem}
+  #site-nav .site-nav-links{display:none!important}
+  #site-nav [data-slots-desktop],#site-nav #nav-clock{display:none!important}
+}
+@media(min-width:768px){
+  #mobile-menu.site-mobile-menu{display:none!important}
+}

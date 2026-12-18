@@ -546,7 +546,7 @@
       const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
       const routeAliases = { '': 'index.html', 'index': 'index.html', 'work': 'work.html', 'pricing': 'pricing.html', 'process': 'process.html', 'order': 'order.html' };
       const currentRoute = routeAliases[currentFile.replace(/\.html$/, '')] || currentFile;
-      nav.querySelectorAll('nav a[href]').forEach((link) => {
+      nav.querySelectorAll('.site-nav-links a[href], #mobile-menu a[href]').forEach((link) => {
         const target = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
         if (target && target === currentRoute) {
           link.setAttribute('aria-current', 'page');
@@ -858,8 +858,8 @@
           </div>
           <div class="col-span-5 rounded-lg bg-black/55 border border-white/10 p-2.5 space-y-1.5 font-mono text-[8px]">
             <div class="flex justify-between text-indigo-300"><span># general</span><span>142</span></div>
-            <div class="flex justify-between text-white/80"><span>🔊 Scrims</span><span>18/20</span></div>
-            <div class="flex justify-between text-white/60"><span>🏆 Cup</span><span>LIVE</span></div>
+            <div class="flex justify-between text-white/80"><span>VOICE / Scrims</span><span>18/20</span></div>
+            <div class="flex justify-between text-white/60"><span>◆ Cup</span><span>LIVE</span></div>
           </div>
         </div>`,
       'palmer': `
@@ -942,11 +942,11 @@
           <div class="grid grid-cols-2 gap-1.5 font-mono text-[8px]">
             <div class="rounded bg-black/45 border border-white/10 p-2">
               <div class="text-emerald font-semibold">ui-primitives</div>
-              <div class="text-white/60 mt-0.5">★ 1.4k · Zero deps</div>
+              <div class="text-white/60 mt-0.5">◆ 1.4k · Zero deps</div>
             </div>
             <div class="rounded bg-black/45 border border-white/10 p-2">
               <div class="text-ink font-semibold">motion-spring</div>
-              <div class="text-white/60 mt-0.5">★ 890 · 1.8KB</div>
+              <div class="text-white/60 mt-0.5">◆ 890 · 1.8KB</div>
             </div>
           </div>
         </div>`,
@@ -1323,7 +1323,7 @@
       const tabCardBg = isLight ? 'bg-white/75 backdrop-blur-md' : 'bg-black/45 backdrop-blur-md';
       const tabContent = {
         overview: PROJECT_PREVIEWS[p.id] || `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`,
-        features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs">✓ ${t}</div>`).join('')}</div>`,
+        features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs">◆ ${t}</div>`).join('')}</div>`,
         specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours ? `${p.hours}h` : "Custom"}</div><div class="font-mono text-[10px] opacity-70">${p.hours ? "Turnaround" : "Project type"}</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">£0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
       };
 
@@ -1421,7 +1421,7 @@
               <ul class="mt-7 space-y-3 text-sm text-ink/90 hairline-t pt-6">
                 ${tier.features.map((f) => `
                   <li class="flex items-start gap-2.5">
-                    <span class="text-emerald font-mono text-xs mt-0.5">✓</span>
+                    <span class="text-emerald font-mono text-xs mt-0.5">◆</span>
                     <span>${f}</span>
                   </li>
                 `).join('')}
@@ -1478,7 +1478,7 @@
           const addonCost = convertPrice(a.price);
           return `
             <button type="button" data-quote-addon="${a.id}" class="px-3.5 py-2 rounded-full text-xs font-mono transition-all ${active ? 'bg-emerald/20 border border-emerald text-emerald' : 'bg-white/[0.03] border border-white/10 text-muted hover:text-ink'}">
-              ${active ? '✓ ' : '+ '}${a.name} (+${sym}${addonCost})
+              ${active ? '◆ ' : '+ '}${a.name} (+${sym}${addonCost})
             </button>
           `;
         }).join('');

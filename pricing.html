@@ -71,7 +71,7 @@
        NAVIGATION
   ========================================================== -->
   <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
+    <nav aria-label="Primary Navigation" class="site-primary-nav max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
       <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0">
         <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
           <rect width="512" height="512" rx="116" fill="#10E39A"/>
@@ -90,15 +90,15 @@
         <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
       </a>
 
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm text-muted">
+      <div class="site-nav-links hidden md:flex items-center gap-8 text-sm text-muted">
         <a href="work.html" class="hover:text-ink transition-colors py-1">Work</a>
         <a href="pricing.html" aria-current="page" class="text-emerald font-medium py-1">Pricing</a>
         <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
         <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
-      </nav>
+      </div>
 
       <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-        <a href="order.html" class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-muted hover:text-ink whitespace-nowrap">
+        <a href="order.html" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-muted hover:text-ink whitespace-nowrap">
           <span class="relative flex h-2 w-2 shrink-0">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
@@ -106,8 +106,8 @@
           <span data-slots-desktop>Live — 2 slots open this week</span>
         </a>
 
-        <a href="order.html" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
-          <span>Order now</span>
+        <a href="order.html" class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
+          <span>Start a project</span>
           <span aria-hidden="true">→</span>
         </a>
 
@@ -115,36 +115,28 @@
           London <span id="nav-clock" class="text-ink">11:02:00</span>
         </div>
 
-        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
           <span id="mobile-menu-label">Menu</span>
         </button>
       </div>
-    </div>
+      
+    <div id="mobile-menu" class="site-mobile-menu fixed inset-0 z-[1001] bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
+        <div class="flex flex-col gap-4" aria-label="Mobile site links">
+          <a href="work.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Work</a>
+          <a href="pricing.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Pricing</a>
+          <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process</a>
+          <a href="process.html#faq" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">FAQ</a>
+          <a href="order.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald mt-2">Start a project →</a>
+        </div>
+        <div class="space-y-4 hairline-t pt-6">
+          <div class="flex items-center justify-between text-xs font-mono text-muted"><span data-slots-mobile>2 slots open this week</span><span>London <span id="mobile-clock" class="text-ink">11:02</span></span></div>
+          <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">Copy Discord: cloudy.uk</button>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <!-- Mobile Full-Screen Menu -->
-  <div id="mobile-menu" class="fixed inset-0 z-40 bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
-    <nav class="flex flex-col gap-4" aria-label="Mobile Navigation">
-      <a href="index.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Home</a>
-      <a href="work.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Work</a>
-      <a href="pricing.html" aria-current="page" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald">Pricing</a>
-      <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process &amp; FAQ</a>
-      <a href="order.html" class="mobile-nav-link font-serif italic text-4xl text-emerald mt-2">Start a project →</a>
-    </nav>
-
-    <div class="space-y-4 hairline-t pt-6">
-      <div class="flex items-center justify-between text-xs font-mono text-muted">
-        <span class="inline-flex items-center gap-2 text-ink">
-          <span class="w-2 h-2 rounded-full bg-emerald"></span>
-          <span data-slots-mobile>2 slots open this week</span>
-        </span>
-        <span>London <span id="mobile-clock" class="text-ink">11:02</span></span>
-      </div>
-      <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">
-        Copy Discord: cloudy.uk
-      </button>
-    </div>
-  </div>
+  
 
   <main id="top">
     <!-- =========================================================
