@@ -24,11 +24,7 @@
     activeEndHour: 20,
     onlineStatusText: '● Online now · replies fast',
     overnightStatusText: '◐ Overnight in London · replies by 9am UK',
-    currencies: {
-      USD: { symbol: '$', rate: 1, code: 'USD' },
-      GBP: { symbol: '£', rate: 0.8, code: 'GBP' },
-      EUR: { symbol: '€', rate: 0.9, code: 'EUR' }
-    }
+    currencies: { GBP: { symbol: '£', rate: 1, code: 'GBP' } }
   };
 
   function safeSessionGet(key) {
@@ -368,13 +364,13 @@
       name: 'Starter',
       price: 10,
       delivery: '24h delivery',
-      tagline: 'Clean single-page landing or link hub.',
+      tagline: 'One-page landing or link hub. Includes responsive styling, metadata, source ZIP and two feedback rounds; domain and paid integrations are separate.',
       featured: false,
       features: [
         '1 custom hand-coded page',
         'Mobile-first responsive layout',
-        'Discord Open Graph & SEO tags',
-        'Full HTML/CSS/JS source files',
+        'Page metadata and Discord Open Graph tags',
+        'Organised HTML/CSS/JS source ZIP',
         '2 rounds of revisions'
       ]
     },
@@ -389,8 +385,8 @@
         'Up to 3 custom pages or deep sections',
         'Interactive modals, filters & animations',
         'Custom icons & tailored typography',
-        'Free Cloudflare / Vercel deploy help',
-        'Unlimited revisions until happy'
+        'Cloudflare Pages / Vercel deploy guide',
+        '2 focused feedback rounds'
       ]
     },
     {
@@ -403,9 +399,9 @@
       features: [
         'Up to 6 custom hand-coded pages',
         'Product showcase, cart drawer or API UI',
-        '98+ Lighthouse performance tuned',
-        'Priority Discord support & setup',
-        'Unlimited revisions until happy'
+        'Performance-conscious, lightweight build',
+        'Priority handover and deployment notes',
+        '2 focused feedback rounds'
       ]
     }
   ];
@@ -1307,6 +1303,11 @@
       `;
 
       const frame = document.getElementById('live-demo-frame');
+      if (frame) {
+        frame.classList.add('demo-viewport');
+        frame.dataset.concept = `EXAMPLE CONCEPT · ${String(p.category || 'WEBSITE').toUpperCase()}`;
+        frame.dataset.previewUrl = p.id === 'nova' ? 'preview://nova-hub.gg' : p.id === 'palmer' ? 'preview://palmer.store' : `preview://${p.id}.concept`;
+      }
       const demoBody = document.getElementById('live-demo-body');
       galleryEl.querySelectorAll('[data-preview-mode]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1323,7 +1324,7 @@
       const tabContent = {
         overview: PROJECT_PREVIEWS[p.id] || `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`,
         features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs">✓ ${t}</div>`).join('')}</div>`,
-        specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours ? `${p.hours}h` : "Custom"}</div><div class="font-mono text-[10px] opacity-70">${p.hours ? "Turnaround" : "Project type"}</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">$0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
+        specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours ? `${p.hours}h` : "Custom"}</div><div class="font-mono text-[10px] opacity-70">${p.hours ? "Turnaround" : "Project type"}</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">£0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
       };
 
       galleryEl.querySelectorAll('[data-demo-tab]').forEach((tabBtn) => {
@@ -1386,16 +1387,16 @@
     const selectedAddons = new Set();
 
     const params = new URLSearchParams(window.location.search);
-    const urlCurrency = (params.get('currency') || 'USD').toUpperCase();
-    let activeCurrency = STUDIO_CONFIG.currencies[urlCurrency] ? urlCurrency : 'USD';
+    const urlCurrency = (params.get('currency') || 'GBP').toUpperCase();
+    let activeCurrency = STUDIO_CONFIG.currencies[urlCurrency] ? urlCurrency : 'GBP';
 
-    const convertPrice = (usdAmount) => {
-      const cfg = STUDIO_CONFIG.currencies[activeCurrency] || STUDIO_CONFIG.currencies.USD;
-      return Math.round(usdAmount * cfg.rate);
+    const convertPrice = (basePrice) => {
+      const cfg = STUDIO_CONFIG.currencies[activeCurrency] || STUDIO_CONFIG.currencies.GBP;
+      return Math.round(basePrice * cfg.rate);
     };
 
     const getCurrencySymbol = () =>
-      (STUDIO_CONFIG.currencies[activeCurrency] || STUDIO_CONFIG.currencies.USD).symbol;
+      (STUDIO_CONFIG.currencies[activeCurrency] || STUDIO_CONFIG.currencies.GBP).symbol;
 
     const renderPricingColumns = () => {
       const sym = getCurrencySymbol();
@@ -1613,10 +1614,10 @@
     const DRAFT_STORAGE_KEY = 'cloudy_order_draft_v8';
 
     const PACKAGE_QUERY_MAP = {
-      starter: 'Starter ($10)',
-      standard: 'Standard ($25)',
-      pro: 'Pro / Storefront ($35)',
-      storefront: 'Pro / Storefront ($35)',
+      starter: 'Starter (£10)',
+      standard: 'Standard (£25)',
+      pro: 'Pro / Storefront (£35)',
+      storefront: 'Pro / Storefront (£35)',
       discord: 'Discord Server Hub'
     };
 
@@ -1625,7 +1626,7 @@
         key: 'package',
         prompt: 'Hey! What kind of site or package are we building?',
         placeholder: 'Or type custom idea (e.g. Minecraft server hub)...',
-        options: ['Starter ($10)', 'Standard ($25)', 'Pro / Storefront ($35)', 'Discord Server Hub']
+        options: ['Starter (£10)', 'Standard (£25)', 'Pro / Storefront (£35)', 'Discord Server Hub']
       },
       {
         key: 'brand',
@@ -1817,7 +1818,7 @@
             <button id="copy-brief-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
               <span>Copy brief (${STUDIO_CONFIG.discordHandle})</span>
             </button>
-            <a href="${STUDIO_CONFIG.discordUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#5865F2] text-white font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
+            <a href="${STUDIO_CONFIG.discordUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
               <span>Open Discord ↗</span>
             </a>
             <a href="${mailtoHref}" class="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/20 text-ink font-sans font-medium text-sm hover:border-emerald transition-colors">
@@ -2000,12 +2001,69 @@
     }
   }
 
-  /* ---------------------------------------------------------
-     INIT ALL
-  --------------------------------------------------------- */
+  function applyStudioContentPolish() {
+    const dollar = String.fromCharCode(36);
+    const toGBP = (value) => String(value)
+      .replaceAll(dollar + '10', '£10')
+      .replaceAll(dollar + '15', '£15')
+      .replaceAll(dollar + '25', '£25')
+      .replaceAll(dollar + '35', '£35')
+      .replaceAll(dollar + '50', '£50')
+      .replaceAll(dollar + '0/mo', '£0/mo')
+      .replaceAll('Order now', 'Start a project');
+
+    document.querySelectorAll('[data-currency]').forEach((button) => {
+      const isGBP = button.getAttribute('data-currency') === 'GBP';
+      button.hidden = !isGBP;
+      button.setAttribute('aria-pressed', String(isGBP));
+      if (isGBP) button.classList.add('bg-emerald', 'text-bg');
+    });
+    const currencyGroup = document.querySelector('[aria-label="Select display currency"]');
+    if (currencyGroup) {
+      const label = document.createElement('span');
+      label.className = 'currency-fixed font-mono text-xs uppercase tracking-[0.16em] text-muted';
+      label.innerHTML = 'All prices in GBP <strong>£</strong> · one-time';
+      currencyGroup.replaceWith(label);
+    }
+    document.querySelectorAll('select[name="budget"] option').forEach((option) => {
+      option.textContent = option.textContent.split(dollar).join('£');
+    });
+    const orderTrust = document.querySelector('.guided-form-footer p');
+    if (orderTrust) orderTrust.innerHTML = 'Quotes &amp; briefs only—no card details collected here. Complete source files delivered directly. <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms</a>.';
+    const heroActions = document.querySelector('.cloudy-hero .mt-8');
+    if (heroActions && !(heroActions.nextElementSibling && heroActions.nextElementSibling.classList.contains('trust-note'))) {
+      const trust = document.createElement('p');
+      trust.className = 'trust-note';
+      trust.innerHTML = 'Quotes &amp; briefs only—no card details collected here. Complete source files delivered directly. <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms</a>.';
+      heroActions.insertAdjacentElement('afterend', trust);
+    }
+    document.querySelectorAll('.process-step').forEach((step) => {
+      const heading = step.querySelector('h2');
+      const copy = step.querySelector('p');
+      if (heading && /revisions/i.test(heading.textContent) && copy) copy.textContent = 'Two focused feedback rounds are included with Starter. Send one clear list of layout, colour and copy changes per round.';
+      if (heading && /full files|launch help/i.test(heading.textContent) && copy) copy.textContent = 'Receive the complete HTML/CSS/JS source ZIP and a Cloudflare Pages or Vercel deployment guide.';
+    });
+
+    document.querySelectorAll('meta').forEach((element) => {
+      if (element.content) element.content = toGBP(element.content);
+    });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((element) => {
+      element.textContent = toGBP(element.textContent);
+    });
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = walker.nextNode())) textNode.nodeValue = toGBP(textNode.nodeValue);
+    document.querySelectorAll('[title],[placeholder],[aria-label]').forEach((element) => {
+      ['title', 'placeholder', 'aria-label'].forEach((attribute) => {
+        if (element.hasAttribute(attribute)) element.setAttribute(attribute, toGBP(element.getAttribute(attribute)));
+      });
+    });
+  }
+
   const bootStudioApp = () => {
     [
       initStudioConfig,
+      applyStudioContentPolish,
       initLondonClock,
       initNavigation,
       initMagneticButtons,
