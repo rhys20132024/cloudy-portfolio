@@ -75,7 +75,7 @@
   <script src="site.js" defer></script>
 </head>
 <body class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
-  <div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">×</button></div>
+  <div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">Close</button></div>
 
   <!-- Film Grain -->
   <div class="film-grain" aria-hidden="true"></div>
@@ -184,70 +184,24 @@
   <!-- =========================================================
        NAVIGATION
   ========================================================== -->
-  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
-    <nav aria-label="Primary Navigation" class="site-primary-nav max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
-      <a href="index.html" aria-current="page" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0">
-        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
-          <rect width="512" height="512" rx="116" fill="#10E39A"/>
-          <g fill="#0A0A0B">
-            <circle cx="152" cy="290" r="78"/>
-            <circle cx="250" cy="206" r="98"/>
-            <circle cx="352" cy="282" r="86"/>
-            <rect x="152" y="250" width="200" height="118"/>
-          </g>
-          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="204 252 160 286 204 320"/>
-            <line x1="272" y1="234" x2="240" y2="338"/>
-            <polyline points="308 252 352 286 308 320"/>
-          </g>
-        </svg>
-        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
-      </a>
-
-      <div class="site-nav-links hidden md:flex items-center gap-8 text-sm text-muted">
-        <a href="work.html" class="hover:text-ink transition-colors py-1">Work</a>
-        <a href="pricing.html" class="hover:text-ink transition-colors py-1">Pricing</a>
-        <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
-        <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
+  <header id="site-nav" class="site-header">
+  <nav aria-label="Primary navigation" class="site-primary-nav max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <a href="index.html" class="site-brand" aria-label="cloudy.uk home">cloudy.uk<sup>®</sup></a>
+    <div class="site-nav-links hidden md:flex" aria-label="Main links">
+      <a href="work.html">Work</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="process.html#faq">FAQ</a>
+    </div>
+    <div class="site-nav-actions">
+      <a href="order.html" class="site-nav-cta">Start a project</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span id="mobile-menu-label">Menu</span></button>
+    </div>
+    <div id="mobile-menu" class="site-mobile-menu hidden" aria-hidden="true">
+      <div class="site-mobile-links" aria-label="Mobile site links">
+        <a href="work.html" class="mobile-nav-link">Work</a><a href="pricing.html" class="mobile-nav-link">Pricing</a><a href="process.html" class="mobile-nav-link">Process</a><a href="process.html#faq" class="mobile-nav-link">FAQ</a><a href="order.html" class="mobile-nav-link mobile-nav-cta">Start a project</a>
       </div>
-
-      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-        <a href="order.html" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-muted hover:text-ink whitespace-nowrap">
-          <span class="relative flex h-2 w-2 shrink-0">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
-          </span>
-          <span data-slots-desktop>Live — 2 slots open this week</span>
-        </a>
-
-        <a href="order.html" class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
-          <span>Start a project</span>
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <div class="hidden xl:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
-          London <span id="nav-clock" class="text-ink">11:02:00</span>
-        </div>
-
-        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
-          <span id="mobile-menu-label">Menu</span>
-        </button>
-      </div>
-    <div id="mobile-menu" class="site-mobile-menu fixed inset-0 z-[1001] bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
-        <div class="flex flex-col gap-4" aria-label="Mobile site links">
-          <a href="work.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Work</a>
-          <a href="pricing.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Pricing</a>
-          <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process</a>
-          <a href="process.html#faq" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">FAQ</a>
-          <a href="order.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald mt-2">Start a project →</a>
-        </div>
-        <div class="space-y-4 hairline-t pt-6">
-          <div class="flex items-center justify-between text-xs font-mono text-muted"><span data-slots-mobile>2 slots open this week</span><span>London <span id="mobile-clock" class="text-ink">11:02</span></span></div>
-          <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">Copy Discord: cloudy.uk</button>
-        </div>
-      </div>
-    </nav>
-  </header>
+      <div class="site-mobile-meta"><button type="button" data-copy="cloudy.uk">Copy Discord: cloudy.uk</button></div>
+    </div>
+  </nav>
+</header>
 
   
 
@@ -270,7 +224,7 @@
             <div class="mt-8 flex flex-wrap items-center gap-3.5">
               <a href="order.html" class="magnetic-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-bg font-sans font-medium text-sm tracking-tight hover:bg-emerald transition-colors duration-200">
                 <span>Start a project</span>
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true">-></span>
               </a>
               <a href="work.html" class="magnetic-btn inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/20 text-ink font-sans font-medium text-sm tracking-tight hover:border-ink transition-colors duration-200">
                 See the work
@@ -309,7 +263,7 @@
                         Intentional essentials for a calmer everyday.
                       </p>
                       <button type="button" data-aura-add="Collection Set" class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-bg text-[10px] font-medium hover:bg-emerald transition-colors cursor-pointer">
-                        Shop collection →
+                        Shop collection ->
                       </button>
                     </div>
 
@@ -353,7 +307,7 @@
                       </p>
                     </div>
                     <button type="button" data-aura-tab="products" class="text-left font-mono text-[9px] text-emerald hover:underline cursor-pointer pt-3 border-t border-white/10">
-                      ← Back to collection
+                      <- Back to collection
                     </button>
                   </div>
                 </div>
@@ -448,20 +402,20 @@
 
       <div id="velocity-marquee">
         <div class="marquee-track flex items-center shrink-0 gap-8 pr-8 font-sans text-lg sm:text-2xl font-medium tracking-tight text-ink/90">
-          <span>Discord server hubs</span><span class="text-emerald">•</span>
-          <span>Storefronts</span><span class="text-emerald">•</span>
-          <span>Creator pages</span><span class="text-emerald">•</span>
-          <span>SaaS landings</span><span class="text-emerald">•</span>
-          <span>Status dashboards</span><span class="text-emerald">•</span>
-          <span>Portfolios</span><span class="text-emerald">•</span>
+          <span>Discord server hubs</span><span class="text-emerald"> / </span>
+          <span>Storefronts</span><span class="text-emerald"> / </span>
+          <span>Creator pages</span><span class="text-emerald"> / </span>
+          <span>SaaS landings</span><span class="text-emerald"> / </span>
+          <span>Status dashboards</span><span class="text-emerald"> / </span>
+          <span>Portfolios</span><span class="text-emerald"> / </span>
         </div>
         <div class="marquee-track flex items-center shrink-0 gap-8 pr-8 font-sans text-lg sm:text-2xl font-medium tracking-tight text-ink/90" aria-hidden="true">
-          <span>Discord server hubs</span><span class="text-emerald">•</span>
-          <span>Storefronts</span><span class="text-emerald">•</span>
-          <span>Creator pages</span><span class="text-emerald">•</span>
-          <span>SaaS landings</span><span class="text-emerald">•</span>
-          <span>Status dashboards</span><span class="text-emerald">•</span>
-          <span>Portfolios</span><span class="text-emerald">•</span>
+          <span>Discord server hubs</span><span class="text-emerald"> / </span>
+          <span>Storefronts</span><span class="text-emerald"> / </span>
+          <span>Creator pages</span><span class="text-emerald"> / </span>
+          <span>SaaS landings</span><span class="text-emerald"> / </span>
+          <span>Status dashboards</span><span class="text-emerald"> / </span>
+          <span>Portfolios</span><span class="text-emerald"> / </span>
         </div>
       </div>
     </section>
@@ -469,16 +423,16 @@
     <!-- =========================================================
          SELECTED WORK PREVIEW
     ========================================================== -->
-    <section aria-labelledby="work-preview-heading" class="py-20 md:py-24">
+    <section aria-labelledby="work-preview-heading" class="cloudy-showcase-section py-16 md:py-20">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-2">Recent launches</div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-2">Made to feel like yours</div>
             <h2 id="work-preview-heading" class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ink">Selected work</h2>
           </div>
           <a href="work.html" class="inline-flex items-center gap-2 font-sans font-medium text-sm text-emerald hover:opacity-85 transition-opacity">
             <span>View all work &amp; before/after</span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">-></span>
           </a>
         </div>
 
@@ -509,10 +463,10 @@
                 <!-- Realistic Website Body -->
                 <div class="relative z-10 px-5 py-3 grid grid-cols-12 gap-3 items-center my-auto">
                   <div class="col-span-7">
-                    <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 font-mono text-[9px] text-indigo-300 mb-2">● 20,418 ONLINE</span>
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 font-mono text-[9px] text-indigo-300 mb-2"> 20,418 ONLINE</span>
                     <h3 class="font-sans font-bold text-xl sm:text-2xl leading-[1.08] tracking-tight">A gaming hub that feels like home</h3>
                     <div class="mt-2.5 flex items-center gap-2 text-[9px] font-mono">
-                      <span class="px-2.5 py-1 rounded bg-indigo-500 text-white font-semibold">Verify Now →</span>
+                      <span class="px-2.5 py-1 rounded bg-indigo-500 text-white font-semibold">Verify Now -></span>
                       <span class="text-white/60">discord.gg/nova</span>
                     </div>
                   </div>
@@ -520,13 +474,13 @@
                     <div class="text-[8px] uppercase tracking-wider text-white/40">Live Channels</div>
                     <div class="flex justify-between text-indigo-300"><span># general</span><span>142</span></div>
                     <div class="flex justify-between text-white/80"><span>VOICE / Scrims 01</span><span>18/20</span></div>
-                    <div class="flex justify-between text-white/65"><span>◆ Weekly Cup</span><span>LIVE</span></div>
+                    <div class="flex justify-between text-white/65"><span> Weekly Cup</span><span>LIVE</span></div>
                   </div>
                 </div>
 
                 <div class="relative z-10 px-5 py-2 flex justify-between text-[9px] font-mono text-white/60 border-t border-white/10 bg-black/30">
                   <span>Weekly Tournaments · 24/7 Voice</span>
-                  <span class="text-indigo-300">Case Study →</span>
+                  <span class="text-indigo-300">Case Study -></span>
                 </div>
               </div>
             </div>
@@ -557,7 +511,7 @@
                     <span class="font-mono text-[9px] uppercase tracking-wider text-black/50">AW26 Capsule</span>
                     <h3 class="font-sans font-bold text-xl sm:text-2xl leading-[1.02] tracking-tight mt-0.5">Good Clothes Further™</h3>
                     <p class="text-[10px] text-black/60 mt-1">Heavyweight organic streetwear.</p>
-                    <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-[#E05A47] text-white text-[9px] font-semibold">Shop Drop →</span>
+                    <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-[#E05A47] text-white text-[9px] font-semibold">Shop Drop -></span>
                   </div>
                   <div class="col-span-6 grid grid-cols-2 gap-2">
                     <div class="rounded-lg bg-white/85 border border-black/10 p-1.5 shadow-sm">
@@ -580,7 +534,7 @@
 
                 <div class="px-5 py-2 flex justify-between text-[9px] font-mono uppercase tracking-wider text-black/55 border-t border-black/10 bg-black/[0.03]">
                   <span>AW26 Collection · Worldwide</span>
-                  <span class="text-[#171717] font-semibold">Case Study →</span>
+                  <span class="text-[#171717] font-semibold">Case Study -></span>
                 </div>
               </div>
             </div>
@@ -604,7 +558,7 @@
             <h2 id="services-heading" class="font-sans font-bold text-3xl sm:text-4xl tracking-tight text-ink">What you get</h2>
           </div>
           <a href="pricing.html" class="font-mono text-xs text-muted hover:text-emerald transition-colors">
-            See packages from £10 →
+            See packages from £10 ->
           </a>
         </div>
 
@@ -651,40 +605,15 @@
     <!-- =========================================================
          CALL TO ACTION & FOOTER
     ========================================================== -->
-        <!-- Public portfolio previews -->
-    <section class="cloudy-showcase-section hairline-t py-20 md:py-28">
-      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div><div class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald mb-3">A closer look</div><h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em]">Made to feel <span class="font-serif italic font-normal">like yours.</span></h2></div>
-          <a href="work.html" class="inline-flex items-center gap-2 text-sm text-emerald hover:text-ink transition-colors">Explore selected work <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="cloudy-preview-grid">
-          <a class="cloudy-preview-card" href="work.html" aria-label="Explore community website examples">
-            <div class="cloudy-preview-window demo-viewport" data-concept="EXAMPLE CONCEPT · COMMUNITY"><div class="cloudy-window-bar"><i></i><i></i><i></i><span>preview://nova-hub.gg</span></div><div class="cloudy-window-body cloudy-community"><div class="cloudy-preview-nav"><b>northstar<span>.</span></b><small>ABOUT　 FEATURES　 JOIN</small></div><div class="cloudy-preview-copy"><small>BUILT FOR YOUR COMMUNITY</small><strong>Bring everyone<br>together.</strong><span>One home for your members, updates and events.</span><em>Explore community →</em></div><div class="cloudy-preview-orb"></div></div></div>
-            <div class="cloudy-preview-caption"><span><b>Community websites</b><small>Clear spaces for members and information</small></span><span>01 ↗</span></div>
-          </a>
-          <a class="cloudy-preview-card" href="work.html" aria-label="Explore creator website examples">
-            <div class="cloudy-preview-window demo-viewport" data-concept="EXAMPLE CONCEPT · CREATOR"><div class="cloudy-window-bar"><i></i><i></i><i></i><span>preview://creator.page</span></div><div class="cloudy-window-body cloudy-creator"><div class="cloudy-preview-nav"><b>STUDIO / 01</b><small>WORK　 ABOUT　 CONTACT</small></div><div class="cloudy-creator-center"><small>INDEPENDENT CREATOR</small><strong>Make your<br><em>mark.</em></strong><span>Everything you create, in one place.</span><em class="cloudy-preview-pill">VIEW PROJECTS ↗</em></div></div></div>
-            <div class="cloudy-preview-caption"><span><b>Creator pages</b><small>Personal brands with a distinct identity</small></span><span>02 ↗</span></div>
-          </a>
-          <a class="cloudy-preview-card" href="work.html" aria-label="Explore dashboard website examples">
-            <div class="cloudy-preview-window demo-viewport" data-concept="EXAMPLE CONCEPT · DASHBOARD"><div class="cloudy-window-bar"><i></i><i></i><i></i><span>preview://workspace.app</span></div><div class="cloudy-window-body cloudy-workspace"><div class="cloudy-workspace-side"><b>◈ workspace</b><small>OVERVIEW<br><br>PROJECTS<br><br>ANALYTICS<br><br>SETTINGS</small></div><div class="cloudy-workspace-main"><small>OVERVIEW / THIS MONTH</small><strong>Your work,<br>in focus.</strong><div class="cloudy-workspace-stats"><i></i><i></i><i></i></div><div class="cloudy-workspace-chart"></div></div></div></div>
-            <div class="cloudy-preview-caption"><span><b>Dashboards & tools</b><small>Useful interfaces for everyday workflows</small></span><span>03 ↗</span></div>
-          </a>
-        </div>
-        <p class="cloudy-preview-note">Illustrative design previews. Browse the Work page for the current portfolio.</p>
-      </div>
-    </section>
-
     <!-- Simple project timeline -->
     <section class="cloudy-home-process py-20 md:py-28">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <div class="lg:col-span-4"><div class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald mb-3">Straightforward from start to finish</div><h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em]">A simple way<br>to get <em class="font-serif font-normal">started.</em></h2><p class="mt-4 text-sm text-muted leading-relaxed max-w-sm">A clear process, regular previews and a finished website you can keep.</p><a href="process.html" class="inline-flex mt-6 text-sm text-emerald hover:text-ink transition-colors">See the full process ↗</a></div>
+          <div class="lg:col-span-4"><div class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald mb-3">Straightforward from start to finish</div><h2 class="font-sans font-bold text-3xl sm:text-5xl tracking-[-0.03em]">A simple way<br>to get <em class="font-serif font-normal">started.</em></h2><p class="mt-4 text-sm text-muted leading-relaxed max-w-sm">A clear process, regular previews and a finished website you can keep.</p><a href="process.html" class="inline-flex mt-6 text-sm text-emerald hover:text-ink transition-colors">See the full process -></a></div>
           <div class="lg:col-span-8 cloudy-home-steps">
-            <article><span>01</span><div><h3>Share your idea</h3><p>Tell me what you need, what it should include and any examples you like.</p></div><b>→</b></article>
-            <article><span>02</span><div><h3>Review your preview</h3><p>See the first version, then send over any changes you'd like.</p></div><b>→</b></article>
-            <article><span>03</span><div><h3>Launch your website</h3><p>Receive the finished files and help getting everything online.</p></div><b>↗</b></article>
+            <article><span>01</span><div><h3>Share your idea</h3><p>Tell me what you need, what it should include and any examples you like.</p></div><b>-></b></article>
+            <article><span>02</span><div><h3>Review your preview</h3><p>See the first version, then send over any changes you'd like.</p></div><b>-></b></article>
+            <article><span>03</span><div><h3>Launch your website</h3><p>Receive the finished files and help getting everything online.</p></div><b>-></b></article>
           </div>
         </div>
       </div>
@@ -700,7 +629,7 @@
           <div>
             <a href="order.html" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
               <span>Start a project</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">-></span>
             </a>
           </div>
         </div>
@@ -742,7 +671,7 @@
           <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
             <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
             <span>© 2026 cloudy.uk</span>
-            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top ↑</a>
+            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top </a>
           </div>
         </div>
 

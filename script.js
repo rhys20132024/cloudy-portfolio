@@ -22,8 +22,8 @@
     email: 'cloudybuck22@gmail.com',
     activeStartHour: 11,
     activeEndHour: 20,
-    onlineStatusText: '● Online now · replies fast',
-    overnightStatusText: '◐ Overnight in London · replies by 9am UK',
+    onlineStatusText: ' Online now · replies fast',
+    overnightStatusText: ' Overnight in London · replies by 9am UK',
     currencies: { GBP: { symbol: '£', rate: 1, code: 'GBP' } }
   };
 
@@ -843,7 +843,7 @@
         <div class="my-auto space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[8px] uppercase tracking-[.18em] text-sky-200">DONUTSMP COMMUNITY</span>
-            <span class="rounded-full bg-sky-300/15 border border-sky-200/20 px-2 py-1 text-[8px] text-sky-100">JOIN THE CREW ↗</span>
+            <span class="rounded-full bg-sky-300/15 border border-sky-200/20 px-2 py-1 text-[8px] text-sky-100">JOIN THE CREW -></span>
           </div>
           <h2 class="font-sans font-bold text-xl sm:text-2xl leading-[1.05] tracking-tight">A place to play<br><span class="text-sky-200">together.</span></h2>
           <p class="text-[9px] text-white/65 max-w-[230px] leading-relaxed">Build, trade and meet other DonutSMP players.</p>
@@ -852,14 +852,14 @@
       'nova': `
         <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
           <div class="col-span-7">
-            <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 font-mono text-[9px] text-indigo-300 mb-1.5">● 20,418 ONLINE</span>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 font-mono text-[9px] text-indigo-300 mb-1.5"> 20,418 ONLINE</span>
             <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.1] tracking-tight">A gaming hub that feels like home</h2>
-            <span class="mt-2 inline-block px-2.5 py-1 rounded bg-indigo-500 text-white text-[9px] font-semibold">Join Discord →</span>
+            <span class="mt-2 inline-block px-2.5 py-1 rounded bg-indigo-500 text-white text-[9px] font-semibold">Join Discord -></span>
           </div>
           <div class="col-span-5 rounded-lg bg-black/55 border border-white/10 p-2.5 space-y-1.5 font-mono text-[8px]">
             <div class="flex justify-between text-indigo-300"><span># general</span><span>142</span></div>
             <div class="flex justify-between text-white/80"><span>VOICE / Scrims</span><span>18/20</span></div>
-            <div class="flex justify-between text-white/60"><span>◆ Cup</span><span>LIVE</span></div>
+            <div class="flex justify-between text-white/60"><span> Cup</span><span>LIVE</span></div>
           </div>
         </div>`,
       'palmer': `
@@ -867,7 +867,7 @@
           <div class="col-span-6">
             <span class="font-mono text-[8px] uppercase tracking-wider text-black/50">AW26 Capsule</span>
             <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.05] tracking-tight mt-0.5">Good Clothes Further™</h2>
-            <span class="mt-2 inline-block px-2.5 py-1 rounded-full bg-[#E05A47] text-white text-[9px] font-semibold">Shop Drop →</span>
+            <span class="mt-2 inline-block px-2.5 py-1 rounded-full bg-[#E05A47] text-white text-[9px] font-semibold">Shop Drop -></span>
           </div>
           <div class="col-span-6 grid grid-cols-2 gap-1.5">
             <div class="rounded-lg bg-white/85 border border-black/10 p-1.5">
@@ -906,7 +906,7 @@
           </div>
           <div class="col-span-6 rounded-lg bg-black/60 border border-white/10 p-2 flex flex-col justify-between h-20">
             <div class="flex justify-between font-mono text-[7px] text-white/60"><span>LATEST FILM</span><span>4K</span></div>
-            <div class="mx-auto w-6 h-6 rounded-full bg-amber-400 text-bg flex items-center justify-center text-[9px] font-bold">▶</div>
+            <div class="mx-auto w-6 h-6 rounded-full bg-amber-400 text-bg flex items-center justify-center text-[9px] font-bold">Play</div>
             <div class="font-sans text-[8px] font-medium truncate">Tokyo Night Color Grade</div>
           </div>
         </div>`,
@@ -942,11 +942,11 @@
           <div class="grid grid-cols-2 gap-1.5 font-mono text-[8px]">
             <div class="rounded bg-black/45 border border-white/10 p-2">
               <div class="text-emerald font-semibold">ui-primitives</div>
-              <div class="text-white/60 mt-0.5">◆ 1.4k · Zero deps</div>
+              <div class="text-white/60 mt-0.5"> 1.4k · Zero deps</div>
             </div>
             <div class="rounded bg-black/45 border border-white/10 p-2">
               <div class="text-ink font-semibold">motion-spring</div>
-              <div class="text-white/60 mt-0.5">◆ 890 · 1.8KB</div>
+              <div class="text-white/60 mt-0.5"> 890 · 1.8KB</div>
             </div>
           </div>
         </div>`,
@@ -969,8 +969,8 @@
             <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[8px]">8/8 CLEARED</span>
           </div>
           <div class="flex flex-wrap gap-1.5 font-mono text-[8px]">
-            <span class="px-2 py-1 rounded bg-black/55 border border-amber-400/30 text-amber-300">● Fire Mage (High)</span>
-            <span class="px-2 py-1 rounded bg-black/55 border border-white/15 text-white/80">● Disc Priest (Open)</span>
+            <span class="px-2 py-1 rounded bg-black/55 border border-amber-400/30 text-amber-300"> Fire Mage (High)</span>
+            <span class="px-2 py-1 rounded bg-black/55 border border-white/15 text-white/80"> Disc Priest (Open)</span>
           </div>
         </div>`,
       'kinto-roast': `
@@ -1057,7 +1057,7 @@
                     <span class="px-1.5 py-0.5 rounded ${pillBg}">${p.badge}</span>
                   </div>
                   <div class="relative z-10 px-4 py-2 flex-1 flex flex-col justify-center">${customBody}</div>
-                  <div class="relative z-10 px-4 py-2 flex justify-between text-[9px] font-mono border-t ${borderSub} ${isLight ? 'bg-black/[0.03]' : 'bg-black/30'}"><span>${p.sub}</span><span class="font-semibold">Live Preview →</span></div>
+                  <div class="relative z-10 px-4 py-2 flex justify-between text-[9px] font-mono border-t ${borderSub} ${isLight ? 'bg-black/[0.03]' : 'bg-black/30'}"><span>${p.sub}</span><span class="font-semibold">Live Preview -></span></div>
                 </div>
               `}
             </div>
@@ -1065,7 +1065,7 @@
               <span class="font-medium text-ink group-hover:text-emerald transition-colors">${p.title}</span>
               <span class="text-muted">${p.category} / ${p.hours ? `Built in ${p.hours}h` : 'Community website'}</span>
             </div>
-            <a class="project-detail-link" href="projects/${p.id}.html" aria-label="View ${p.title} project details">View project details ↗</a>
+            <a class="project-detail-link" href="projects/${p.id}.html" aria-label="View ${p.title} project details">View project details -></a>
           </article>
         `;
       }).join('');
@@ -1323,7 +1323,7 @@
       const tabCardBg = isLight ? 'bg-white/75 backdrop-blur-md' : 'bg-black/45 backdrop-blur-md';
       const tabContent = {
         overview: PROJECT_PREVIEWS[p.id] || `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`,
-        features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs">◆ ${t}</div>`).join('')}</div>`,
+        features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs"> ${t}</div>`).join('')}</div>`,
         specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours ? `${p.hours}h` : "Custom"}</div><div class="font-mono text-[10px] opacity-70">${p.hours ? "Turnaround" : "Project type"}</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">£0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
       };
 
@@ -1421,7 +1421,7 @@
               <ul class="mt-7 space-y-3 text-sm text-ink/90 hairline-t pt-6">
                 ${tier.features.map((f) => `
                   <li class="flex items-start gap-2.5">
-                    <span class="text-emerald font-mono text-xs mt-0.5">◆</span>
+                    <span class="text-emerald font-mono text-xs mt-0.5"></span>
                     <span>${f}</span>
                   </li>
                 `).join('')}
@@ -1430,7 +1430,7 @@
 
             <div class="mt-8 pt-4">
               <button type="button" data-select-tier="${tier.id}" class="w-full py-3.5 rounded-full font-sans font-medium text-sm transition-colors ${tier.featured ? 'bg-emerald text-bg hover:opacity-90' : 'border border-white/20 text-ink hover:border-emerald hover:text-emerald'}">
-                Select ${tier.name} →
+                Select ${tier.name} ->
               </button>
             </div>
           </div>
@@ -1478,7 +1478,7 @@
           const addonCost = convertPrice(a.price);
           return `
             <button type="button" data-quote-addon="${a.id}" class="px-3.5 py-2 rounded-full text-xs font-mono transition-all ${active ? 'bg-emerald/20 border border-emerald text-emerald' : 'bg-white/[0.03] border border-white/10 text-muted hover:text-ink'}">
-              ${active ? '◆ ' : '+ '}${a.name} (+${sym}${addonCost})
+              ${active ? ' ' : '+ '}${a.name} (+${sym}${addonCost})
             </button>
           `;
         }).join('');
@@ -1762,7 +1762,7 @@
 
       const backBtnHtml = stepIndex > 0
         ? `<button id="chat-back-btn" type="button" class="px-3.5 py-2.5 rounded-full border border-white/15 text-xs font-mono text-muted hover:text-ink hover:border-white/30 transition-colors shrink-0">
-            ← Back
+            <- Back
           </button>`
         : '';
 
@@ -1772,7 +1772,7 @@
           ${backBtnHtml}
           <input id="chat-text-input" type="text" required value="${escapeHtml(prefillValue)}" placeholder="${escapeHtml(q.placeholder)}" class="flex-1 bg-bg border border-white/15 focus:border-emerald rounded-full px-4 py-2.5 text-sm text-ink placeholder:text-muted outline-none transition-colors" />
           <button type="submit" class="px-5 py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity shrink-0">
-            Send →
+            Send ->
           </button>
         </form>
       `;
@@ -1800,11 +1800,11 @@
     const renderSummary = () => {
       const briefText = [
         `NEW PROJECT BRIEF — cloudy.uk`,
-        `• Package / Type: ${answers.package || 'Custom'}`,
-        `• Brand / Project: ${answers.brand || 'N/A'}`,
-        `• Aesthetic / Refs: ${answers.vibe || 'N/A'}`,
-        `• Sections / Features: ${answers.features || 'N/A'}`,
-        `• Client Contact: ${answers.contact || 'N/A'}`
+        ` /  Package / Type: ${answers.package || 'Custom'}`,
+        ` /  Brand / Project: ${answers.brand || 'N/A'}`,
+        ` /  Aesthetic / Refs: ${answers.vibe || 'N/A'}`,
+        ` /  Sections / Features: ${answers.features || 'N/A'}`,
+        ` /  Client Contact: ${answers.contact || 'N/A'}`
       ].join('\\n');
 
       const mailtoHref = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(
@@ -1819,13 +1819,13 @@
               <span>Copy brief (${STUDIO_CONFIG.discordHandle})</span>
             </button>
             <a href="${STUDIO_CONFIG.discordUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
-              <span>Open Discord ↗</span>
+              <span>Open Discord -></span>
             </a>
             <a href="${mailtoHref}" class="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/20 text-ink font-sans font-medium text-sm hover:border-emerald transition-colors">
-              <span>Email ↗</span>
+              <span>Email -></span>
             </a>
             <button id="summary-back-btn" type="button" class="px-4 py-3 rounded-full border border-white/15 font-mono text-xs text-muted hover:text-ink transition-colors">
-              ← Edit
+              <- Edit
             </button>
           </div>
         </div>

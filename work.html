@@ -57,7 +57,7 @@
   <script src="site.js" defer></script>
 </head>
 <body class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
-  <div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">×</button></div>
+  <div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">Close</button></div>
 
   <div class="film-grain" aria-hidden="true"></div>
 
@@ -71,71 +71,24 @@
   <!-- =========================================================
        NAVIGATION
   ========================================================== -->
-  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
-    <nav aria-label="Primary Navigation" class="site-primary-nav max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
-      <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0">
-        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
-          <rect width="512" height="512" rx="116" fill="#10E39A"/>
-          <g fill="#0A0A0B">
-            <circle cx="152" cy="290" r="78"/>
-            <circle cx="250" cy="206" r="98"/>
-            <circle cx="352" cy="282" r="86"/>
-            <rect x="152" y="250" width="200" height="118"/>
-          </g>
-          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="204 252 160 286 204 320"/>
-            <line x1="272" y1="234" x2="240" y2="338"/>
-            <polyline points="308 252 352 286 308 320"/>
-          </g>
-        </svg>
-        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
-      </a>
-
-      <div class="site-nav-links hidden md:flex items-center gap-8 text-sm text-muted">
-        <a href="work.html" aria-current="page" class="text-emerald font-medium py-1">Work</a>
-        <a href="pricing.html" class="hover:text-ink transition-colors py-1">Pricing</a>
-        <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
-        <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
+  <header id="site-nav" class="site-header">
+  <nav aria-label="Primary navigation" class="site-primary-nav max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <a href="index.html" class="site-brand" aria-label="cloudy.uk home">cloudy.uk<sup>®</sup></a>
+    <div class="site-nav-links hidden md:flex" aria-label="Main links">
+      <a href="work.html">Work</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="process.html#faq">FAQ</a>
+    </div>
+    <div class="site-nav-actions">
+      <a href="order.html" class="site-nav-cta">Start a project</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span id="mobile-menu-label">Menu</span></button>
+    </div>
+    <div id="mobile-menu" class="site-mobile-menu hidden" aria-hidden="true">
+      <div class="site-mobile-links" aria-label="Mobile site links">
+        <a href="work.html" class="mobile-nav-link">Work</a><a href="pricing.html" class="mobile-nav-link">Pricing</a><a href="process.html" class="mobile-nav-link">Process</a><a href="process.html#faq" class="mobile-nav-link">FAQ</a><a href="order.html" class="mobile-nav-link mobile-nav-cta">Start a project</a>
       </div>
-
-      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-        <a href="order.html" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-muted hover:text-ink whitespace-nowrap">
-          <span class="relative flex h-2 w-2 shrink-0">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
-          </span>
-          <span data-slots-desktop>Live — 2 slots open this week</span>
-        </a>
-
-        <a href="order.html" class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
-          <span>Start a project</span>
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <div class="hidden xl:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
-          London <span id="nav-clock" class="text-ink">11:02:00</span>
-        </div>
-
-        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
-          <span id="mobile-menu-label">Menu</span>
-        </button>
-      </div>
-      
-    <div id="mobile-menu" class="site-mobile-menu fixed inset-0 z-[1001] bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
-        <div class="flex flex-col gap-4" aria-label="Mobile site links">
-          <a href="work.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Work</a>
-          <a href="pricing.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Pricing</a>
-          <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process</a>
-          <a href="process.html#faq" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">FAQ</a>
-          <a href="order.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald mt-2">Start a project →</a>
-        </div>
-        <div class="space-y-4 hairline-t pt-6">
-          <div class="flex items-center justify-between text-xs font-mono text-muted"><span data-slots-mobile>2 slots open this week</span><span>London <span id="mobile-clock" class="text-ink">11:02</span></span></div>
-          <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">Copy Discord: cloudy.uk</button>
-        </div>
-      </div>
-    </nav>
-  </header>
+      <div class="site-mobile-meta"><button type="button" data-copy="cloudy.uk">Copy Discord: cloudy.uk</button></div>
+    </div>
+  </nav>
+</header>
 
   
 
@@ -173,7 +126,7 @@
           <button id="sort-toggle" type="button" class="font-mono text-xs text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5">
             <span>Sorted by</span>
             <span id="sort-label" class="text-ink">Latest</span>
-            <span aria-hidden="true">⌄</span>
+            <span aria-hidden="true">Sort</span>
           </button>
         </div>
 
@@ -200,7 +153,7 @@
                     <div class="flex items-center gap-3 text-muted">
                       <span>Work</span>
                       <span>Services</span>
-                      <span class="text-emerald">●</span>
+                      <span class="text-emerald"></span>
                     </div>
                   </div>
                   <div class="my-auto">
@@ -212,7 +165,7 @@
                       We design and build digital products for ambitious brands.
                     </p>
                     <span class="mt-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald text-bg text-[9px] font-semibold">
-                      Start a project →
+                      Start a project ->
                     </span>
                   </div>
                   <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[9px] font-mono text-muted">
@@ -253,7 +206,7 @@
                 <!-- Draggable Divider -->
                 <div id="ba-divider" class="absolute top-0 bottom-0 w-px bg-white/80 pointer-events-none" style="left: 50%;">
                   <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-bg/95 border border-white/30 shadow-lg flex items-center justify-center text-ink font-mono text-[10px]">
-                    ‹›
+                    PrevNext
                   </div>
                 </div>
               </div>
@@ -261,7 +214,7 @@
               <div class="flex items-center justify-between mt-3 text-xs">
                 <span class="text-muted">Same vision. A brighter tomorrow.</span>
                 <button type="button" onclick="openCaseStudy('palmer')" class="text-ink hover:text-emerald transition-colors font-medium">
-                  See full case →
+                  See full case ->
                 </button>
               </div>
             </div>
@@ -289,7 +242,7 @@
           <div>
             <a href="order.html" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
               <span>Start a project</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">-></span>
             </a>
           </div>
         </div>
@@ -331,7 +284,7 @@
           <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
             <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
             <span>© 2026 cloudy.uk</span>
-            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top ↑</a>
+            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top </a>
           </div>
         </div>
 
@@ -358,15 +311,15 @@
             <span id="case-modal-category" class="text-emerald uppercase">Category</span>
             <span>/</span>
             <span id="case-modal-time">Built in 31h</span>
-            <span class="hidden sm:inline">•</span>
+            <span class="hidden sm:inline"> / </span>
             <span id="case-modal-counter" class="hidden sm:inline text-ink/70">1 / 12</span>
           </div>
           <div class="flex items-center gap-2">
             <button id="case-modal-prev" type="button" aria-label="Previous case study" class="px-3 py-1.5 rounded-full border border-white/15 font-mono text-xs text-muted hover:text-ink hover:border-emerald transition-colors">
-              ← Prev
+              <- Prev
             </button>
             <button id="case-modal-next" type="button" aria-label="Next case study" class="px-3 py-1.5 rounded-full border border-white/15 font-mono text-xs text-muted hover:text-ink hover:border-emerald transition-colors">
-              Next →
+              Next ->
             </button>
             <button id="case-modal-close" type="button" class="px-3.5 py-1.5 rounded-full border border-white/15 font-mono text-xs text-ink hover:border-emerald transition-colors">
               Close [ESC]
@@ -397,7 +350,7 @@
           <span class="text-xs text-muted">Want a similar build tailored to your brand?</span>
           <button id="case-modal-order-btn" type="button" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-emerald text-bg font-sans font-semibold text-sm hover:opacity-90 transition-opacity">
             <span>Order something like this</span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">-></span>
           </button>
         </div>
       </div>

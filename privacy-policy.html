@@ -40,72 +40,25 @@
 </style>
 </head>
 <body id="top" class="bg-bg text-ink antialiased selection:bg-emerald selection:text-bg">
-<div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">×</button></div>
-<header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
-    <nav aria-label="Primary Navigation" class="site-primary-nav max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-3">
-      <a href="index.html" class="inline-flex items-center gap-2.5 font-sans font-semibold text-base md:text-lg tracking-[-0.02em] text-ink hover:opacity-85 transition-opacity group shrink-0">
-        <svg class="w-7 h-7 md:w-8 md:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 512 512" role="img" aria-label="cloudy.uk logo">
-          <rect width="512" height="512" rx="116" fill="#10E39A"/>
-          <g fill="#0A0A0B">
-            <circle cx="152" cy="290" r="78"/>
-            <circle cx="250" cy="206" r="98"/>
-            <circle cx="352" cy="282" r="86"/>
-            <rect x="152" y="250" width="200" height="118"/>
-          </g>
-          <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="204 252 160 286 204 320"/>
-            <line x1="272" y1="234" x2="240" y2="338"/>
-            <polyline points="308 252 352 286 308 320"/>
-          </g>
-        </svg>
-        <span>cloudy.uk<sup class="text-[10px] ml-0.5 font-normal">®</sup></span>
-      </a>
-
-      <div class="site-nav-links hidden md:flex items-center gap-8 text-sm text-muted">
-        <a href="work.html" class="hover:text-ink transition-colors py-1">Work</a>
-        <a href="pricing.html" class="hover:text-ink transition-colors py-1">Pricing</a>
-        <a href="process.html" class="hover:text-ink transition-colors py-1">Process</a>
-        <a href="process.html#faq" class="hover:text-ink transition-colors py-1">FAQ</a>
+<div id="site-announcement" class="site-announcement" hidden role="status"><span id="site-announcement-text"></span><button id="site-announcement-close" type="button" aria-label="Dismiss announcement">Close</button></div>
+<header id="site-nav" class="site-header">
+  <nav aria-label="Primary navigation" class="site-primary-nav max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <a href="index.html" class="site-brand" aria-label="cloudy.uk home">cloudy.uk<sup>®</sup></a>
+    <div class="site-nav-links hidden md:flex" aria-label="Main links">
+      <a href="work.html">Work</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="process.html#faq">FAQ</a>
+    </div>
+    <div class="site-nav-actions">
+      <a href="order.html" class="site-nav-cta">Start a project</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span id="mobile-menu-label">Menu</span></button>
+    </div>
+    <div id="mobile-menu" class="site-mobile-menu hidden" aria-hidden="true">
+      <div class="site-mobile-links" aria-label="Mobile site links">
+        <a href="work.html" class="mobile-nav-link">Work</a><a href="pricing.html" class="mobile-nav-link">Pricing</a><a href="process.html" class="mobile-nav-link">Process</a><a href="process.html#faq" class="mobile-nav-link">FAQ</a><a href="order.html" class="mobile-nav-link mobile-nav-cta">Start a project</a>
       </div>
-
-      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-        <a href="order.html" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-emerald/40 transition-colors text-xs text-muted hover:text-ink whitespace-nowrap">
-          <span class="relative flex h-2 w-2 shrink-0">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
-          </span>
-          <span data-slots-desktop>Live — 2 slots open this week</span>
-        </a>
-
-        <a href="order.html" class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald text-bg font-sans font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-lg whitespace-nowrap">
-          <span>Start a project</span>
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <div class="hidden xl:block font-mono text-xs text-muted tabular-nums tracking-tight whitespace-nowrap" aria-label="Current London Time">
-          London <span id="nav-clock" class="text-ink">11:02:00</span>
-        </div>
-
-        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/15 text-xs font-mono uppercase tracking-wider text-ink shrink-0">
-          <span id="mobile-menu-label">Menu</span>
-        </button>
-      </div>
-      
-    <div id="mobile-menu" class="site-mobile-menu fixed inset-0 z-[1001] bg-bg/98 backdrop-blur-xl hidden flex-col justify-between p-6 pt-24 pb-8 md:hidden" aria-hidden="true">
-        <div class="flex flex-col gap-4" aria-label="Mobile site links">
-          <a href="work.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Work</a>
-          <a href="pricing.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Pricing</a>
-          <a href="process.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">Process</a>
-          <a href="process.html#faq" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-ink hover:text-emerald transition-colors">FAQ</a>
-          <a href="order.html" class="mobile-nav-link font-sans font-semibold text-4xl tracking-tight text-emerald mt-2">Start a project →</a>
-        </div>
-        <div class="space-y-4 hairline-t pt-6">
-          <div class="flex items-center justify-between text-xs font-mono text-muted"><span data-slots-mobile>2 slots open this week</span><span>London <span id="mobile-clock" class="text-ink">11:02</span></span></div>
-          <button type="button" data-copy="cloudy.uk" class="w-full py-3 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-ink hover:border-emerald transition-colors">Copy Discord: cloudy.uk</button>
-        </div>
-      </div>
-    </nav>
-  </header>
+      <div class="site-mobile-meta"><button type="button" data-copy="cloudy.uk">Copy Discord: cloudy.uk</button></div>
+    </div>
+  </nav>
+</header>
 
 
 <main class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 md:pt-36 pb-20">
@@ -115,7 +68,7 @@
 <aside class="legal-toc" aria-label="On this page"><p class="legal-toc-title">On this page</p><div class="legal-toc-links"><a href="#section-1" class="legal-toc-link"><span>01</span>Information collected</a><a href="#section-2" class="legal-toc-link"><span>02</span>How information is used</a><a href="#section-3" class="legal-toc-link"><span>03</span>Storage and access</a><a href="#section-4" class="legal-toc-link"><span>04</span>Retention and requests</a><a href="#section-5" class="legal-toc-link"><span>05</span>Cookies and local storage</a><a href="#section-6" class="legal-toc-link"><span>06</span>Updates</a></div></aside>
 <div class="legal-content"><section id="section-1" class="legal-section scroll-mt-28"><div class="legal-section-number">01</div><div class="legal-section-copy"><h2>Information collected</h2><p>When you submit a project enquiry, information you choose to provide may include your name or username, contact details, project type, budget range, preferred deadline, reference link and project brief. Technical request information may also be processed to protect the enquiry form against abuse.</p></div></section><section id="section-2" class="legal-section scroll-mt-28"><div class="legal-section-number">02</div><div class="legal-section-copy"><h2>How information is used</h2><p>Enquiry information is used to review your request, contact you about the project, prepare estimates and manage work you choose to commission. It is not sold to advertisers.</p></div></section><section id="section-3" class="legal-section scroll-mt-28"><div class="legal-section-number">03</div><div class="legal-section-copy"><h2>Storage and access</h2><p>Project enquiries are stored in a private project-management database so they can be reviewed and managed. Access is restricted to the site operator. Do not submit passwords, payment-card details or other highly sensitive information through the enquiry form.</p></div></section><section id="section-4" class="legal-section scroll-mt-28"><div class="legal-section-number">04</div><div class="legal-section-copy"><h2>Retention and requests</h2><p>Information may be kept for as long as it is needed to respond to an enquiry, manage a project, maintain business records or resolve disputes. To ask about or request deletion of enquiry information, contact <a href="mailto:cloudybuck22@gmail.com">cloudybuck22@gmail.com</a>.</p></div></section><section id="section-5" class="legal-section scroll-mt-28"><div class="legal-section-number">05</div><div class="legal-section-copy"><h2>Cookies and local storage</h2><p>The website may use session storage to remember whether an announcement has been dismissed and local storage to preserve an unfinished project brief in the browser. These features support website functionality.</p></div></section><section id="section-6" class="legal-section scroll-mt-28"><div class="legal-section-number">06</div><div class="legal-section-copy"><h2>Updates</h2><p>This policy may be updated when the website or its data practices change. The latest version will be published on this page.</p></div></section>
 <div class="legal-note"><strong>Need to get in touch?</strong> If you have a question about this privacy policy, email <a href="mailto:cloudybuck22@gmail.com" class="text-emerald">cloudybuck22@gmail.com</a> and include enough detail for your request to be understood.</div>
-<div class="legal-bottom"><div><p class="font-mono text-[10px] uppercase tracking-widest text-emerald mb-2">Keep things clear</p><p class="text-sm text-ink">Have a project in mind?</p></div><div class="legal-bottom-links"><a href="order.html">Start a project ↗</a><a href="terms-of-service.html">Terms of Service ↗</a><a href="index.html">Back home</a></div></div>
+<div class="legal-bottom"><div><p class="font-mono text-[10px] uppercase tracking-widest text-emerald mb-2">Keep things clear</p><p class="text-sm text-ink">Have a project in mind?</p></div><div class="legal-bottom-links"><a href="order.html">Start a project -></a><a href="terms-of-service.html">Terms of Service -></a><a href="index.html">Back home</a></div></div>
 </div></div></main>
 <footer class="hairline-t pt-20 md:pt-28 pb-6 sm:pb-10">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -127,7 +80,7 @@
           <div>
             <a href="order.html" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-bg font-sans font-medium text-base hover:bg-emerald transition-colors">
               <span>Start a project</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">-></span>
             </a>
           </div>
         </div>
@@ -169,7 +122,7 @@
           <div class="flex flex-wrap items-center gap-6 font-mono text-muted">
             <span>London <span id="footer-clock" class="text-ink">11:02</span></span>
             <span>© 2026 cloudy.uk</span>
-            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top ↑</a>
+            <a href="#top" class="text-ink hover:text-emerald transition-colors">Back to top </a>
           </div>
         </div>
 
