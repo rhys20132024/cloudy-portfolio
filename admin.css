@@ -78,3 +78,25 @@
 .admin-client-card strong{font-size:12px}.admin-client-card small{font-size:10px;color:var(--admin-muted);margin-top:4px}
 .admin-client-meta{text-align:right;flex:none}.admin-client-meta b{display:block;color:var(--emerald);font:10px "JetBrains Mono",monospace}.admin-client-meta small{display:block}
 @media(max-width:650px){.admin-client-directory{grid-template-columns:1fr}.admin-clients-panel{padding:15px}}
+
+
+/* Cloudy light studio palette for the private dashboard */
+:root{--admin-line:rgba(79,93,66,.24);--admin-panel:#EBE5D9;--admin-muted:#59634D}
+body{background:#F4EFE6!important;color:#252C1E!important}
+.admin-brand,.admin-heading-row h1,.admin-login h1,.admin-stat strong{color:#252C1E!important}
+.admin-mark,.admin-primary{background:#B04B1D!important;color:#fffaf2!important;border-color:#B04B1D!important}
+.admin-eyebrow,.admin-login h1 em,.admin-heading-row h1 em{color:#B04B1D!important}
+.admin-panel,.admin-stat,.admin-table-wrap{background:#EBE5D9!important;border-color:rgba(79,93,66,.25)!important;border-radius:4px!important}
+.admin-login-form input,.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea,.admin-toolbar input,.admin-toolbar select{background:#F4EFE6!important;color:#252C1E!important;border:1px solid rgba(79,93,66,.38)!important;border-radius:3px!important}
+.admin-login-form label,.admin-form-grid label{color:#394332!important}
+.admin-muted,.admin-subtitle,.admin-footnote,.admin-stat span,.admin-stat small,.admin-panel-note,.admin-table th{color:#59634D!important}
+.admin-table td{color:#252C1E!important;border-color:rgba(79,93,66,.16)!important}
+.admin-status{background:#dbe4d2!important;color:#34452e!important;border-color:#7a8d69!important}
+.admin-status[data-status="Cancelled"]{background:#e4dfd5!important;color:#4d4d45!important;border-color:#999!important}
+.admin-status[data-status="Awaiting payment"]{background:#f2dfc2!important;color:#70451f!important;border-color:#b8874c!important}
+.admin-secondary{background:transparent!important;color:#394332!important;border-color:rgba(79,93,66,.4)!important}
+.admin-dialog{background:#F4EFE6!important;color:#252C1E!important;border:1px solid rgba(79,93,66,.3)!important;border-radius:4px!important}
+.admin-dialog :is(h2,label,p,span){color:#252C1E}
+.admin-error{color:#9c301f!important}
+:where(button,a,input,select,textarea):focus-visible{outline:3px solid #B04B1D!important;outline-offset:3px!important}
+@media(max-width:700px){.admin-shell{width:calc(100% - 28px);padding-top:18px}.admin-heading-row{align-items:flex-start;flex-direction:column}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-site-settings-grid{grid-template-columns:1fr}.admin-toolbar{flex-wrap:wrap}.admin-toolbar select{min-width:0;flex:1}}

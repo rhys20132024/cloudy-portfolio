@@ -20,8 +20,6 @@
     discordHandle: 'cloudy.uk',
     discordUrl: 'https://discord.com/app',
     email: 'cloudybuck22@gmail.com',
-    activeStartHour: 11,
-    activeEndHour: 20,
     onlineStatusText: ' Online now · replies fast',
     overnightStatusText: ' Overnight in London · replies by 9am UK',
     currencies: { GBP: { symbol: '£', rate: 1, code: 'GBP' } }
@@ -63,9 +61,13 @@
   function updateStudioAvailability() {
     const hour = getLondonHour();
     const settings = window.CLOUDY_SITE_SETTINGS || {};
-    const isOnline = hour >= 11 && hour < 20;
+    const startHour = Number(settings.active_start);
+    const endHour = Number(settings.active_end);
+    const validHours = Number.isInteger(startHour) && startHour >= 0 && startHour <= 23 && Number.isInteger(endHour) && endHour >= 1 && endHour <= 24 && startHour < endHour;
+    const isOnline = validHours && hour >= startHour && hour < endHour;
+    const hoursLabel = validHours ? `${String(startHour).padStart(2, '0')}:00–${String(endHour).padStart(2, '0')}:00 UK` : 'saved schedule unavailable';
     const state = settings.availability || 'available';
-    const message = state === 'closed' ? 'Not accepting new projects' : state === 'limited' ? 'Limited availability' : isOnline ? 'Online now · active until 8pm UK' : 'Offline · active hours 11am–8pm UK';
+    const message = state === 'closed' ? 'Not accepting new projects' : state === 'limited' ? 'Limited availability' : !validHours ? 'Availability hours unavailable' : isOnline ? `Online now · active until ${String(endHour).padStart(2, '0')}:00 UK` : `Offline · active hours ${hoursLabel}`;
     const active = state === 'available' && isOnline;
     document.querySelectorAll('[data-studio-status]').forEach((el) => {
       el.textContent = message;
@@ -154,7 +156,7 @@
       dateOrder: 13,
       bg: 'from-[#101d25] via-[#101820] to-[#090d12]',
       accent: '#8DE5FF',
-      badge: 'DONUTSMP COMMUNITY',
+      badge: 'INDEPENDENT PROJECT',
       headline: 'A community for DonutSMP players',
       sub: 'Community · Builds · Trading · Projects',
       image: 'https://i.imgur.com/SIM6Fwb.jpeg',
@@ -166,195 +168,195 @@
       id: 'nova',
       title: 'NOVA',
       category: 'Communities',
-      hours: 31,
+      hours: null,
       dateOrder: 12,
       bg: 'from-[#17122B] via-[#100D1E] to-[#0A0912]',
       accent: '#818CF8',
-      badge: '20,000+ MEMBERS',
+      badge: 'DESIGN CONCEPT',
       headline: 'A gaming community that feels like home',
-      sub: 'Weekly Tournaments · 24/7 Active Voice',
+      sub: 'Community · Events · Tournaments',
       image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'Discord Widget API'],
-      brief: 'NOVA needed a fast, dark-mode server hub to convert social visitors into verified Discord members with live tournament schedules.',
-      built: 'Custom landing hub with live member counter, interactive rules drawer, staff roster, and custom Discord Open Graph embed tags.'
+      brief: 'Illustrative concept brief: a community hub with event information, membership guidance and clear Discord routing.',
+      built: 'Concept direction: a landing hub with sample community information, an interactive rules drawer, staff presentation and Discord link previews.'
     },
     {
       id: 'palmer',
       title: 'Palmer',
       category: 'Storefronts',
-      hours: 31,
+      hours: null,
       dateOrder: 11,
       light: true,
       bg: 'bg-[#ECEAE4]',
       accent: '#E05A47',
-      badge: 'AW26 DROP',
+      badge: 'DESIGN CONCEPT',
       headline: 'Good Clothes Further™',
       sub: 'Streetwear for a brighter tomorrow.',
       image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
       tech: ['Semantic HTML', 'CSS Grid', 'Cart Drawer JS', 'Stripe Links'],
-      brief: 'Independent streetwear label looking to replace a sluggish template store with an editorial lookbook and zero monthly platform fees.',
-      built: 'Lightweight editorial storefront with interactive lookbook zoom, size-guide modal, slide-out bag, and direct Stripe checkout links.'
+      brief: 'Illustrative concept brief: an editorial lookbook with considered product presentation and a lightweight browsing experience.',
+      built: 'Concept direction: an editorial storefront with lookbook zoom, a size-guide modal and a sample bag interface. No production payment flow is represented.'
     },
     {
       id: 'kairo-status',
       title: 'Kairo Status',
       category: 'Dashboards',
-      hours: 19,
+      hours: null,
       dateOrder: 10,
       bg: 'from-[#0D1916] via-[#0B1211] to-[#090A0B]',
       accent: '#10E39A',
-      badge: '99.98% UPTIME',
+      badge: 'DESIGN CONCEPT',
       headline: 'Real-time node & bot telemetry',
       sub: 'EU-West · US-East · Asia-Pacific',
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS Custom Props', 'Fetch API', 'SVG Sparklines'],
-      brief: 'Hosting provider wanted a clean public status page showing live cluster latency and incident history without paying for SaaS status tools.',
-      built: 'Zero-dependency status dashboard with animated 90-day uptime bars, region latency badges, and JSON endpoint polling.'
+      brief: 'Illustrative concept brief: a status dashboard exploring service health, regional latency and incident history in a compact interface.',
+      built: 'Concept direction: a dashboard layout with sample uptime visuals, regional status indicators and a demonstration data feed.'
     },
     {
       id: 'kaizen-yt',
       title: 'Kaizen',
       category: 'Creators',
-      hours: 16,
+      hours: null,
       dateOrder: 9,
       bg: 'from-[#1D1510] via-[#120E0C] to-[#0A0A0B]',
       accent: '#F59E0B',
-      badge: '420K SUBS',
+      badge: 'DESIGN CONCEPT',
       headline: 'Films, presets & creator kit',
       sub: 'YouTube · Gear List · Sponsorships',
       image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Lite YouTube Embed', 'GSAP'],
-      brief: 'Filmmaker and YouTuber needed a fast link-in-bio + media kit page for brand sponsors and LUT pack downloads.',
-      built: 'High-contrast creator portfolio with instant video lightbox, sponsor reach metrics, and one-click media kit download.'
+      brief: 'Illustrative concept brief: a creator portfolio presenting video work, downloadable resources and a clear sponsorship contact route.',
+      built: 'Concept direction: a creator portfolio with a video lightbox, sample media-kit content and download presentation.'
     },
     {
       id: 'veloce-rp',
       title: 'Veloce RP',
       category: 'Communities',
-      hours: 24,
+      hours: null,
       dateOrder: 8,
       bg: 'from-[#18121E] via-[#110D15] to-[#0A0A0B]',
       accent: '#C084FC',
-      badge: 'FIVE-M SERVER',
+      badge: 'DESIGN CONCEPT',
       headline: 'Next-gen street racing & economy',
-      sub: '128 Slots · Custom Cars · Whitelist',
+      sub: 'Whitelist · Custom Cars · Economy',
       image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'Server Query API'],
-      brief: 'FiveM roleplay server launching Season 3 needed an immersive portal for whitelist applications and faction guides.',
-      built: 'Sleek automotive-inspired landing page with live player count, faction cards, and direct Discord invite routing.'
+      brief: 'Illustrative concept brief: a roleplay community portal with server information, whitelist guidance and faction discovery.',
+      built: 'Concept direction: an automotive-inspired landing page with sample server information, faction cards and Discord routing.'
     },
     {
       id: 'solis-audio',
       title: 'Solis Audio',
       category: 'Storefronts',
-      hours: 28,
+      hours: null,
       dateOrder: 7,
       bg: 'from-[#16181D] via-[#0F1114] to-[#0A0A0B]',
       accent: '#38BDF8',
-      badge: 'STUDIO PLUGINS',
+      badge: 'DESIGN CONCEPT',
       headline: 'Analog warmth in every mix',
       sub: 'VST3 / AU · macOS & Windows',
       image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Web Audio API', 'Tailwind CSS', 'JS'],
-      brief: 'Independent DSP developer needed a product showcase with interactive dry/wet audio comparisons for a new saturation plugin.',
-      built: 'Product launch page featuring an in-browser A/B audio toggle, spec table, and instant license checkout.'
+      brief: 'Illustrative concept brief: an audio product page exploring feature presentation, product comparison and purchase information.',
+      built: 'Concept direction: a product page with an A/B audio demonstration, specification table and sample purchase journey. No live checkout is implied.'
     },
     {
       id: 'mira-dev',
       title: 'Mira Chen',
       category: 'Creators',
-      hours: 14,
+      hours: null,
       dateOrder: 6,
       bg: 'from-[#101917] via-[#0C1110] to-[#0A0A0B]',
       accent: '#10E39A',
-      badge: 'DESIGN ENGINEER',
+      badge: 'DESIGN CONCEPT',
       headline: 'Interfaces built with precision',
       sub: 'Selected Works · Open Source · Notes',
       image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS Grid', 'Vanilla JS'],
-      brief: 'Frontend engineer wanted a minimalist personal site that loads in under 200ms with zero framework bloat.',
-      built: 'Sub-25KB portfolio with keyboard navigation, project filter pills, and clean typography.'
+      brief: 'Illustrative concept brief: a developer portfolio presenting selected work, writing and open-source links.',
+      built: 'Concept direction: a lightweight portfolio with keyboard navigation, project filters and clear typography.'
     },
     {
       id: 'pulse-metrics',
       title: 'Pulse Ops',
       category: 'Dashboards',
-      hours: 22,
+      hours: null,
       dateOrder: 5,
       bg: 'from-[#141722] via-[#0D0F16] to-[#0A0A0B]',
       accent: '#60A5FA',
-      badge: 'API MONITOR',
+      badge: 'DESIGN CONCEPT',
       headline: 'Webhook & edge latency tracker',
       sub: 'Global Probes · SLA Reports',
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Chart Logic JS'],
-      brief: 'Developer tool startup needed a clean marketing & live telemetry preview page ahead of their Product Hunt launch.',
-      built: 'Interactive telemetry preview card, live latency simulator, and early-access waitlist capture.'
+      brief: 'Illustrative concept brief: a product dashboard exploring service summaries, sample telemetry and a focused product story.',
+      built: 'Concept direction: a telemetry preview, simulated latency display and sample early-access form.'
     },
     {
       id: 'aether-guild',
       title: 'Aether Guild',
       category: 'Communities',
-      hours: 20,
+      hours: null,
       dateOrder: 4,
       bg: 'from-[#1A1612] via-[#120F0C] to-[#0A0A0B]',
       accent: '#FBBF24',
-      badge: 'TOP 50 RAID',
+      badge: 'DESIGN CONCEPT',
       headline: 'Competitive MMO guild & roster',
       sub: 'Raid Logs · Recruitment · Guides',
       image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS3', 'Vanilla JS'],
-      brief: 'Top-ranked raiding guild wanted a clean recruitment portal showing open class slots and boss progression.',
-      built: 'Dark editorial guild portal with class priority badges, progression timeline, and trial application modal.'
+      brief: 'Illustrative concept brief: a gaming community site exploring roster information, recruitment and progression.',
+      built: 'Concept direction: an editorial guild portal with class labels, a progression timeline and a sample application modal.'
     },
     {
       id: 'kinto-roast',
       title: 'Kinto Roast',
       category: 'Storefronts',
-      hours: 26,
+      hours: null,
       dateOrder: 3,
       light: true,
       bg: 'bg-[#F3EFE6]',
       accent: '#B45309',
-      badge: 'SMALL BATCH',
+      badge: 'DESIGN CONCEPT',
       headline: 'Single-origin specialty coffee',
       sub: 'Roasted weekly in East London',
       image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
       tech: ['HTML5', 'Tailwind CSS', 'JS'],
-      brief: 'Micro-roastery needed a warm, editorial landing page for their seasonal beans and wholesale inquiries.',
-      built: 'Tactile storefront layout with tasting notes matrix, grind selector, and wholesale contact flow.'
+      brief: 'Illustrative concept brief: a coffee roastery site exploring seasonal product presentation and wholesale enquiries.',
+      built: 'Concept direction: a tactile storefront with tasting notes, a sample grind selector and a wholesale contact route.'
     },
     {
       id: 'vex-clips',
       title: 'Vex Edits',
       category: 'Creators',
-      hours: 15,
+      hours: null,
       dateOrder: 2,
       bg: 'from-[#191118] via-[#110C10] to-[#0A0A0B]',
       accent: '#F472B6',
-      badge: '15M+ VIEWS',
+      badge: 'DESIGN CONCEPT',
       headline: 'High-retention short-form editing',
       sub: 'Reels · TikTok · YouTube Shorts',
       image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'CSS3', 'JavaScript'],
-      brief: 'Video editor needed a sharp portfolio showcasing vertical showreels, client results, and package pricing.',
-      built: 'Mobile-first creator portfolio with vertical video cards, retention metrics, and instant Discord booking.'
+      brief: 'Illustrative concept brief: a video editor portfolio presenting vertical showreels, service information and package options.',
+      built: 'Concept direction: a mobile-first portfolio with vertical video cards, sample performance visuals and Discord contact.'
     },
     {
       id: 'chronos-bot',
       title: 'Chronos Bot',
       category: 'Dashboards',
-      hours: 21,
+      hours: null,
       dateOrder: 1,
       bg: 'from-[#0E1815] via-[#0B1110] to-[#0A0A0B]',
       accent: '#10E39A',
-      badge: '4,800 SERVERS',
+      badge: 'DESIGN CONCEPT',
       headline: 'Automated events & timezone sync',
       sub: 'Commands · Premium · Live Shard Status',
       image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=75',
       tech: ['HTML5', 'Tailwind CSS', 'Searchable Docs JS'],
-      brief: 'Verified Discord bot developer wanted a documentation hub and landing page with searchable slash commands.',
-      built: 'Interactive command explorer, shard health overview, and clean invite CTA.'
+      brief: 'Illustrative concept brief: a Discord bot documentation site with searchable command references and clear invite information.',
+      built: 'Concept direction: a command explorer, sample service-status panel and clear invite action.'
     }
   ];
 
@@ -363,8 +365,8 @@
       id: 'starter',
       name: 'Starter',
       price: 10,
-      delivery: '24h delivery',
-      tagline: 'One-page landing or link hub. Includes responsive styling, metadata, source ZIP and two feedback rounds; domain and paid integrations are separate.',
+      delivery: 'Approx. 24h final delivery',
+      tagline: 'One custom page for a landing site or link hub. You supply final copy and imagery; hosting, domain fees and paid integrations are separate.',
       featured: false,
       features: [
         '1 custom hand-coded page',
@@ -378,8 +380,8 @@
       id: 'standard',
       name: 'Standard',
       price: 25,
-      delivery: '24–36h delivery',
-      tagline: 'Multi-section brand, creator, or Discord hub.',
+      delivery: 'Approx. 24–36h final delivery',
+      tagline: 'Up to three pages for a brand, creator or Discord hub. You supply final copy and imagery; hosting, domain fees and backend integrations are separate.',
       featured: true,
       features: [
         'Up to 3 custom pages or deep sections',
@@ -393,12 +395,12 @@
       id: 'pro',
       name: 'Pro / Storefront',
       price: 35,
-      delivery: '48h delivery',
-      tagline: 'Full multi-page site, storefront, or dashboard.',
+      delivery: 'Approx. 48h final delivery',
+      tagline: 'Up to six pages for a larger site or storefront interface. Product and cart UI are included, not payment processing or a production checkout. You supply content; hosting, domain fees and backend integrations are separate.',
       featured: false,
       features: [
         'Up to 6 custom hand-coded pages',
-        'Product showcase, cart drawer or API UI',
+        'Product showcase or cart interface; no built-in payment or order processing',
         'Performance-conscious, lightweight build',
         'Priority handover and deployment notes',
         '2 focused feedback rounds'
@@ -416,8 +418,8 @@
   const FAQ_ITEMS = [
     {
       topic: 'Delivery',
-      q: 'How do you deliver a custom website in 24 hours?',
-      a: 'No bloated page builders, meetings, or middlemen. Once you send your brief on Discord or via the order form, I write clean HTML, Tailwind/CSS, and vanilla JavaScript directly and send you a private live preview link within 24 hours.'
+      q: 'When will I see the first preview?',
+      a: 'You receive a first live preview within 24 hours of agreeing the brief. Final delivery is estimated at around 24 hours for Starter, 24–36 hours for Standard and 48 hours for Pro, depending on scope and feedback.'
     },
     {
       topic: 'Pricing & Payment',
@@ -886,7 +888,7 @@
         <div class="my-auto space-y-2">
           <div class="flex items-center justify-between">
             <h2 class="font-sans font-bold text-base sm:text-lg tracking-tight">All Systems Operational</h2>
-            <span class="px-2 py-0.5 rounded bg-emerald/15 text-emerald font-mono text-[8px]">99.98% SLA</span>
+            <span class="px-2 py-0.5 rounded bg-emerald/15 text-emerald font-mono text-[8px]">SAMPLE STATUS UI</span>
           </div>
           <div class="rounded-lg bg-black/50 border border-white/10 p-2.5 space-y-1.5">
             <div class="flex justify-between font-mono text-[8px]"><span>EU-West Cluster</span><span class="text-emerald">11ms</span></div>
@@ -900,7 +902,7 @@
       'kaizen-yt': `
         <div class="grid grid-cols-12 gap-2.5 items-center my-auto">
           <div class="col-span-6">
-            <span class="font-mono text-[8px] text-amber-400">420K SUBS</span>
+            <span class="font-mono text-[8px] text-amber-400">CREATOR CONCEPT</span>
             <h2 class="font-sans font-bold text-base sm:text-lg leading-[1.08] mt-0.5">Films, LUTs &amp; Creator Kit</h2>
             <span class="mt-2 inline-block px-2.5 py-1 rounded-full bg-amber-400 text-bg text-[9px] font-semibold">Get LUT Pack</span>
           </div>
@@ -1063,7 +1065,7 @@
             </div>
             <div class="mt-3 flex items-center justify-between text-xs sm:text-sm">
               <span class="font-medium text-ink group-hover:text-emerald transition-colors">${p.title}</span>
-              <span class="text-muted">${p.category} / ${p.hours ? `Built in ${p.hours}h` : 'Community website'}</span>
+              <span class="text-muted">${p.category} / ${p.hours ? `Built in ${p.hours}h` : p.badge}</span>
             </div>
             <a class="project-detail-link" href="projects/${p.id}.html" aria-label="View ${p.title} project details">View project details -></a>
           </article>
@@ -1240,7 +1242,7 @@
       }
 
       document.getElementById('case-modal-category').textContent = p.category;
-      document.getElementById('case-modal-time').textContent = p.hours ? `Built in ${p.hours}h` : 'Community website';
+      document.getElementById('case-modal-time').textContent = p.hours ? `Built in ${p.hours}h` : p.badge;
       document.getElementById('case-modal-title').textContent = p.title;
       document.getElementById('case-modal-brief').textContent = p.brief;
       document.getElementById('case-modal-built').textContent = p.built;
@@ -1324,7 +1326,7 @@
       const tabContent = {
         overview: PROJECT_PREVIEWS[p.id] || `<span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-3 ${inactiveTabCls}">${p.badge}</span><h4 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight max-w-md">${p.headline}</h4><p class="mt-2 text-xs sm:text-sm opacity-80 max-w-lg">${p.built}</p>`,
         features: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${p.tech.map((t) => `<div class="p-3 rounded-lg ${tabCardBg} font-mono text-xs"> ${t}</div>`).join('')}</div>`,
-        specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours ? `${p.hours}h` : "Custom"}</div><div class="font-mono text-[10px] opacity-70">${p.hours ? "Turnaround" : "Project type"}</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">£0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
+        specs: `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">99/100</div><div class="font-mono text-[10px] opacity-70">Speed</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">${p.hours ? `${p.hours}h` : p.badge}</div><div class="font-mono text-[10px] opacity-70">${p.hours ? "Turnaround" : "Project type"}</div></div><div class="p-3 rounded-lg ${tabCardBg}"><div class="font-bold text-xl">£0/mo</div><div class="font-mono text-[10px] opacity-70">Hosting</div></div></div>`
       };
 
       galleryEl.querySelectorAll('[data-demo-tab]').forEach((tabBtn) => {

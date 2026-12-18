@@ -39,10 +39,14 @@ create table if not exists public.cloudy_site_settings (
  availability text not null default 'available' check (availability in ('available','limited','closed')),
  announcement_enabled boolean not null default false,
  announcement_text text not null default '',
+ active_start smallint not null default 11 check (active_start between 0 and 23),
+ active_end smallint not null default 20 check (active_end between 1 and 24 and active_end > active_start),
  updated_at timestamptz not null default now()
 );
+alter table public.cloudy_site_settings add column if not exists active_start smallint not null default 11 check (active_start between 0 and 23);
+alter table public.cloudy_site_settings add column if not exists active_end smallint not null default 20 check (active_end between 1 and 24);
 alter table public.cloudy_site_settings enable row level security;
 revoke all on public.cloudy_site_settings from anon, authenticated;
 grant all on public.cloudy_site_settings to service_role;
-insert into public.cloudy_site_settings (id, availability, announcement_enabled, announcement_text)
-values ('site','available',false,'') on conflict (id) do nothing;
+insert into public.cloudy_site_settings (id, availability, announcement_enabled, announcement_text, active_start, active_end)
+values ('site','available',false,'',11,20) on conflict (id) do nothing;

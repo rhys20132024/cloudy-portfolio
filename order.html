@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,8 +13,8 @@
   <meta property="og:title" content="Start a Project — cloudy.uk®" />
   <meta property="og:description" content="Tell us what you need and get a live preview within 24 hours." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#10E39A" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <meta name="color-scheme" content="light" />
   <meta property="og:site_name" content="cloudy.uk®" />
   <meta property="og:url" content="https://www.cloudy-web.uk/order.html" />
   <meta property="og:image" content="https://www.cloudy-web.uk/og-preview.png" />
@@ -36,14 +36,14 @@
     "url": "https://www.cloudy-web.uk/",
     "logo": "https://www.cloudy-web.uk/favicon.svg",
     "image": "https://www.cloudy-web.uk/og-preview.png",
-    "description": "Custom hand-coded, mobile-first websites from $10, delivered in 24 hours with zero monthly fees.",
+    "description": "Custom-built websites from £10. First preview within 24 hours; final delivery depends on the package.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "London",
       "addressCountry": "GB"
     },
     "areaServed": "Worldwide",
-    "priceRange": "$10 - $35",
+    "priceRange": "£10 - £35",
     "email": "cloudybuck22@gmail.com"
   }
   </script>
@@ -95,7 +95,7 @@
     <!-- =========================================================
          ORDER SECTION (Chat Form + Discord/Email Contact)
     ========================================================== -->
-    <section class="pt-28 md:pt-36 pb-20 md:pb-28"><div class="max-w-3xl mx-auto px-5 sm:px-8"><section class="guided-intake"><div class="guided-intake-heading"><div><span class="site-eyebrow">PROJECT ENQUIRY / 01</span><h2>Tell me what you're <em>building.</em></h2><p>Send a few details and your enquiry will go straight into my project dashboard.</p></div><span class="guided-intake-time">Active hours: 11am–8pm UK</span></div><form id="guided-order-form" class="guided-order-form"><div class="guided-form-grid"><label>Your name<input name="name" required maxlength="120" autocomplete="name" placeholder="Name or username"></label><label>Discord username or email<input name="contact" required maxlength="240" autocomplete="email" placeholder="How can I reach you?"></label><label>What do you need?<select name="project_type" required><option value="">Choose a project type</option><option>Community website</option><option>Creator / portfolio website</option><option>Dashboard or web tool</option><option>Storefront</option><option>Discord bot / integration</option><option>Other</option></select></label><label>Estimated budget<select name="budget"><option value="">Not sure yet</option><option>Under $15</option><option>$15–$25</option><option>$25–$50</option><option>$50+</option></select></label><label>Preferred deadline<input name="preferred_deadline" type="date" min="2026-12-13"></label><label>Reference link (optional)<input name="reference_url" type="url" maxlength="500" placeholder="https://example.com"></label><label class="guided-form-full">Project brief<textarea name="brief" required minlength="15" maxlength="3000" rows="5" placeholder="What should the website do? Include features, pages, colours or examples you have in mind."></textarea></label><label class="guided-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="guided-form-footer"><p id="guided-order-message" role="status" aria-live="polite">No payment is taken through this form. I'll contact you to discuss the details.</p><button id="guided-order-submit" type="submit">Send project enquiry <span aria-hidden="true">-></span></button></div></form></section></div>
+    <section class="pt-28 md:pt-36 pb-20 md:pb-28"><div class="max-w-3xl mx-auto px-5 sm:px-8"><section class="guided-intake"><div class="guided-intake-heading"><div><span class="site-eyebrow">PROJECT ENQUIRY / 01</span><h2>Tell me what you're <em>building.</em></h2><p>Send a few details and your enquiry will go straight into my project dashboard.</p></div><span class="guided-intake-time">Loading current availability…</span></div><form id="guided-order-form" class="guided-order-form"><div class="guided-form-grid"><label>Your name<input name="name" required maxlength="120" autocomplete="name" placeholder="Name or username"></label><label>Discord username or email<input name="contact" required maxlength="240" autocomplete="email" placeholder="How can I reach you?"></label><label>What do you need?<select name="project_type" required><option value="">Choose a project type</option><option>Community website</option><option>Creator / portfolio website</option><option>Dashboard or web tool</option><option>Storefront</option><option>Discord bot / integration</option><option>Other</option></select></label><label>Estimated budget<select name="budget"><option value="">Not sure yet</option><option>Under £15</option><option>£15–£25</option><option>£25–£50</option><option>£50+</option></select></label><label>Preferred deadline<input name="preferred_deadline" type="date" min="2026-12-13"></label><label>Reference link (optional)<input name="reference_url" type="url" maxlength="500" placeholder="https://example.com"></label><label class="guided-form-full">Project brief<textarea name="brief" required minlength="15" maxlength="3000" rows="5" placeholder="What should the website do? Include features, pages, colours or examples you have in mind."></textarea></label><label class="guided-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="guided-form-footer"><p id="guided-order-message" role="status" aria-live="polite">No payment is taken through this form. It does not ask for card details or passwords. I’ll contact you to discuss the details.</p><button id="guided-order-submit" type="submit">Send project enquiry <span aria-hidden="true">-></span></button></div></form></section></div>
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
 
         <div class="text-center mb-10">
@@ -178,14 +178,14 @@
           <div class="flex flex-wrap items-center gap-4">
             <button type="button" data-copy="cloudy.uk" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
-                <rect width="512" height="512" rx="116" fill="#10E39A"/>
-                <g fill="#0A0A0B">
+                <rect width="512" height="512" rx="116" fill="#C85A28"/>
+                <g fill="#252C1E">
                   <circle cx="152" cy="290" r="78"/>
                   <circle cx="250" cy="206" r="98"/>
                   <circle cx="352" cy="282" r="86"/>
                   <rect x="152" y="250" width="200" height="118"/>
                 </g>
-                <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke="#C85A28" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="204 252 160 286 204 320"/>
                   <line x1="272" y1="234" x2="240" y2="338"/>
                   <polyline points="308 252 352 286 308 320"/>

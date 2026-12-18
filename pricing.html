@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://www.cloudy-web.uk/pricing.html" />
   <title>Pricing &amp; Quote Configurator — cloudy.uk®</title>
-  <meta name="description" content="Simple one-time pricing starting at $10. Build an instant custom quote with optional add-ons." />
+  <meta name="description" content="Custom-built websites from £10. First preview within 24 hours, with final delivery based on your package." />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2310E39A'/%3E%3Cg fill='%230A0A0B'%3E%3Ccircle cx='152' cy='290' r='78'/%3E%3Ccircle cx='250' cy='206' r='98'/%3E%3Ccircle cx='352' cy='282' r='86'/%3E%3Crect x='152' y='250' width='200' height='118'/%3E%3C/g%3E%3Cg fill='none' stroke='%2310E39A' stroke-width='23' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='204 252 160 286 204 320'/%3E%3Cline x1='272' y1='234' x2='240' y2='338'/%3E%3Cpolyline points='308 252 352 286 308 320'/%3E%3C/g%3E%3C/svg%3E" />
 
   <meta property="og:title" content="Pricing — cloudy.uk®" />
-  <meta property="og:description" content="One-time rates from $10. Zero monthly subscriptions." />
+  <meta property="og:description" content="One-time rates from £10. First preview within 24 hours. Zero monthly subscriptions." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#10E39A" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <meta name="color-scheme" content="light" />
   <meta property="og:site_name" content="cloudy.uk®" />
   <meta property="og:url" content="https://www.cloudy-web.uk/pricing.html" />
   <meta property="og:image" content="https://www.cloudy-web.uk/og-preview.png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pricing — cloudy.uk®" />
-  <meta name="twitter:description" content="One-time rates from $10. Zero monthly subscriptions." />
+  <meta name="twitter:description" content="One-time rates from £10. First preview within 24 hours. Zero monthly subscriptions." />
   <meta name="twitter:image" content="https://www.cloudy-web.uk/og-preview.png" />
 
   <!-- Structured Data (JSON-LD) -->
@@ -36,14 +36,14 @@
     "url": "https://www.cloudy-web.uk/",
     "logo": "https://www.cloudy-web.uk/favicon.svg",
     "image": "https://www.cloudy-web.uk/og-preview.png",
-    "description": "Custom hand-coded, mobile-first websites from $10, delivered in 24 hours with zero monthly fees.",
+    "description": "Custom-built websites from £10. First preview within 24 hours; final delivery is package-dependent.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "London",
       "addressCountry": "GB"
     },
     "areaServed": "Worldwide",
-    "priceRange": "$10 - $35",
+    "priceRange": "£10 - £35",
     "email": "cloudybuck22@gmail.com"
   }
   </script>
@@ -106,15 +106,17 @@
             </h1>
           </div>
 
-          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/10 self-start md:self-auto" role="group" aria-label="Select display currency">
-            <button type="button" data-currency="USD" aria-pressed="true" class="currency-btn px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold bg-emerald text-bg transition-colors">USD $</button>
-            <button type="button" data-currency="GBP" aria-pressed="false" class="currency-btn px-3.5 py-1.5 rounded-full font-mono text-xs text-muted hover:text-ink transition-colors">GBP £</button>
-            <button type="button" data-currency="EUR" aria-pressed="false" class="currency-btn px-3.5 py-1.5 rounded-full font-mono text-xs text-muted hover:text-ink transition-colors">EUR €</button>
-          </div>
+          <span class="inline-flex items-center px-4 py-2 border border-olive/30 text-muted text-xs font-mono self-start md:self-auto">All prices in GBP (£)</span>
         </div>
 
         <!-- Three Pricing Columns -->
         <div id="pricing-columns" class="grid grid-cols-1 lg:grid-cols-3 border-t border-b border-white/10"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-7 border-b border-olive/25 pb-8 text-sm">
+          <p><strong class="block text-ink mb-1">Content</strong><span class="text-muted">You provide the final text, logo and imagery unless we agree otherwise before the build.</span></p>
+          <p><strong class="block text-ink mb-1">Hosting & domain</strong><span class="text-muted">Hosting and domain registration are not included. Free-hosting guidance is provided where relevant; domain fees are separate.</span></p>
+          <p><strong class="block text-ink mb-1">Integrations</strong><span class="text-muted">Paid services, backend work and API integrations are not included unless explicitly scoped and quoted.</span></p>
+          <p><strong class="block text-ink mb-1">Final handover</strong><span class="text-muted">Delivery includes the agreed pages, source files and two feedback rounds. Final delivery follows your package estimate after the first preview.</span></p>
+        </div>
 
         <!-- Interactive Quote Configurator -->
         <div id="quote-builder" class="mt-12 glass-panel rounded-2xl p-6 sm:p-8 lg:p-10"><p class="mb-6 max-w-2xl text-sm leading-relaxed text-muted">Choose the package and extras that fit your project. Your estimate updates as you make changes, with a one-time price and no monthly subscription.</p>
@@ -142,9 +144,9 @@
                 <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Estimated total</div>
                 <div class="mt-1 flex items-baseline gap-2">
                   <span class="font-sans font-bold text-6xl sm:text-7xl tracking-tighter text-ink tabular-nums">
-                    <span id="quote-currency-symbol">$</span><span id="quote-total-number">25</span>
+                    <span id="quote-currency-symbol">£</span><span id="quote-total-number">25</span>
                   </span>
-                  <span id="quote-currency-label" class="font-mono text-xs text-muted">USD · one-time</span>
+                  <span id="quote-currency-label" class="font-mono text-xs text-muted">GBP · one-time</span>
                 </div>
                 <div class="mt-3 inline-flex items-center gap-2 text-xs font-mono text-emerald">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
@@ -176,14 +178,14 @@
           <div class="flex flex-wrap items-center gap-4">
             <button type="button" data-copy="cloudy.uk" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 hover:border-emerald text-ink font-mono transition-colors">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
-                <rect width="512" height="512" rx="116" fill="#10E39A"/>
-                <g fill="#0A0A0B">
+                <rect width="512" height="512" rx="116" fill="#C85A28"/>
+                <g fill="#252C1E">
                   <circle cx="152" cy="290" r="78"/>
                   <circle cx="250" cy="206" r="98"/>
                   <circle cx="352" cy="282" r="86"/>
                   <rect x="152" y="250" width="200" height="118"/>
                 </g>
-                <g fill="none" stroke="#10E39A" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke="#C85A28" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="204 252 160 286 204 320"/>
                   <line x1="272" y1="234" x2="240" y2="338"/>
                   <polyline points="308 252 352 286 308 320"/>
