@@ -894,3 +894,205 @@ footer { border-top: 1px solid var(--hairline); }
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .cloudy-preview-card:hover .cloudy-preview-window { transform: none !important; }
 }
+
+
+/* =========================================================
+   CLOUDY.UK — VISUAL RHYTHM REFINEMENT
+   A small corrective layer: preserve the existing layout and
+   components while restoring hierarchy, contrast and depth.
+   ========================================================= */
+:root {
+  --bg: #0c0c0e;
+  --surface: #151517;
+  --surface-raised: #1b1b1e;
+  --ink: #f3f2ed;
+  --muted: #b0afa8;
+  --muted-soft: #96958e;
+  --emerald: #b8ef45;
+  --hairline: rgba(243,242,237,.19);
+  --hairline-strong: rgba(243,242,237,.28);
+}
+
+/* Clearer reading hierarchy without changing typefaces or content. */
+body { color: var(--ink); }
+h1, h2, h3, h4, h5, h6 {
+  color: #f6f5f0;
+  text-wrap: balance;
+}
+h1 { font-weight: 600 !important; }
+h2 { font-weight: 600 !important; }
+h3, h4 { font-weight: 500 !important; }
+p, li, dd {
+  color: #c2c1ba;
+  line-height: 1.72;
+}
+small, .text-xs, .text-sm, label,
+.guided-intake-heading p, .guided-home-steps p {
+  color: #aaa9a2;
+}
+.text-white\/40, .text-white\/45, .text-white\/50,
+.text-white\/55, .text-white\/60, .text-white\/65,
+.text-gray-500, .text-zinc-500 {
+  color: #a5a49d !important;
+}
+.text-white\/70, .text-gray-400, .text-zinc-400 {
+  color: #c3c2bb !important;
+}
+
+/* Give sections room to breathe; retain their existing inner layout. */
+main > section:not(.cloudy-hero) {
+  padding-top: clamp(6rem, 10vw, 9.5rem) !important;
+  padding-bottom: clamp(6rem, 10vw, 9.5rem) !important;
+}
+main > section > .max-w-\[1440px\],
+main > section > .max-w-7xl,
+main > section > .max-w-6xl {
+  margin-left: auto;
+  margin-right: auto;
+}
+.cloudy-hero {
+  padding-bottom: clamp(5rem, 8vw, 8rem) !important;
+}
+.cloudy-hero h1 {
+  color: #f7f6f1 !important;
+  font-weight: 600 !important;
+}
+.cloudy-hero p {
+  max-width: 58ch;
+  color: #c3c2bb !important;
+  line-height: 1.75;
+}
+
+/* Borders should separate surfaces, not disappear into the background. */
+.hairline-t, .hairline-b, .hairline-l, .hairline-r,
+.cloudy-home-process,
+.cloudy-home-steps article,
+.cloudy-window-bar,
+footer {
+  border-color: var(--hairline) !important;
+}
+.cloudy-preview-window,
+.glass-panel,
+.hero-browser-glass,
+.guided-intake,
+#toast > div {
+  border-color: var(--hairline-strong) !important;
+}
+.cloudy-window-bar { background: #1b1b1e !important; }
+.cloudy-window-bar span,
+.cloudy-workspace-side small,
+.cloudy-preview-note,
+.cloudy-preview-caption small {
+  color: #aaa9a2 !important;
+}
+
+/* A little elevation and surface separation, with no muddy shadow haze. */
+.hero-browser-glass {
+  background: rgba(25,25,28,.96) !important;
+  border-color: rgba(243,242,237,.24) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.28),
+              0 1px 0 rgba(255,255,255,.045) inset !important;
+}
+.glass-panel {
+  background: #171719 !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.18),
+              0 1px 0 rgba(255,255,255,.035) inset !important;
+}
+.cloudy-preview-window {
+  background: #171719 !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.2) !important;
+  transition: transform .18s ease-out, border-color .18s ease-out,
+              box-shadow .18s ease-out !important;
+}
+.cloudy-preview-card:hover .cloudy-preview-window {
+  transform: translateY(-3px) !important;
+  border-color: rgba(184,239,69,.55) !important;
+  box-shadow: 0 14px 30px rgba(0,0,0,.27) !important;
+}
+.guided-intake {
+  background: #151517 !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2),
+              0 1px 0 rgba(255,255,255,.035) inset !important;
+}
+#site-nav.nav-scrolled {
+  box-shadow: 0 5px 18px rgba(0,0,0,.22) !important;
+}
+
+/* Preserve lime as the only accent; increase legibility of project details. */
+.cloudy-preview-copy strong,
+.cloudy-creator-center strong,
+.cloudy-workspace-main > strong,
+.cloudy-preview-caption b,
+.cloudy-home-steps h3 {
+  color: #f3f2ed !important;
+}
+.cloudy-preview-copy > span,
+.cloudy-creator-center > span,
+.cloudy-home-steps p,
+.guided-intake-heading p,
+.guided-form-footer p {
+  color: #b8b7b0 !important;
+}
+.cloudy-preview-caption { color: #c0bfb8 !important; }
+.cloudy-preview-caption small { color: #aaa9a2 !important; }
+.cloudy-home-steps article > b { color: #d0cfc8 !important; }
+.site-eyebrow, .guided-intake-time,
+.cloudy-preview-nav b span,
+.project-detail-link { color: var(--emerald) !important; }
+
+/* Improve form clarity and focus without altering field behaviour. */
+.guided-form-grid label,
+.guided-wizard-panel label { color: #c9c8c1 !important; }
+.guided-form-grid input, .guided-form-grid select,
+.guided-form-grid textarea, .guided-wizard-panel input,
+.guided-wizard-panel select, .guided-wizard-panel textarea,
+#chat-controls input, #chat-controls textarea {
+  border-color: rgba(243,242,237,.24) !important;
+  background: #101012 !important;
+  color: #f3f2ed !important;
+}
+.guided-form-grid input::placeholder,
+.guided-form-grid textarea::placeholder,
+.guided-wizard-panel input::placeholder,
+.guided-wizard-panel textarea::placeholder {
+  color: #85847e !important;
+}
+.guided-form-grid input:focus, .guided-form-grid select:focus,
+.guided-form-grid textarea:focus, .guided-wizard-panel input:focus,
+.guided-wizard-panel select:focus, .guided-wizard-panel textarea:focus {
+  border-color: var(--emerald) !important;
+  box-shadow: 0 0 0 2px rgba(184,239,69,.12) !important;
+}
+.guided-step-secondary {
+  border-color: rgba(243,242,237,.25) !important;
+  color: #eeede7 !important;
+}
+.guided-progress-track { background: rgba(243,242,237,.16) !important; }
+
+/* Slightly more deliberate spacing inside repeated content blocks. */
+.cloudy-home-steps article { padding-top: 1.85rem; padding-bottom: 1.85rem; }
+.cloudy-home-steps h3 { margin-bottom: .35rem; }
+.cloudy-preview-caption { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.guided-intake-heading { margin-bottom: 1.75rem; }
+.guided-form-grid { gap: 1rem; }
+.guided-form-grid label, .guided-wizard-panel label { gap: .55rem; }
+
+:where(a,button,input,select,textarea,summary,[tabindex],[role="button"]):focus-visible {
+  outline-color: var(--emerald) !important;
+  box-shadow: 0 0 0 3px rgba(184,239,69,.13) !important;
+}
+@media (max-width: 640px) {
+  main > section:not(.cloudy-hero) {
+    padding-top: 4.75rem !important;
+    padding-bottom: 4.75rem !important;
+  }
+  .cloudy-hero { padding-bottom: 4.5rem !important; }
+  .cloudy-home-steps article { padding-top: 1.35rem; padding-bottom: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloudy-preview-window,
+  .cloudy-preview-card:hover .cloudy-preview-window {
+    transition: none !important;
+    transform: none !important;
+  }
+}
