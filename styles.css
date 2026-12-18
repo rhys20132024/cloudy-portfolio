@@ -2760,3 +2760,6 @@ body.cloudy-reference-page #site-nav #mobile-menu.flex{display:flex!important;fl
   body.cloudy-reference-page .cloudy-project-sheet,
   body.cloudy-reference-page .cloudy-project-sheet:hover{transition:none!important;transform:none!important}
 }
+
+/* Keep native controls and browser UI in the same light scheme as the homepage. */
+html:has(body.cloudy-reference-page),body.cloudy-reference-page{color-scheme:light!important}
